@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼성전자 적정가치 계산기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 신문 그래픽 데스크처럼 담백하고 정확한 돈 계산 도구
+   IDEA: 연차보고서 표지 — 적정가치가 하나의 거대한 붉은 막대 덩어리, 소개 탭은 상가 건물 한 채의 감정평가서
+   PICTURE: 가치 구성(정상사업·쌓인자본·4Q·명시연도) 누적 막대 + 현재 시총 표시선, 결과 숫자 크게
+   COLOUR and TYPE: 흰 바탕·검정·버밀리언 #ff4a1c / Sofia Sans Condensed 800 + Instrument Sans + Noto Sans KR
+   LAYOUT: 상단 탭, 소개(비유·공식·한계) / 계산기(결과 밴드, 입력 3열, 민감도 표, 설명) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece8);--mute:light-dark(#5d5753,#a99f99);--line2:light-dark(#e4dfdc,#3a302b);--acc:#ff4a1c;--acc2:light-dark(#ffb39f,#8a2e17);--acc3:light-dark(#111111,#f3ece8);--acc4:light-dark(#9b928c,#6e645e);--card:light-dark(#f6f3f1,#1c1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(30px,4.4vw,48px)/1.05 "Sofia Sans Condensed","Noto Sans KR",sans-serif;margin:0 0 6px;text-wrap:balance}
+h2{font:800 26px/1.1 "Sofia Sans Condensed","Noto Sans KR",sans-serif;margin:0 0 14px;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:15px;max-width:72ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line2);position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{border-color:var(--line2)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view[hidden]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:14px}
+.big{font:800 clamp(44px,9.5vw,125px)/.9 "Sofia Sans Condensed","Noto Sans KR",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.big small{font-size:.28em;margin-left:6px}
+.vs{font-size:17px;margin-top:10px}
+.up{color:var(--acc);font-weight:600}
+.irr{font-size:20px;margin-top:12px}.irr b{font:800 30px/1 "Sofia Sans Condensed","Noto Sans KR",sans-serif;color:var(--acc);white-space:nowrap}
+.kv{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;color:var(--mute)}
+.kv b{color:var(--ink);font-weight:600;white-space:nowrap}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border-radius:10px;padding:18px}
+.card h3{font:800 20px/1.1 "Sofia Sans Condensed","Noto Sans KR",sans-serif;margin:0 0 4px}
+.card p.h{color:var(--mute);font-size:13px;margin:0 0 12px}
+.card p{margin:6px 0}
+label{display:block;font-size:14px;margin:12px 0 4px}
+label .u{color:var(--mute);font-size:13px}
+input[type=number],input[type=text]{width:100%;height:44px;font:16px "Instrument Sans","Noto Sans KR",sans-serif;padding:0 12px;border:1px solid var(--line2);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:8px;align-items:center}
+.hist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.hist input{padding:0 2px;font-size:15px;text-align:center}
+.hist small{display:block;text-align:center;color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{min-height:44px;padding:0 16px;font:600 15px "Instrument Sans","Noto Sans KR",sans-serif;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+button.x{padding:0;width:44px;font-size:20px;line-height:1;border-color:var(--line2)}
+button.add{margin-top:14px;width:100%;border-style:dashed}
+button:disabled{opacity:.4;cursor:default}
+.formula{background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:12px;margin-top:14px;font-size:14px}
+.formula b{font-weight:600}
+.formula .eq{font:800 22px/1.2 "Sofia Sans Condensed","Noto Sans KR",sans-serif;margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:13px}
+th small{display:block;font-weight:400}
+td.cur{outline:2px solid var(--acc);outline-offset:-2px;font-weight:600}
+td.hi{background:light-dark(#ffe3da,#3d1a10)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.need{font:800 40px/1 "Sofia Sans Condensed","Noto Sans KR",sans-serif;margin:6px 0}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.err{color:var(--acc);font-weight:600;font-size:14px;min-height:20px}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.ex .v{font:800 clamp(28px,3.4vw,40px)/1 "Sofia Sans Condensed","Noto Sans KR",sans-serif;margin:6px 0;white-space:nowrap}
+.ex .v.a{color:var(--acc)}
+table.lim td{white-space:normal;text-align:left;vertical-align:top;font-size:15px}
+table.lim th{text-align:left}
+table.lim td:first-child{font-weight:600;width:28%}
+.stack-bar{position:relative;height:130px;display:flex;border-radius:4px;overflow:visible;margin-top:72px}
+.seg{height:100%;position:relative;transition:width .35s ease}
+.seg span{position:absolute;left:8px;top:8px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.seg.light span{color:#111}
+.seg.tight span{font-size:11px;left:4px;top:6px}
+.seg.vert span{writing-mode:vertical-rl;left:50%;top:6px;transform:translateX(-50%);font-size:11px}
+:root[data-theme=dark] .seg.inv span{color:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg.inv span{color:#111}}
+.price{position:absolute;top:-26px;bottom:-8px;border-left:2px dashed var(--ink);transition:left .35s ease}
+.price i{position:absolute;top:0;left:6px;font-style:normal;font-size:13px;white-space:nowrap;font-weight:600}
+.price.flip i{left:auto;right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mute)}
+.legend b{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend em{font-style:normal;color:var(--ink);white-space:nowrap}
+@media(max-width:700px){.stack-bar{height:100px}.seg span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.seg,.price{transition:none}}
+.fig{position:relative;min-height:320px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px "Instrument Sans","Noto Sans KR",sans-serif;fill:var(--mute)}
+.fig text.v{fill:var(--ink);font-weight:600}
+#sens th.cn{white-space:normal;word-break:keep-all;text-align:left;line-height:1.3;width:1%}
+#sens tbody th{width:1%}
+@media(max-width:600px){#sens{font-size:13px}#sens th,#sens td{padding:8px 3px}}
+@media(max-width:380px){#sens th,#sens td{padding:8px 2px}#sens{font-size:12.5px}#sens th.cn{font-size:12px}#sens .ln{display:none}}
+footer{font-size:13px;color:var(--mute)}
+.house{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);column-gap:22px;margin-top:26px;max-width:920px}
+.house .b{position:relative;margin:0 8%}
+.house .roof{margin:0;min-height:58px;background:var(--ink);clip-path:polygon(4% 100%,50% 0,96% 100%)}
+.house .fl{min-height:54px;border-top:2px solid var(--bg)}
+.house .fl::after{content:'';position:absolute;left:12%;right:12%;top:30%;bottom:30%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 16px,transparent 16px 30px)}
+.house .base{min-height:104px}
+.house .base::after{top:16%;bottom:52%}
+.house .base i{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:800 40px/1 "Sofia Sans Condensed",sans-serif;font-style:normal;color:var(--bg)}
+.house .ent::after{left:40%;right:40%;top:22%;bottom:0;background:var(--ink)}
+.house .ground{grid-column:1/-1;height:5px;background:var(--ink);margin:0}
+.house .vault{min-height:62px;margin-top:0;border-top:0;background:var(--acc4)}
+.house .vault::after{left:50%;top:50%;right:auto;bottom:auto;width:34px;height:34px;transform:translate(-50%,-50%);border:4px solid var(--bg);border-radius:50%;background:none}
+.house .lab{display:flex;flex-direction:column;justify-content:center;padding:6px 0;border-bottom:1px dashed var(--line2);font-size:14px;line-height:1.35}
+.house .lab b{font-weight:600;font-size:15px}
+.house .lab span{color:var(--mute);font-size:13px}
+.house .lab em{font-style:normal;font-weight:600;white-space:nowrap}
+.house .lab em.k{white-space:normal;font:800 22px/1.1 "Sofia Sans Condensed","Noto Sans KR",sans-serif}
+.house .lab.top{border-bottom:0}
+.house .lab.under{border-bottom:0}
+@media(max-width:600px){.house{column-gap:12px;grid-template-columns:110px minmax(0,1fr)}.house .b{margin:0 4%}.house .fl:not(.ent):not(.vault)::after{background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 10px,transparent 10px 18px)}}
+@media(max-width:900px){.grid,.grid4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.hero,.two,.ex{grid-template-columns:minmax(0,1fr)}.grid,.grid4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="tabs" role="tablist" aria-label="페이지">
+  <button role="tab" id="t-intro" data-tab="intro" aria-controls="v-intro">계산 소개</button>
+  <button role="tab" id="t-calc" data-tab="calc" aria-controls="v-calc">계산기</button>
+  <button role="tab" id="t-history" data-tab="history" aria-controls="v-history">HISTORY</button>
+</nav>
+
+<!-- ===================== 소개 ===================== -->
+<div class="view" id="v-intro" role="tabpanel" aria-labelledby="t-intro">
+<section class="band"><div class="wrap">
+  <h1>삼성전자를 상가 건물 한 채라고 생각해 보세요</h1>
+  <p class="sub">주식 한 주는 건물 지분 한 조각이에요. 그 조각의 값은 건물이 앞으로 벌어줄 임대료를 모두 지금 돈으로 바꿔 더한 금액입니다. 이 계산기는 그 임대료를 네 덩어리로 나눠서 더해요. 아래 건물은 계산기 탭에 지금 들어 있는 숫자로 그린 거예요.</p>
+  <div class="house" id="ihouse" aria-label="가치 구성을 건물로 그린 그림"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>네 덩어리, 부동산 말로 바꾸면</h2>
+  <div class="grid4">
+    <div class="card"><h3><span class="sw" style="background:var(--acc4)"></span>금고에 쌓인 돈</h3><p class="h">계산기: 올해 쌓인 자본</p><p>올해 이미 받아서 금고에 넣어둔 임대료예요. 2025년 말 자본과 3분기 말 자본의 차이로 잡아요. 이미 번 돈이라 할인하지 않아요.</p></div>
+    <div class="card"><h3><span class="sw" style="background:var(--acc2)"></span>일회성 월세</h3><p class="h">계산기: 2026년 4분기 이익</p><p>올해 남은 석 달 치 월세예요. 한 번 받고 끝나는 돈이라 따로 떼서 더해요. 곧 들어오니 아주 조금만 할인해요.</p></div>
+    <div class="card"><h3><span class="sw" style="background:var(--acc)"></span>호황기 특별 계약</h3><p class="h">계산기: 명시 연도 이익 (2027년~)</p><p>상권이 뜨거워서 비싸게 들어온 세입자예요. 계약이 몇 년 갈지는 계산기에서 연도를 늘리고 줄여서 정해요. 1년 뒤 돈은 1년만큼, 2년 뒤 돈은 2년만큼 할인해요.</p></div>
+    <div class="card"><h3><span class="sw" style="background:var(--acc3)"></span>그 뒤의 평범한 월세</h3><p class="h">계산기: 정상 사업 (영구)</p><p>특별 계약이 끝나면 평범한 월세로 돌아간다고 봐요. 그 평범한 월세가 2021~2025년 평균 이익이고, 이걸 영원히 받는다고 가정해요.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>영원히 받는 월세는 얼마짜리일까</h2>
+  <p class="sub">끝없이 받는 돈도 값은 정해져 있어요. 먼 미래의 돈일수록 지금 가치가 작아지기 때문이에요. 공식은 하나예요: <b style="color:var(--ink)">가치 = 매년 받는 돈 ÷ (요구수익률 − 성장률)</b>. 부동산에서 말하는 캡레이트(수익률)로 건물값을 역산하는 것과 같아요.</p>
+  <div class="ex">
+    <div class="card"><p class="h">매년 1억, 요구수익률 5%, 월세 동결</p><div class="v">20억</div><p>1억 ÷ 5% = 20억. 20억을 주고 사면 해마다 5%를 버는 셈이에요.</p></div>
+    <div class="card"><p class="h">같은 건물, 월세가 매년 1%씩 오르면</p><div class="v a">25억</div><p>1억 ÷ (5% − 1%) = 25억. 성장률 1%p가 건물값을 25% 올려요.</p></div>
+    <div class="card"><p class="h">같은 건물, 요구수익률이 6%라면</p><div class="v">16.7억</div><p>1억 ÷ 6% = 16.7억. 요구수익률 1%p 차이로 값이 17% 떨어져요. 계산기의 민감도 표가 이걸 보여줘요.</p></div>
+  </div>
+  <p class="note">할인도 같은 원리예요. 할인율이 8%면 1년 뒤에 받을 1억은 지금 1억 ÷ 1.08 ≈ 9,259만 원이에요. 계산기는 기준일(2026년 11월 25일)부터 각 해의 중간까지 남은 기간만큼 할인해요.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>적정가에 사면 내 수익은 어디서 나올까</h2>
+  <p class="sub">적정가에 사서 나중에 그때의 적정가에 판다면, 총수익은 할인율(요구수익률)과 같아요. 할인율이 8%라면, 이익이 가정대로 들어올 때 연 8%를 벌어요. 이 수익이 월세로 들어오는지, 매각차익으로 들어오는지만 달라요. 매각차익은 따로 생기는 보너스가 아니에요. 아직 받지 않은 미래 월세를 다음 사람에게 넘기고 그 대가를 한 번에 받는 것뿐이에요.</p>
+  <div class="ex">
+    <div class="card"><p class="h">월세가 그대로인 건물 · 월세 1억, 요구수익률 5%</p><div class="v">5% = 5% + 0%</div><p>건물값은 20억이에요. 1년 뒤에도 남은 월세는 똑같으니 여전히 20억이에요. 월세 1억(5%)이 수익의 전부이고, 매각차익은 없어요.</p></div>
+    <div class="card"><p class="h">월세가 매년 1%씩 오르는 건물</p><div class="v a">5% = 4% + 1%</div><p>건물값은 25억이에요. 월세 1억은 4%이고, 1년 뒤 건물값이 25.25억으로 1% 올라요. 매각차익이 있지만, 오르는 월세가 가격에 반영된 것뿐이에요.</p></div>
+    <div class="card"><p class="h">금고에 현금 10억이 든 건물</p><div class="v">+10억 − 10억</div><p>현금이 들어 있으면 매입가도 10억 비싸져요. 10억을 내고 10억을 받은 셈이라 이득은 없어요. 계산기가 '올해 쌓인 자본'을 가치에 더하는 이유도 그 돈만큼 값을 치러야 하기 때문이에요.</p></div>
+  </div>
+  <div class="two" style="margin-top:24px">
+    <div>
+      <h3 style="font:800 20px/1.1 'Sofia Sans Condensed','Noto Sans KR',sans-serif;margin:0 0 8px">삼성전자는 월세를 금고에 넣는 건물이에요</h3>
+      <p style="margin:0">삼성전자는 이익을 전부 배당하지 않고 상당 부분을 회사에 쌓아요. 금고가 커지는 만큼 주가가 오르고, 그게 매각차익으로 보여요. 결국 내 몫의 월세가 가격 안에 쌓였다가 팔 때 나오는 거예요. 반대로 호황 이익이 배당으로 나가면 적정가는 그만큼 떨어져요. 돈은 이미 내 손에 들어와 있으니 손해는 아니에요.</p>
+    </div>
+    <div>
+      <h3 style="font:800 20px/1.1 'Sofia Sans Condensed','Noto Sans KR',sans-serif;margin:0 0 8px">할인율보다 더 버는 경우는 세 가지뿐이에요</h3>
+      <ul style="margin:0">
+        <li><b>싸게 사기</b>: 적정가보다 낮은 주가에 산 경우. 계산기의 기대수익률이 할인율보다 높게 나오는 상황이에요.</li>
+        <li><b>이익이 가정보다 좋기</b>: 호황이 더 길거나 정상 이익이 더 큰 경우. 내러티브가 숫자보다 좋게 풀린 거예요.</li>
+        <li><b>시장이 요구수익률을 낮추기</b>: 같은 이익에 더 높은 값을 쳐주는 경우. 부동산으로 치면 캡레이트가 내려가는 거예요.</li>
+      </ul>
+      <p class="note">그래서 계산기의 기대수익률과 할인율의 차이가 '싸게 산 덕분에 생기는 초과 몫'이에요.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>내러티브가 숫자로 바뀌는 자리</h2>
+    <p class="sub" style="margin-bottom:8px">《내러티브 앤 넘버스》의 핵심은 모든 숫자 뒤에 이야기가 있어야 한다는 거예요. 이 계산기에서 이야기는 네 군데로 들어가요.</p>
+    <ul>
+      <li><b>명시 연도를 몇 년으로 둘지</b>: AI 메모리 호황이 몇 년 갈 것인가</li>
+      <li><b>각 연도의 이익</b>: 호황의 높이. HBM 경쟁력과 가격이 어떻게 될 것인가</li>
+      <li><b>정상 이익 배수</b>: 호황이 끝난 뒤 회사가 예전보다 얼마나 커져 있을 것인가</li>
+      <li><b>할인율</b>: 이 이야기가 얼마나 불확실한가</li>
+    </ul>
+  </div>
+  <div>
+    <h2>지표 두 개 읽는 법</h2>
+    <ul>
+      <li><b>기대수익률</b>: 지금 주가에 샀을 때, 가정한 이익이 그대로 들어오면 매년 몇 %를 버는지. 건물로 치면 매입가 대비 실질 수익률이에요.</li>
+      <li><b>이익으로 매입가 채우기까지</b>: 할인 없이 이익을 쌓아서 매입가를 채우는 데 걸리는 시간이에요. 상가 투자에서 "몇 년 월세면 본전"이라고 말하는 것과 같아요. 다 채운 뒤에도 건물은 그대로 내 것이고 팔 수도 있어요. 다만 삼성전자는 이익 대부분을 배당하지 않고 회사에 쌓아서, 그 돈이 내 통장이 아니라 회사 자본으로 들어가 있어요.</li>
+      <li><b>현재 주가가 맞으려면</b>: 지금 가격을 정당화하려면 평범한 월세가 얼마여야 하는지를 거꾸로 계산해요.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>이 계산의 한계</h2>
+  <p class="sub" style="margin-bottom:10px">단순하게 만든 대가가 있어요. 결과는 정답이 아니라 "이 가정이면 이 값"이라는 뜻으로 봐 주세요.</p>
+  <table class="lim stack">
+    <thead><tr><th>한계</th><th>무슨 뜻인지</th><th>부동산으로 치면</th></tr></thead>
+    <tbody>
+      <tr><td>성장에 드는 공사비를 빼지 않았어요</td><td>순이익에서는 닳은 장비를 바꾸는 돈(감가상각비)이 이미 빠져 있어요. 하지만 회사를 키우는 데 드는 추가 공사비는 빠져 있지 않아요. 성장률을 0%보다 높게 두거나 정상 이익 배수를 1보다 크게 두면, 그 성장에 필요한 투자만큼 주주가 덜 가져간다고 봐야 해요. 다모다란은 '성장률 ÷ 자기자본이익률'만큼을 다시 넣어야 한다고 봐요. 성장률 2%, 자기자본이익률 10%라면 순이익의 20%예요.</td><td>층을 올려 월세가 오른다고 계산하면서 증축 공사비는 뺀 것</td></tr>
+      <tr><td>반도체는 건물이 빨리, 비싸게 낡아요</td><td>감가상각비는 과거에 산 장비 값을 기준으로 계산해요. 반도체는 공정이 바뀔 때마다 더 비싼 장비가 필요해서, 경쟁력을 지키는 데만 감가상각비보다 큰돈이 들 수 있어요. 그러면 성장하지 않아도 순이익이 실제로 쓸 수 있는 돈보다 크게 잡혀요. 2012~2025년에 삼성전자가 설비투자를 하고 남긴 현금(영업현금흐름 − 설비투자)은 순이익의 약 54%였어요.</td><td>수리비가 해마다 오르는데, 수선비를 옛날 공사비 기준으로만 떼어 둔 것</td></tr>
+      <tr><td>정상 이익이 과거 5년 평균이에요</td><td>2021~2025년이 앞으로의 '평범한 해'를 대표한다는 보장은 없어요.</td><td>지난 5년 월세 평균이 앞으로도 시세라고 믿는 것</td></tr>
+      <tr><td>가치 대부분이 '영원히'에서 나와요</td><td>정상 사업 덩어리가 전체의 큰 비중을 차지해요. 할인율과 성장률을 조금만 바꿔도 결과가 크게 흔들려요.</td><td>캡레이트 0.5%p에 건물값이 수억씩 바뀌는 것</td></tr>
+      <tr><td>호황 이익은 남의 추정이에요</td><td>2027년 이익은 증권사 컨센서스를 썼어요. 반도체 이익 전망은 자주, 크게 빗나가요.</td><td>중개사가 말한 "이 정도 월세는 받아요"</td></tr>
+      <tr><td>쌓인 자본이 전부 돈은 아니에요</td><td>올해 늘어난 자본은 현금일 수도, 설비나 재고일 수도 있어요. 배당이나 자사주로 주주에게 돌아온다는 보장도 없어요.</td><td>금고 돈인 줄 알았는데 건물 수리에 이미 쓴 돈</td></tr>
+      <tr><td>회사가 영원히 지금처럼 간다고 봐요</td><td>경쟁 구도, 기술 변화, 지정학 위험이 바뀌면 정상 이익 자체가 달라져요.</td><td>상권이 영원히 유지된다는 가정</td></tr>
+      <tr><td>빠진 것들</td><td>세금(배당소득세), 환율, 금리 변화는 반영하지 않았어요. 할인 시점도 '각 해의 중간'으로 단순하게 잡았어요.</td><td>취득세·보유세를 뺀 수익률 계산</td></tr>
+    </tbody>
+  </table>
+  <div class="presets"><button data-go="calc" class="on">계산기로 가기</button></div>
+</div></section>
+</div>
+
+<!-- ===================== 계산기 ===================== -->
+<div class="view" id="v-calc" role="tabpanel" aria-labelledby="t-calc" hidden>
+<section class="band"><div class="wrap">
+  <h1>삼성전자 주당 적정가치</h1>
+  <p class="sub" id="assume"></p>
+  <div class="house" id="house" aria-label="가치 구성을 건물로 그린 그림"></div>
+  <div class="stack-bar" id="bar" aria-label="가치 구성 막대"></div>
+  <div class="legend" id="legend"></div>
+  <div class="big" id="vps" style="margin-top:44px">–</div>
+  <div style="margin-top:14px">
+    <div class="vs" id="vs"></div>
+    <div class="irr" id="irr"></div>
+    <div class="irr" id="pay"></div>
+  </div>
+  <div class="kv" id="kv" style="margin-top:18px"></div>
+  <div class="presets" role="group" aria-label="초기화">
+    <button data-p="reset">처음 값으로</button>
+    <button id="histReset" type="button">정상 이익 복구</button>
+  </div>
+  <div class="err" id="err" aria-live="polite"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+  <div class="card">
+    <h3>시장·자본</h3>
+    <p class="h">2026년 3분기 보고서 기준</p>
+    <label for="price">현재 주가 <span class="u">원</span></label>
+    <input type="text" inputmode="decimal" class="cm" id="price">
+    <label for="sh">유통주식수 <span class="u">주 (보통+우선, 자사주 차감)</span></label>
+    <input type="text" inputmode="numeric" class="cm" id="sh">
+    <label for="cap">3분기 말 지배주주자본 <span class="u">조원</span></label>
+    <input type="text" inputmode="decimal" class="cm" id="cap">
+    <p class="note" id="bpsnote" style="color:var(--ink)"></p>
+    <label for="cap0">2025년 말 지배주주자본 <span class="u">조원 · 정상 사업 기반</span></label>
+    <input type="text" inputmode="decimal" class="cm" id="cap0">
+    <p class="note">두 자본의 차이가 올해 이미 벌어서 쌓아둔 돈이에요.</p>
+  </div>
+  <div class="card">
+    <h3>확실히 버는 돈</h3>
+    <p class="h">지배주주 순이익 (컨센서스를 직접 고쳐 쓰세요)</p>
+    <label for="q4">2026년 4분기 순이익 <span class="u">조원</span></label>
+    <input type="number" id="q4" step="1">
+    <div id="years"></div>
+    <button class="add" id="addY"></button>
+    <p class="note">연도를 추가하면 호황이 그만큼 더 간다는 가정이에요. 마지막 연도 다음 해부터는 오른쪽 정상 이익을 영원히 번다고 계산해요. 호황으로 번 돈은 배당으로 받든 회사에 남든 전부 주주 몫으로 계산해요.</p>
+  </div>
+  <div class="card">
+    <h3 id="normH">정상 이익</h3>
+    <p class="h">2021~2025년 지배주주 순이익 <span class="u">조원</span></p>
+    <div class="hist" id="hist"></div>
+    <label for="mult">정상 이익 배수 <span class="u">× 평균 · 회사 규모 커진 것 반영</span></label>
+    <div class="row2"><input type="range" id="multr" min="0.5" max="3" step="0.05" aria-label="정상 이익 배수 슬라이더"><input type="number" id="mult" step="0.05"></div>
+    <p class="note" id="multtxt" style="color:var(--ink);font-size:15px"></p>
+    <label for="r">할인율 <span class="u">% (요구수익률)</span></label>
+    <div class="row2"><input type="range" id="rr" min="5" max="20" step="0.5" aria-label="할인율 슬라이더"><input type="number" id="r" step="0.5"></div>
+    <label for="g">영구성장률 <span class="u">% / 년</span></label>
+    <div class="row2"><input type="range" id="gr" min="-2" max="5" step="0.5" aria-label="성장률 슬라이더"><input type="number" id="g" step="0.5"></div>
+    <div class="formula" id="tvbox" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 id="pbrH">주가가 그대로라면 PBR은 이렇게 내려가요</h2>
+  <p class="sub" id="pbrSub" style="margin-bottom:6px"></p>
+  <div class="fig" id="pbrFig"><svg id="pbrSvg" role="img" aria-label="연도별 PBR 그래프"></svg></div>
+  <p class="note">주가와 주식수는 지금 값 그대로 두고, 번 이익이 배당 없이 전부 자본에 쌓인다고 가정했어요. 배당이나 자사주 매입으로 돈이 나가면 자본이 덜 쌓여서 PBR이 이것보다 천천히 내려가요. 이익은 위에 입력한 값(4분기·명시 연도·정상 이익)을 그대로 써요.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>할인율 × 명시 연도 이익 민감도</h2>
+    <p class="sub" style="margin-bottom:10px">주당 가치(원). 열은 명시 연도 이익을 모두 같은 비율로 늘리거나 줄인 값이에요. 할인율은 지금 입력값 ±3%p. 붉은 칸은 현재 주가보다 높은 값, 테두리는 지금 입력한 조합이에요.</p>
+    <div class="scroll"><table id="sens"></table></div>
+  </div>
+  <div>
+    <h2>현재 주가가 맞으려면</h2>
+    <p class="sub" id="needsub"></p>
+    <div class="need" id="need">–</div>
+    <p id="needtxt" style="margin:0"></p>
+    <h2 style="margin-top:28px">계산식</h2>
+    <ul class="note" style="font-size:14px" id="formulas"></ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<footer>
+  기본값 출처: 지배주주자본·주식수는 삼성전자 2026년 3분기 보고서, 2021~2025년 순이익은 공시정보, 4분기는 Investing.com 컨센서스 EPS 16,409원 × 주식수, 2027년은 하나증권(2026.11.23) 영업이익 624조원에 순이익률 76% 가정이에요. 2028년 이후 연도를 추가할 때 들어가는 기본값은 바로 앞 연도 값을 복사한 것일 뿐 전망이 아니에요. 세금·배당소득세는 반영하지 않았어요. 투자 권유가 아닌 계산 도구예요.
+</footer>
+</div></section>
+</div>
+
+<!-- ===================== HISTORY ===================== -->
+<div class="view" id="v-history" role="tabpanel" aria-labelledby="t-history" hidden>
+<section class="band"><div class="wrap">
+  <h1>삼성전자는 번 돈을 얼마나 다시 넣었을까</h1>
+  <p class="sub">2012~2025년 사업보고서 14개의 연결 현금흐름표로 그렸어요. 단위는 조원이에요. 막대와 점에 마우스를 올리면 정확한 값이 나와요.</p>
+  <div class="ex" style="margin-top:18px">
+    <div class="card"><p class="h">14년 동안 영업으로 번 현금</p><div class="v">778.7조</div><p>순이익 444.9조에 감가상각비처럼 현금이 나가지 않는 비용을 되돌려 더한 돈이에요.</p></div>
+    <div class="card"><p class="h">설비에 다시 넣은 돈 (CapEx)</p><div class="v a">536.3조</div><p>영업으로 번 현금의 69%, 순이익으로 치면 121%예요.</p></div>
+    <div class="card"><p class="h">주주에게 돌려준 돈</p><div class="v">141.4조</div><p>배당과 자사주 매입을 합친 돈으로, 순이익의 32%예요.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>순이익만 보면 왜 헷갈릴까</h2>
+    <p style="margin:0 0 10px">감가상각비는 예전에 산 장비 값을 몇 년에 나눠 비용으로 빼는 거예요. 장부에서는 비용이지만 올해 통장에서 나간 돈은 없어요. 그래서 회사가 실제로 손에 쥔 현금은 대략 <b>순이익 + 감가상각비</b>이고, 이게 영업현금흐름에 가까워요.</p>
+    <p style="margin:0">반대로 설비투자 중 감가상각비만큼은 닳은 장비를 새것으로 바꾸는 돈이에요. 건물로 치면 매년 드는 리모델링비라서, 회사가 커지는 투자는 아니에요.</p>
+  </div>
+  <div>
+    <h2>그래서 두 가지로 봐요</h2>
+    <ul style="margin:0">
+      <li><b>설비투자 ÷ 영업현금흐름</b>: 실제로 번 현금 중 몇 %를 다시 설비에 넣었나. 현금끼리 비교라서 가장 직관적이에요.</li>
+      <li><b>(설비투자 − 감가상각비) ÷ 순이익</b>: 리모델링비를 빼고, 회사를 키우는 데 쓴 돈이 순이익의 몇 %인가.</li>
+    </ul>
+    <p class="note">감가상각비를 '유지에 드는 돈'으로 보는 건 어림값이에요. 반도체는 장비 값이 빨리 오르고 공정이 자주 바뀌어서, 실제 유지비는 이보다 클 수 있어요.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>실제로 번 현금과 설비투자</h2>
+  <p class="sub">왼쪽 막대(순이익 + 감가상각비)가 대략 손에 쥔 현금이고, 오른쪽 붉은 막대가 설비에 쓴 돈이에요. 붉은 막대가 순이익보다 길어도 이상한 게 아니에요. 2023년에는 쥔 현금보다도 많이 썼어요.</p>
+  <div class="legend"><span><b style="background:var(--ink)"></b>순이익</span><span><b style="background:var(--acc4)"></b>감가상각비 (무형자산상각비 포함)</span><span><b style="background:var(--acc)"></b>설비투자 (유형 + 무형자산 취득)</span></div>
+  <div class="fig"><svg id="hs1" role="img" aria-label="연도별 순이익, 감가상각비, 설비투자 막대그래프"></svg></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>번 현금 중 설비에 넣은 비율</h2>
+  <p class="sub">붉은 선은 영업으로 번 현금 중 설비에 다시 넣은 비율이에요. 대부분 50~85% 사이이고, 2023년에만 100%를 넘었어요. 회색 선은 순이익 중 배당과 자사주로 돌려준 비율이에요. 2015년부터 크게 올랐어요.</p>
+  <div class="legend"><span><b style="background:var(--acc)"></b>설비투자 ÷ 영업현금흐름</span><span><b style="background:var(--acc4)"></b>주주환원 ÷ 순이익</span></div>
+  <div class="fig"><svg id="hs2" role="img" aria-label="연도별 재투자 비율과 주주환원율 선그래프"></svg></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>리모델링비를 빼고 순수하게 늘린 투자</h2>
+  <p class="sub">설비투자에서 감가상각비를 뺀 돈이에요. 2017년과 2021~2023년에 크게 늘렸고, 2019년에는 닳는 만큼도 다 채우지 않았어요. 2013~2025년 합계는 126.4조로, 같은 기간 순이익의 30%예요.</p>
+  <div class="fig"><svg id="hs3" role="img" aria-label="연도별 순재투자 막대그래프"></svg></div>
+  <p class="note">2012년은 보고서에 무형자산상각비가 없어서 빼고 그렸어요. 첫 그래프의 2012년 감가상각비도 유형자산 몫만 들어 있어요.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>주주 몫(자본)은 이렇게 불어났어요</h2>
+  <p class="sub">자본은 회사 재산에서 빚을 뺀, 주주가 가진 몫이에요. 건물로 치면 대출을 갚고 남는 내 지분이에요. 여기서는 비지배지분을 뺀 지배주주자본을 썼어요. 계산기의 '지배주주자본'과 같은 기준이에요.</p>
+  <div class="ex" style="margin-top:14px">
+    <div class="card"><p class="h">2012년 말 → 2025년 말</p><div class="v">117.1 → 424.3조</div><p>13년 만에 3.6배가 됐어요.</p></div>
+    <div class="card"><p class="h">연평균 증가율</p><div class="v a">연 10.4%</div><p>주주 몫이 해마다 평균 이만큼씩 불어났어요.</p></div>
+    <div class="card"><p class="h">2012~2025년 늘어난 자본 327.2조의 출처</p><div class="v">436.4 − 141.4 + 32.2</div><p>지배주주 순이익에서 주주환원을 빼고, 환율 같은 기타 변동을 더한 값이에요.</p></div>
+  </div>
+  <div class="fig" style="margin-top:18px"><svg id="hs4" role="img" aria-label="연도별 지배주주자본 막대그래프"></svg></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>해마다 자본이 왜 늘었나</h2>
+  <p class="sub">자본은 번 이익만큼 늘고, 배당과 자사주 매입으로 나간 만큼 줄어요. 나머지 '기타'는 해외 법인 재산을 원화로 바꿀 때 생기는 환율 차이, 갖고 있는 주식의 평가손익 같은 거예요. 붉은 점이 그해 자본이 실제로 늘어난 크기예요.</p>
+  <div class="legend"><span><b style="background:var(--ink)"></b>지배주주 순이익 (+)</span><span><b style="background:var(--acc4)"></b>주주환원: 배당 + 자사주 (−)</span><span><b style="background:var(--acc2)"></b>기타: 환율·평가손익 등</span><span><b style="background:var(--acc);border-radius:50%"></b>자본 순증가</span></div>
+  <div class="fig"><svg id="hs5" role="img" aria-label="연도별 자본 증감 원인 막대그래프"></svg></div>
+  <p class="note">주주환원은 현금흐름표의 배당금 지급과 자기주식 취득이에요. 배당금 지급에는 자회사가 소수주주에게 준 배당이 조금 섞여 있어서, 그만큼 '기타'에 오차가 들어가요. 자본은 각 연도 사업보고서의 요약재무정보에 있는 지배기업 소유주지분이에요.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<footer>
+  출처: 삼성전자 2012~2025년 사업보고서(DART) 연결 현금흐름표와 연결재무제표 주석(비용의 성격별 분류). 주주환원은 그해에 실제로 현금이 나간 배당금 지급과 자기주식 취득을 더한 값이라, 회사가 발표하는 결의 기준 주주환원율과는 다를 수 있어요. 2021년 배당에는 2020년 결산 특별배당이 들어 있어요.
+</footer>
+</div></section>
+</div>
+
+<script>
+{
+const HY=[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const NI=[23.845,30.475,23.394,19.060,22.726,42.187,44.345,21.739,26.408,39.907,55.654,15.487,34.451,45.207];
+const OCF=[37.973,46.707,36.975,40.062,47.386,62.162,67.032,45.383,65.287,65.105,62.181,44.137,72.983,85.315];
+const CX=[23.616,24.092,23.367,27.382,25.191,43.776,30.577,28.618,40.272,49.829,53.127,60.534,53.742,52.153];
+const DA=[14.835,16.445,18.053,20.931,20.713,22.117,26.482,29.598,30.336,34.247,39.108,38.667,42.631,46.927];
+const RET=[1.265,1.250,3.359,8.145,10.823,15.155,11.069,9.639,9.677,20.510,9.814,9.864,12.701,18.086];
+const $=id=>document.getElementById(id);
+const f1=n=>(Math.round(n*10)/10).toLocaleString('ko-KR',{maximumFractionDigits:1});
+const pc=v=>Math.round(v*100)+'%';
+const n=HY.length;
+function box(id){const sv=$(id),W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return null;const mL=40,mR=10,mT=22,mB=30;return{sv,W,H,mL,mR,mT,mB,iw:W-mL-mR,ih:H-mT-mB,gw:(W-mL-mR)/n}}
+const yl=(i,gw)=>gw<46?"'"+String(HY[i]).slice(2):String(HY[i]);
+function xlabels(b){let g='';for(let i=0;i<n;i++)g+=`<text x="${b.mL+b.gw*(i+.5)}" y="${b.H-8}" text-anchor="middle">${yl(i,b.gw)}</text>`;return g}
+function c1(){const b=box('hs1');if(!b)return;
+  const maxV=Math.ceil(Math.max(...HY.map((_,i)=>Math.max(NI[i]+DA[i],CX[i])))*1.06/20)*20;
+  const y=v=>b.mT+b.ih*(1-v/maxV);let g='';
+  for(let v=0;v<=maxV;v+=20)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const bw=Math.min(b.gw*0.38,28);
+  HY.forEach((yr,i)=>{const cx=b.mL+b.gw*(i+.5),x1=cx-bw-1,x2=cx+1;
+    g+=`<rect x="${x1}" y="${y(NI[i])}" width="${bw}" height="${y(0)-y(NI[i])}" fill="var(--ink)"><title>${yr}년 순이익 ${f1(NI[i])}조</title></rect>`;
+    g+=`<rect x="${x1}" y="${y(NI[i]+DA[i])}" width="${bw}" height="${y(NI[i])-y(NI[i]+DA[i])}" fill="var(--acc4)"><title>${yr}년 감가상각비 ${f1(DA[i])}조${i===0?' (유형자산 몫만)':''} · 순이익과 합쳐 ${f1(NI[i]+DA[i])}조</title></rect>`;
+    g+=`<rect x="${x2}" y="${y(CX[i])}" width="${bw}" height="${y(0)-y(CX[i])}" fill="var(--acc)"><title>${yr}년 설비투자 ${f1(CX[i])}조 · 순이익의 ${pc(CX[i]/NI[i])}</title></rect>`;
+    if(b.gw>=52){g+=`<text class="v" x="${x2+bw/2}" y="${y(CX[i])-5}" text-anchor="middle">${Math.round(CX[i])}</text>`;
+      const hN=y(0)-y(NI[i]),hD=y(NI[i])-y(NI[i]+DA[i]);
+      if(hN>=16)g+=`<text x="${x1+bw/2}" y="${y(NI[i])+13}" text-anchor="middle" style="fill:var(--bg);font-weight:600">${Math.round(NI[i])}</text>`;
+      if(hD>=16)g+=`<text x="${x1+bw/2}" y="${y(NI[i]+DA[i])+13}" text-anchor="middle" style="fill:#fff;font-weight:600">${Math.round(DA[i])}</text>`}});
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  b.sv.innerHTML=g+xlabels(b)}
+function c2(){const b=box('hs2');if(!b)return;
+  const r1=HY.map((_,i)=>CX[i]/OCF[i]),r2=HY.map((_,i)=>RET[i]/NI[i]);
+  const maxV=Math.ceil(Math.max(...r1,...r2)*1.1*4)/4;
+  const y=v=>b.mT+b.ih*(1-v/maxV),X=i=>b.mL+b.gw*(i+.5);let g='';
+  for(let v=0;v<=maxV+1e-9;v+=0.25)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`;
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(1)}" y2="${y(1)}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${b.mL+6}" y="${y(1)-6}">번 현금 전부</text>`;
+  const line=(r,col,lab,up,name)=>{let s=`<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${r.map((v,i)=>X(i)+','+y(v)).join(' ')}"/>`;
+    r.forEach((v,i)=>{s+=`<circle cx="${X(i)}" cy="${y(v)}" r="4.5" fill="${col}" stroke="var(--bg)" stroke-width="2"><title>${HY[i]}년 ${name} ${pc(v)}</title></circle>`;
+      if(b.gw>=40)s+=`<text class="v" x="${X(i)}" y="${up?y(v)-10:y(v)+18}" text-anchor="middle">${pc(v)}</text>`});return s};
+  g+=line(r2,'var(--acc4)','',false,'주주환원 ÷ 순이익')+line(r1,'var(--acc)','',true,'설비투자 ÷ 영업현금흐름');
+  b.sv.innerHTML=g+xlabels(b)}
+function c3(){const b=box('hs3');if(!b)return;
+  const nr=HY.map((_,i)=>i===0?null:CX[i]-DA[i]);const vals=nr.filter(v=>v!==null);
+  const maxV=Math.ceil(Math.max(...vals)*1.15/5)*5,minV=Math.min(0,Math.floor(Math.min(...vals)/5)*5);
+  const y=v=>b.mT+b.ih*(1-(v-minV)/(maxV-minV));let g='';
+  for(let v=minV;v<=maxV;v+=5)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const bw=Math.min(b.gw*0.6,40);
+  nr.forEach((v,i)=>{const cx=b.mL+b.gw*(i+.5);
+    if(v===null){g+=`<text x="${cx}" y="${y(0)-6}" text-anchor="middle">–</text>`;return}
+    const top=Math.min(y(v),y(0)),h=Math.abs(y(v)-y(0));
+    g+=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${Math.max(h,1)}" fill="${v>=0?'var(--acc)':'var(--acc4)'}"><title>${HY[i]}년 순재투자 ${f1(v)}조 · 순이익의 ${pc(v/NI[i])}</title></rect>`;
+    if(b.gw>=30)g+=`<text class="v" x="${cx}" y="${v>=0?y(v)-6:y(v)+16}" text-anchor="middle">${f1(v)}</text>`});
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  b.sv.innerHTML=g+xlabels(b)}
+const EQ0=97.090,EQ=[117.094,144.443,162.182,172.877,186.424,207.213,240.069,254.915,267.670,296.238,345.186,353.234,391.688,424.313];
+const NIC=[23.185,29.821,23.082,18.695,22.416,41.345,43.891,21.505,26.091,39.244,54.730,14.473,33.621,44.261];
+function c4(){const b=box('hs4');if(!b)return;
+  const maxV=Math.ceil(Math.max(...EQ)*1.1/100)*100;const y=v=>b.mT+b.ih*(1-v/maxV);let g='';
+  for(let v=0;v<=maxV;v+=100)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const bw=Math.min(b.gw*0.62,42);
+  EQ.forEach((v,i)=>{const cx=b.mL+b.gw*(i+.5),prev=i?EQ[i-1]:EQ0;
+    g+=`<rect x="${cx-bw/2}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" fill="${i===n-1?'var(--acc)':'var(--ink)'}"><title>${HY[i]}년 말 지배주주자본 ${f1(v)}조 · 전년보다 ${f1(v-prev)}조 (${((v/prev-1)*100).toFixed(1)}%) 증가</title></rect>`;
+    if(b.gw>=34)g+=`<text class="v" x="${cx}" y="${y(v)-6}" text-anchor="middle">${Math.round(v)}</text>`});
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  b.sv.innerHTML=g+xlabels(b)}
+function c5(){const b=box('hs5');if(!b)return;
+  const ch=EQ.map((v,i)=>v-(i?EQ[i-1]:EQ0)),oth=ch.map((c,i)=>c-NIC[i]+RET[i]);
+  const hi=Math.max(...HY.map((_,i)=>NIC[i]+Math.max(oth[i],0),...ch)),lo=Math.min(...HY.map((_,i)=>-RET[i]+Math.min(oth[i],0)));
+  const maxV=Math.ceil(hi*1.08/10)*10,minV=Math.floor(lo*1.1/10)*10;
+  const y=v=>b.mT+b.ih*(1-(v-minV)/(maxV-minV));let g='';
+  for(let v=minV;v<=maxV;v+=10)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const bw=Math.min(b.gw*0.56,40);
+  const r=(x,a,c,col,t)=>`<rect x="${x}" y="${Math.min(y(a),y(c))}" width="${bw}" height="${Math.max(Math.abs(y(a)-y(c)),1)}" fill="${col}"><title>${t}</title></rect>`;
+  HY.forEach((yr,i)=>{const cx=b.mL+b.gw*(i+.5),x=cx-bw/2,o=oth[i];
+    g+=r(x,0,NIC[i],'var(--ink)',`${yr}년 지배주주 순이익 +${f1(NIC[i])}조`);
+    g+=r(x,0,-RET[i],'var(--acc4)',`${yr}년 주주환원 −${f1(RET[i])}조`);
+    if(o>=0)g+=r(x,NIC[i],NIC[i]+o,'var(--acc2)',`${yr}년 기타 +${f1(o)}조`);
+    else g+=r(x,-RET[i],-RET[i]+o,'var(--acc2)',`${yr}년 기타 ${f1(o)}조`);
+    g+=`<circle cx="${cx}" cy="${y(ch[i])}" r="5" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"><title>${yr}년 자본 순증가 ${f1(ch[i])}조</title></circle>`;
+    if(b.gw>=40)g+=`<text class="v" x="${cx}" y="${y(Math.max(ch[i],NIC[i]+Math.max(o,0)))-8}" text-anchor="middle">+${f1(ch[i])}</text>`});
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  b.sv.innerHTML=g+xlabels(b)}
+[['hs1',c1],['hs2',c2],['hs3',c3],['hs4',c4],['hs5',c5]].forEach(([id,fn])=>{new ResizeObserver(()=>fn()).observe($(id));fn()});
+}
+</script>
+
+<script>
+{
+const FIRST=2027,MAXY=10;
+const D={price:200000,sh:6520979017,cap:605.444,cap0:424.313,q4:107.0,years:[475],mult:1,r:8,g:0,hist:[39.24,54.73,14.47,33.62,44.26]};
+const P={base:{years:[475],r:8,g:0,mult:1},cons:{years:[410],r:10,g:0,mult:1},opt:{years:[520],r:8,g:1,mult:1.3}};
+const yrs=[2021,2022,2023,2024,2025];
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const fj=n=>(Math.round(n*10)/10).toLocaleString('ko-KR',{maximumFractionDigits:1});
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=clone(D);
+try{
+  let s=localStorage.getItem('sec_val_v4');
+  if(s){const o=JSON.parse(s);if(o&&Array.isArray(o.hist)&&Array.isArray(o.years)&&o.years.length)S=Object.assign(S,o)}
+  else if((s=localStorage.getItem('sec_val_v3'))){const o=JSON.parse(s);if(o&&Array.isArray(o.hist)){const {ni27,...rest}=o;S=Object.assign(S,rest);if(typeof ni27==='number')S.years=[ni27]}}
+}catch(e){}
+const lastY=()=>FIRST+S.years.length-1;
+
+$('hist').innerHTML=yrs.map((y,i)=>`<div><input type="number" step="0.1" id="h${i}" aria-label="${y}년 순이익"><small>${y}</small></div>`).join('');
+const fields=['price','sh','cap','cap0','q4','mult','r','g'];
+const sliders={mult:'multr',r:'rr',g:'gr'};
+const cm=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:6});
+
+function drawYears(){
+  const n=S.years.length;
+  $('years').innerHTML=S.years.map((v,i)=>{const y=FIRST+i;const last=i===n-1&&n>1;
+    return `<label for="y${i}">${y}년 순이익 <span class="u">조원</span></label>
+    <div class="row3"><input type="range" id="yr${i}" data-i="${i}" min="0" max="800" step="5" aria-label="${y}년 순이익 슬라이더" value="${v}"><input type="number" id="y${i}" data-i="${i}" step="5" value="${v}">${last?`<button class="x" data-del="${i}" aria-label="${y}년 삭제" title="${y}년 삭제">−</button>`:'<span></span>'}</div>`}).join('');
+  const b=$('addY');b.textContent=n>=MAXY?`최대 ${MAXY}개 연도까지`:`+ ${lastY()+1}년 추가`;b.disabled=n>=MAXY;
+}
+function fill(){
+  fields.forEach(k=>{$(k).value=$(k).classList.contains('cm')?cm(S[k]):S[k];if(sliders[k])$(sliders[k]).value=S[k]});
+  S.hist.forEach((v,i)=>$('h'+i).value=Number(v).toFixed(2));
+  drawYears();
+}
+function calc(s){
+  const r=s.r/100,g=s.g/100,n=s.years.length;
+  const avg=s.hist.reduce((a,b)=>a+b,0)/s.hist.length;
+  const En=avg*s.mult;
+  const excess=s.cap-s.cap0;
+  const q4=s.q4*Math.pow(1+r,-0.1);
+  const yv=s.years.map((v,i)=>v*Math.pow(1+r,-(0.6+i)));
+  const exp=yv.reduce((a,b)=>a+b,0);
+  const tdisc=n-0.4;
+  const tv=En/(r-g);
+  const normal=tv*Math.pow(1+r,-tdisc);
+  const total=excess+q4+exp+normal;
+  return{avg,En,excess,q4,yv,exp,tv,tdisc,normal,total,vps:total*1e12/s.sh};
+}
+function drawBar(c){
+  const mc=S.price*S.sh/1e12,T=lastY()+1,n=S.years.length;
+  const ps=[['올해 쌓인 자본',c.excess,'var(--acc4)',''],['일회성 월세 (2026년 4분기)',c.q4,'var(--acc2)','light'],[`기본 임대층 (${T}년~ 영원히)`,c.normal,'var(--acc3)','inv'],[n===1?`${FIRST}년 특별 계약층`:`${FIRST}~${lastY()}년 특별 계약층`,c.exp,'var(--acc)','']];
+  const maxV=Math.max(c.total,mc)*1.04;
+  $('bar').innerHTML=ps.map(([nm,v,col,cls])=>{const w=Math.max(v,0)/maxV*100;return `<div class="seg ${cls}" style="width:${w}%;background:${col}" title="${nm} ${fj(v)}조원"><span>${fj(v)}조</span></div>`}).join('')+
+    `<div class="price${mc/maxV>0.7?' flip':''}" style="left:${mc/maxV*100}%"><i>현재 시총 ${fj(mc)}조</i></div>`;
+  $('legend').innerHTML=ps.map(([nm,v,col])=>`<span><b style="background:${col}"></b>${nm} <em>${fj(v)}조 · ${fmt(v*1e12/S.sh)}원</em></span>`).join('');
+}
+function fitBar(){
+  document.querySelectorAll('#bar .seg').forEach(g=>{g.classList.remove('tight','vert');const sp=g.querySelector('span');if(!sp)return;
+    if(sp.offsetWidth+12<=g.clientWidth)return;g.classList.add('tight');
+    if(sp.offsetWidth+6<=g.clientWidth)return;g.classList.remove('tight');g.classList.add('vert')});
+}
+function pbrPts(){
+  const mc=S.price*S.sh/1e12,c=calc(S);let eq=S.cap;const pts=[['3Q말',eq]];
+  eq+=S.q4;pts.push(['2026',eq]);
+  S.years.forEach((v,i)=>{eq+=v;pts.push([String(FIRST+i),eq])});
+  let y=lastY(),e=c.En;const end=Math.max(2040,y+5);
+  while(y<end){y++;eq+=e;e*=1+S.g/100;pts.push([String(y),eq])}
+  return pts.map(([l,q])=>({l,q,p:mc/q}));
+}
+function drawPbr(){
+  const sv=$('pbrSvg');const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
+  const pts=pbrPts(),n=pts.length;
+  const mL=40,mR=18,mT=26,mB=30,iw=W-mL-mR,ih=H-mT-mB;
+  const maxP=Math.max(...pts.map(d=>d.p),1)*1.12;
+  const X=i=>mL+iw*i/(n-1),Y=v=>mT+ih*(1-v/maxP);
+  const step=maxP>4?1:0.5;let g='';
+  for(let v=0;v<=maxP+1e-9;v+=step){g+=`<line x1="${mL}" x2="${W-mR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line2)"/><text x="${mL-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`}
+  g+=`<line x1="${mL}" x2="${W-mR}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${mL+6}" y="${Y(1)+16}">PBR 1배</text>`;
+  const every=iw/(n-1)<40?2:1;const show=i=>i===n-1||(i%every===0&&!(every>1&&i===n-2));
+  pts.forEach((d,i)=>{if(!show(i))return;const lab=i===0?d.l:(iw/(n-1)<40?"'"+d.l.slice(2):d.l);g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${lab}</text>`});
+  g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${pts.map((d,i)=>X(i)+','+Y(d.p)).join(' ')}"/>`;
+  pts.forEach((d,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(d.p)}" r="${i===0?6:4.5}" fill="${i===0?'var(--ink)':'var(--acc)'}" stroke="var(--bg)" stroke-width="2"><title>${d.l} PBR ${d.p.toFixed(2)}배 · 자본 ${fj(d.q)}조</title></circle>`;
+    if(show(i))g+=`<text class="v" x="${X(i)}" y="${Y(d.p)-11}" text-anchor="middle">${d.p.toFixed(2)}</text>`});
+  sv.innerHTML=g;
+  const cross=pts.find(d=>d.p<1),last=pts[n-1];
+  $('pbrSub').textContent=`지금 ${fmt(S.price)}원 기준 PBR ${pts[0].p.toFixed(2)}배에서 ${last.l}년 말 ${last.p.toFixed(2)}배까지 내려가요. ${cross?(cross.l==='3Q말'?'이미 1배 아래예요.':cross.l+'년 말에 1배 아래로 내려가요.'):'이 기간 안에는 1배 아래로 내려가지 않아요.'}`;
+}
+function drawHouse(c,el){
+  const ps=v=>fmt(v*1e12/S.sh)+'원';
+  const mc=S.price*S.sh/1e12,T=lastY()+1,d=(c.total/mc-1)*100;
+  let h=`<div class="b roof"></div><div class="lab top"><b>건물 감정가 (회사 전체 가치)</b><em class="k">${fj(c.total)}조 · 주당 ${ps(c.total)}</em><span>매입가(현재 시총) ${fj(mc)}조 · 주당 ${fmt(S.price)}원 → 감정가가 매입가보다 ${Math.abs(d).toFixed(1)}% ${d>=0?'높아요':'낮아요'}</span></div>`;
+  for(let i=S.years.length-1;i>=0;i--){const y=FIRST+i;
+    h+=`<div class="b fl" style="background:var(--acc)"></div><div class="lab"><b>${y}년 특별 계약층</b><span>호황기 비싸게 들어온 세입자 · ${y}년에 받을 돈 ${fj(S.years[i])}조, ${(0.6+i).toFixed(1)}년 할인</span><em>지금 가치 ${fj(c.yv[i])}조 · 주당 ${ps(c.yv[i])}</em></div>`}
+  h+=`<div class="b fl base" style="background:var(--acc3)"><i>∞</i></div><div class="lab"><b>기본 임대층 (${T}년~ 영원히)</b><span>특별 계약이 끝난 뒤 평범한 월세 · 매년 ${fj(c.En)}조 ÷ (${S.r}% − ${S.g}%) = ${fj(c.tv)}조, ${c.tdisc.toFixed(1)}년 할인</span><em>지금 가치 ${fj(c.normal)}조 · 주당 ${ps(c.normal)}</em></div>`;
+  h+=`<div class="b fl ent" style="background:var(--acc2)"></div><div class="lab"><b>일회성 월세 · 2026년 4분기</b><span>올해 남은 석 달 치 월세 ${fj(S.q4)}조, 한 번 받고 끝 · 0.1년 할인</span><em>지금 가치 ${fj(c.q4)}조 · 주당 ${ps(c.q4)}</em></div>`;
+  h+=`<div class="ground"></div>`;
+  h+=`<div class="b fl vault"></div><div class="lab under"><b>지하 금고 · 올해 쌓인 자본</b><span>올해 이미 벌어서 쌓아둔 돈 (3분기 말 자본 − 2025년 말 자본) · 할인 없음</span><em>${fj(c.excess)}조 · 주당 ${ps(c.excess)}</em></div>`;
+  el.innerHTML=h;
+}
+function render(){
+  const e=$('err');
+  if(!(S.r>S.g)){e.textContent='할인율이 성장률보다 커야 계산할 수 있어요.';return}
+  if(!(S.sh>0)){e.textContent='주식수를 입력하세요.';return}
+  e.textContent='';
+  const c=calc(S),n=S.years.length,L=lastY(),T=L+1;
+  const span=n===1?`${FIRST}년`:`${FIRST}~${L}년`;
+  $('assume').textContent=`가정: 2026년 4분기와 ${span} 이익은 확실히 벌고, ${T}년부터는 2021~2025년 평균 이익(정상 이익)을 영원히 번다. 기준일은 2026년 11월 25일이에요.`;
+  $('normH').textContent=`${T}년 이후 정상 이익 (영구)`;
+  $('bpsnote').innerHTML=`→ 현재 BPS <b>${fmt(S.cap*1e12/S.sh)}원</b> (3분기 말 자본 ÷ 유통주식수)`;
+  $('multtxt').innerHTML=`→ ${T}년부터 매년 <b>${c.En.toFixed(2)}조원</b> 번다는 뜻이에요 (평균 ${c.avg.toFixed(2)}조 × ${(+S.mult).toFixed(2)})`;
+  $('tvbox').innerHTML=`<b>${T}년부터 영원히 버는 돈의 가치</b><div class="eq">${fj(c.En)}조 ÷ (${S.r}% − ${S.g}%) = ${fj(c.tv)}조원</div>지금 가치로 ${c.tdisc.toFixed(1)}년 할인하면 <b>${fj(c.normal)}조원</b>, 주당 ${fmt(c.normal*1e12/S.sh)}원이에요. 전체 가치의 ${(c.normal/c.total*100).toFixed(0)}%를 차지해요.`;
+  $('vps').innerHTML=fmt(c.vps)+'<small>원</small>';
+  const d=(c.vps/S.price-1)*100;
+  $('vs').innerHTML=`현재 주가 ${fmt(S.price)}원 대비 <span class="${d>=0?'up':''}">${d>=0?'+':''}${d.toFixed(1)}%</span>`;
+  let lo=S.g/100+1e-4,hi=1,irrTxt;
+  const vAt=x=>calc(Object.assign({},S,{r:x*100})).vps;
+  if(vAt(hi)>S.price)irrTxt='100% 이상';
+  else if(vAt(lo)<S.price)irrTxt='계산 불가';
+  else{for(let i=0;i<80;i++){const m=(lo+hi)/2;if(vAt(m)>S.price)lo=m;else hi=m}irrTxt=((lo+hi)/2*100).toFixed(1)+'%'}
+  $('irr').innerHTML=`지금 ${fmt(S.price)}원에 사면 기대수익률 <b>연 ${irrTxt}</b>`;
+  {const mc=S.price*S.sh/1e12;const segs=[[S.cap-S.cap0,0],[S.q4,0.1],...S.years.map(v=>[v,1])];
+   let cum=0,t=0,done=null;
+   for(const [amt,dur] of segs){if(cum+amt>=mc){done=t+(amt>0?dur*(mc-cum)/amt:0);break}cum+=amt;t+=dur}
+   if(done===null){const gg=S.g/100;for(let k=0;k<500;k++){const amt=c.En*Math.pow(1+gg,k);if(amt<=0)break;if(cum+amt>=mc){done=t+(mc-cum)/amt;break}cum+=amt;t+=1}}
+   if(done===null)$('pay').innerHTML='이익으로 매입가 채우기 <b>불가</b> · 가정한 이익으로는 지금 주가를 채우지 못해요';
+   else{const dt=new Date(2026,10,25);dt.setMonth(dt.getMonth()+Math.round(done*12));
+     $('pay').innerHTML=`이익으로 매입가 채우기까지 <b>약 ${done.toFixed(1)}년</b> · ${dt.getFullYear()}년 ${dt.getMonth()+1}월쯤`;}}
+  const mc=S.price*S.sh/1e12;
+  $('kv').innerHTML=`<span>회사 전체 가치 <b>${fj(c.total)}조원</b></span><span>정상 이익 <b>${fj(c.En)}조원/년</b></span><span>정상 사업 비중 <b>${(c.normal/c.total*100).toFixed(0)}%</b></span><span>적정가 기준 PBR <b>${(c.total/S.cap).toFixed(2)}배</b></span><span>현재 PBR <b>${(mc/S.cap).toFixed(2)}배</b></span>`;
+  drawHouse(c,$('house'));
+  drawBar(c);fitBar();drawPbr();
+  drawHouse(c,$('ihouse'));
+  // sensitivity
+  const sum=S.years.reduce((a,b)=>a+b,0);
+  const rs=[-3,-2,-1,0,1,2,3].map(x=>Math.round((S.r+x)*10)/10).filter(v=>v>0),ms=[0.8,0.9,1,1.1,1.2];
+  let h='<thead><tr><th class="cn">할인율&nbsp;\\<br><span class="ln">명시 </span>이익</th>'+ms.map(m=>`<th>×${m.toFixed(1)}<small>합 ${fmt(sum*m)}조</small></th>`).join('')+'</tr></thead><tbody>';
+  rs.forEach(rv=>{h+=`<tr><th>${rv}%</th>`+ms.map(m=>{if(!(rv>S.g))return '<td>–</td>';const v=calc(Object.assign({},S,{r:rv,years:S.years.map(y=>y*m)})).vps;const cur=Math.abs(rv-S.r)<1e-9&&m===1;return `<td class="${v>S.price?'hi':''}${cur?' cur':''}">${fmt(v)}</td>`}).join('')+'</tr>'});
+  $('sens').innerHTML=h+'</tbody>';
+  // breakeven
+  const r=S.r/100,g=S.g/100;
+  const boom=c.excess+c.q4+c.exp;
+  const req=(mc-boom)*(r-g)*Math.pow(1+r,c.tdisc);
+  $('needsub').textContent=`다른 가정은 그대로 둘 때, ${T}년 이후 매년 벌어야 하는 순이익`;
+  $('need').textContent=req>0?fj(req)+'조원 / 년':'0 이하';
+  $('needtxt').textContent=req>0?`2021~2025년 평균(${fj(c.avg)}조원)의 ${(req/c.avg).toFixed(2)}배예요. ${req>c.En?'지금 입력한 정상 이익보다 많이 벌어야 해요.':'지금 입력한 정상 이익보다 적게 벌어도 돼요.'}`:'호황 이익만으로 현재 시가총액을 넘어요.';
+  $('formulas').innerHTML=`<li>올해 쌓인 자본 = 3분기 말 자본 − 2025년 말 자본. 이미 번 돈이라 할인하지 않아요.</li><li>2026년 4분기 이익은 0.1년 할인해요.</li><li>명시 연도 이익은 각 해의 중간에 들어온다고 보고 ${FIRST}년은 0.6년${n>1?`, ${FIRST+1}년은 1.6년 … ${L}년은 ${(n-0.4).toFixed(1)}년`:''} 할인해요.</li><li>정상 사업 가치 = 평균 × 배수 ÷ (할인율 − 성장률). ${T}년부터 영원히 받는 돈을 한 번에 더한 값이고, ${c.tdisc.toFixed(1)}년 할인해요.</li><li>주당 가치 = 네 덩어리의 합 ÷ 유통주식수.</li>`;
+  try{localStorage.setItem('sec_val_v4',JSON.stringify(S))}catch(e){}
+}
+function read(){
+  fields.forEach(k=>{const v=parseFloat(String($(k).value).replace(/,/g,''));if(!isNaN(v))S[k]=v});
+  S.hist=yrs.map((_,i)=>{const v=parseFloat($('h'+i).value);return isNaN(v)?0:v});
+}
+function mark(p){document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p))}
+document.querySelectorAll('.cm').forEach(el=>el.addEventListener('blur',()=>{const v=parseFloat(el.value.replace(/,/g,''));if(!isNaN(v))el.value=cm(v)}));
+document.querySelectorAll('#v-calc .grid input[type=number]:not([data-i]),input.cm').forEach(el=>el.addEventListener('input',()=>{read();if(sliders[el.id])$(sliders[el.id]).value=el.value;mark(null);render()}));
+Object.entries(sliders).forEach(([k,sid])=>$(sid).addEventListener('input',()=>{$(k).value=$(sid).value;read();mark(null);render()}));
+$('years').addEventListener('input',ev=>{const t=ev.target,i=+t.dataset.i;if(isNaN(i))return;const v=parseFloat(t.value);if(isNaN(v))return;S.years[i]=v;
+  const other=t.type==='range'?$('y'+i):$('yr'+i);other.value=v;mark(null);render()});
+$('years').addEventListener('click',ev=>{const b=ev.target.closest('[data-del]');if(!b)return;S.years.pop();drawYears();mark(null);render();$('addY').focus()});
+$('addY').addEventListener('click',()=>{if(S.years.length>=MAXY)return;S.years.push(S.years[S.years.length-1]);drawYears();mark(null);render();const n=S.years.length-1;$('y'+n).focus()});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{
+  const p=b.dataset.p;
+  if(p==='reset'){S=clone(D);mark('base')}
+  else{S=Object.assign(clone(S),clone(P[p]));mark(p)}
+  fill();render();
+}));
+$('histReset').addEventListener('click',()=>{S.hist=D.hist.slice();S.hist.forEach((v,i)=>$('h'+i).value=Number(v).toFixed(2));mark(null);render()});
+const barRO=new ResizeObserver(()=>fitBar());barRO.observe($('bar'));
+const pbrRO=new ResizeObserver(()=>drawPbr());pbrRO.observe($('pbrSvg'));
+// tabs
+const views=['intro','calc','history'];
+function show(){
+  const h=location.hash.slice(1);const v=views.includes(h)?h:'intro';
+  views.forEach(x=>{$('v-'+x).hidden=x!==v;const t=$('t-'+x);t.setAttribute('aria-selected',x===v);t.tabIndex=x===v?0:-1});
+}
+document.querySelectorAll('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.tab||b.dataset.go;if(location.hash!=='#'+v)location.hash=v;else show();window.scrollTo(0,0)}));
+window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});
+fill();show();render();
+}
+</script>
+</body>
+</html>
