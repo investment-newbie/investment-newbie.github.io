@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내러티브 앤 넘버스 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and clear
+   IDEA a spectrum running from story (warm) to numbers (cool), the book's own bridge
+   PICTURE a 16-station route across 4 parts, each chapter tinted by where it sits between story and numbers
+   COLOUR white ground, ink, coral for story, teal for numbers, deep ink band
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT title over full-width route band; then framework strip; then chapter cards in one column with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161a);--ink:light-dark(#14191d,#e9eef0);--mute:light-dark(#56616a,#9aa8b0);--line:light-dark(#e2e7ea,#26323a);--card:light-dark(#f6f8f9,#161f25);--story:light-dark(#e2553a,#ff7a5e);--num:light-dark(#0b7a80,#3cc3c9);--band:light-dark(#14232b,#0a1115)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+.hero{background:var(--band);color:#eef3f5}
+.hero .lead{color:#b8c7ce}
+.by{font-size:14px;color:#8fa3ad;margin-bottom:18px}
+.route{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.part{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px}
+.part b{display:block;font-size:15px;margin-bottom:2px}
+.part small{display:block;color:#9fb2bb;font-size:13px;margin-bottom:12px;line-height:1.4}
+.stops{display:flex;flex-wrap:wrap;gap:8px}
+.stop{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:700;font-size:15px;color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.25);transition:transform .15s}
+.stop:hover,.stop:focus-visible{transform:scale(1.1);outline:2px solid #fff;outline-offset:2px}
+.axis{margin-top:18px;display:flex;align-items:center;gap:12px;font-size:14px;color:#b8c7ce}
+.axis i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff7a5e,#3cc3c9)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px;counter-reset:f}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.step b{display:block;font-size:16px;margin-bottom:4px}
+.step span{font-size:14px;color:var(--mute);line-height:1.5;display:block}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:var(--mute);font-weight:700;z-index:1;background:var(--bg);padding:0 1px}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:5px 8px;border-radius:6px;border-left:3px solid transparent}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ptitle{margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink);font-size:15px;font-weight:700}
+.ptitle:first-child{margin-top:0}
+.ch{border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;background:var(--bg)}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.num{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
+.en{font-size:14px;color:var(--mute);margin-top:2px}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:-2px 0 14px}
+.meter .t{flex:1;max-width:220px;height:6px;border-radius:3px;background:var(--line);position:relative}
+.meter .d{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg)}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:5px}
+.ex{font-size:15px;background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.ex b{color:var(--ink)}
+.key{font-weight:500;border-left:4px solid var(--num);padding:2px 0 2px 12px;margin:0}
+.tip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.tip div{border-radius:14px;padding:18px 20px;color:#fff}
+.tip h3{margin-bottom:6px}
+.tip p{margin:0;font-size:15px;line-height:1.6}
+.note{font-size:13px;color:var(--mute);margin-top:28px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.tip{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stop{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<h1>내러티브 앤 넘버스<br>16개 챕터 요약</h1>
+<div class="by">애스워스 다모다란 · Narrative and Numbers: The Value of Stories in Business (2017)</div>
+<p class="lead">좋은 가치평가는 이야기와 숫자를 잇는 다리다. 이야기 없는 숫자는 근거가 없고, 숫자 없는 이야기는 검증되지 않는다. 아래 경로의 번호를 누르면 해당 챕터로 이동한다.</p>
+<div class="route" id="route"></div>
+<div class="axis"><span>내러티브</span><i></i><span>숫자</span></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>책의 핵심 프로세스</h2>
+<p class="lead" style="color:var(--mute)">저자가 제시하는 이야기 → 가치 연결 5단계. 6~10장이 이 흐름을 그대로 따라간다.</p>
+<div class="flow" id="flow"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap layout">
+<nav class="idx" id="idx" aria-label="챕터 목차"></nav>
+<main id="chapters"></main>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>한 줄로 정리하면</h2>
+<div class="tip">
+<div style="background:var(--story)"><h3>스토리텔러에게</h3><p>이야기를 시장 규모, 점유율, 이익률, 재투자, 위험이라는 숫자로 번역하라. 숫자로 옮기지 못하는 이야기는 투자 판단의 근거가 될 수 없다.</p></div>
+<div style="background:var(--num)"><h3>넘버 크런처에게</h3><p>모든 입력값 뒤에 이야기가 있어야 한다. 왜 그 성장률인지 설명하지 못하면 정밀한 모델도 공허하다. 그리고 틀릴 수 있음을 인정하고 계속 고쳐라.</p></div>
+</div>
+<p class="note">책의 구성과 주장을 바탕으로 직접 정리한 요약이며, 원문 인용은 포함하지 않았다. 사례의 세부 수치는 원서를 확인하길 권한다.</p>
+</div>
+</section>
+
+<script>
+{
+const parts=[
+ {n:"1부 · 두 세계",d:"이야기와 숫자, 각각의 힘과 한계",r:[1,5]},
+ {n:"2부 · 이야기를 가치로",d:"내러티브 구축부터 가치 산출까지",r:[6,9]},
+ {n:"3부 · 이야기는 변한다",d:"피드백, 현실, 뉴스, 거시 환경",r:[10,13]},
+ {n:"4부 · 기업과 경영",d:"생애주기, 경영자, 결론",r:[14,16]}
+];
+const C=[
+{t:"두 부족 이야기",e:"A Tale of Two Tribes",s:.5,
+ b:["투자 세계에는 이야기로 설득하는 ‘스토리텔러’와 숫자로 판단하는 ‘넘버 크런처’라는 두 부족이 있다.","스토리텔러는 사람을 움직이지만 상상에 빠지기 쉽고, 넘버 크런처는 정밀해 보이지만 맥락 없이 숫자를 다룬다.","저자는 숫자 쪽에서 출발했지만, 둘 중 하나만으로는 기업 가치를 제대로 볼 수 없다고 말한다."],
+ k:"가치평가는 이야기와 숫자를 잇는 다리 놓기다."},
+{t:"이야기를 들려줘",e:"Tell Me a Story",s:.1,
+ b:["인류는 오래전부터 이야기로 지식을 전하고 기억해 왔다.","이야기는 감정을 건드리고 기억에 오래 남기 때문에 숫자보다 설득력이 크다.","그 힘 때문에 위험도 크다. 감정에 호소하는 이야기는 판단을 흐리고, 듣는 사람이 검증을 건너뛰게 만든다."],
+ k:"이야기의 설득력은 장점이자 함정이다."},
+{t:"스토리텔링의 요소",e:"The Elements of Storytelling",s:.15,
+ b:["좋은 비즈니스 스토리는 단순하고, 믿을 만하며, 사람을 움직이고, 행동으로 이어진다.","창업자 이야기, 약자의 도전, 더 나은 제품, 사명 중심 등 반복해서 쓰이는 이야기 유형이 있다.","스토리를 듣는 쪽이라면 매력보다 일관성과 실현 가능성을 먼저 봐야 한다."],
+ k:"좋은 이야기는 감동보다 신뢰가 먼저다."},
+{t:"숫자의 힘",e:"The Power of Numbers",s:.85,
+ b:["숫자는 객관적이고 정밀하며 통제 가능하다는 느낌을 준다.","하지만 소수점까지 계산했다고 정확해지는 것은 아니다. 정밀함은 착각일 수 있다.","숫자도 편향될 수 있고, 복잡한 모델은 상대를 압도해 질문을 막는 도구로 쓰이기도 한다."],
+ k:"숫자는 중립적으로 보일 뿐, 그 자체로 중립은 아니다."},
+{t:"숫자를 다루는 도구",e:"Number-Crunching Tools",s:.95,
+ b:["데이터는 수집 → 분석 → 전달의 단계를 거친다.","평균·중앙값·분포·상관관계·회귀 같은 기초 통계로 데이터의 모양을 이해한다.","결과는 표와 그래프로 전달하되, 꾸밈보다 핵심을 명확하게 보여주는 시각화가 중요하다."],
+ k:"데이터는 많을수록 좋은 게 아니라 잘 정리될수록 좋다."},
+{t:"내러티브 구축",e:"Building a Narrative",s:.3,
+ b:["회사의 역사, 사업 모델, 산업 구조, 경쟁 환경을 먼저 이해한다.","이를 바탕으로 이 회사가 어떤 사업을 하며 어떻게 돈을 벌고 얼마나 커질지 이야기를 만든다.","이야기는 짧고 구체적이어야 숫자로 옮길 수 있다."],
+ x:"<b>사례</b> 우버(2014): 도시 차량 서비스 회사로 정의하고 기존 택시·리무진 시장을 키우는 이야기. 페라리: 희소성을 지키는 초고가 럭셔리 이야기와 대중화로 확장하는 이야기를 비교.",
+ k:"좋은 가치평가는 좋은 이야기에서 시작한다."},
+{t:"내러티브 시험 운전",e:"Test-Driving a Narrative",s:.4,
+ b:["이야기를 3P 테스트로 검증한다: 가능한가(Possible), 그럴듯한가(Plausible), 개연성 있는가(Probable).","불가능한 이야기: 매출이 시장 전체보다 커지는 경우 등. 그럴듯하지 않은 이야기: 경쟁이나 규모의 한계를 무시한 경우.","세 단계를 통과할수록 가치평가에 넣을 수 있는 이야기가 된다."],
+ k:"가능 → 그럴듯함 → 개연성, 순서대로 걸러라."},
+{t:"내러티브에서 숫자로",e:"From Narrative to Numbers",s:.6,
+ b:["이야기의 각 요소를 가치 동인에 연결한다: 시장 규모, 점유율, 매출 성장, 영업이익률, 재투자, 위험.","‘거대 시장’ 이야기는 시장 규모로, ‘경쟁 우위’ 이야기는 이익률과 점유율로 바뀐다.","숫자로 옮겨지지 않는 이야기는 근거가 약하다는 신호다."],
+ x:"<b>사례</b> 우버와 페라리의 이야기를 각각 성장률·이익률·재투자 가정으로 번역하는 과정을 보여준다.",
+ k:"모든 숫자에는 그 숫자를 설명하는 이야기가 있어야 한다."},
+{t:"숫자에서 가치로",e:"Numbers to Value",s:.8,
+ b:["가치 동인을 현금흐름할인(DCF) 모델에 넣어 내재가치를 계산한다.","내재가치(value)와 시장 가격(price)은 다르다. 가격은 수요와 분위기, 비교 대상에 의해 정해진다.","불확실성은 하나의 숫자 대신 시뮬레이션으로 가치의 분포를 보여주는 방식으로 다룬다."],
+ x:"<b>사례</b> 저자는 2014년 우버를 약 59억 달러로 평가했는데, 같은 시기 투자 라운드 가격은 약 170억 달러였다. 가치와 가격의 차이를 보여주는 대표 사례.",
+ k:"가치를 계산하는 것과 가격을 맞히는 것은 다른 게임이다."},
+{t:"내러티브 개선과 피드백 루프",e:"Improving and Modifying Your Narrative",s:.35,
+ b:["가치평가는 공개하고 반론을 들을 때 더 좋아진다.","저자의 우버 평가에 벤처투자자 빌 걸리가 반박했다. 우버의 시장을 택시로만 좁게 봤고, 새로운 수요와 다른 시장으로의 확장을 놓쳤다는 지적이었다.","저자는 이를 받아들여 이야기와 가치를 수정했다. 자존심보다 열린 태도가 중요하다."],
+ k:"가장 좋은 이야기는 비판을 거쳐 다듬어진 이야기다."},
+{t:"내러티브의 변화: 현실의 개입",e:"Narrative Alterations",s:.45,
+ b:["현실은 이야기를 바꾼다. 경영 실수, 경쟁, 규제, 거시경제 등이 원인이다.","변화의 크기는 셋으로 나뉜다: 이야기가 끝나는 단절(break), 범위가 줄거나 늘어나는 변화(change), 위험·성장의 미세한 이동(shift).","단절은 가치를 크게 깎고, 변화와 이동은 가정 수정으로 반영한다."],
+ k:"이야기가 바뀌면 숫자도 바뀌어야 한다."},
+{t:"뉴스와 내러티브",e:"News and Narratives",s:.55,
+ b:["실적 발표, 기업 공시, 경영진 발언, 외부 사건이 모두 이야기에 영향을 준다.","핵심 질문은 ‘이 뉴스가 내 이야기의 어느 부분을 바꾸는가’이다.","시장은 숫자 자체보다 이야기에 대한 시사점에 반응한다. 실적이 예상을 넘었는데 주가가 빠지는 이유다."],
+ x:"<b>사례</b> 대형 기술 기업들의 분기 실적 발표를 이야기 관점에서 해석하는 예시들.",
+ k:"뉴스를 숫자가 아니라 이야기의 업데이트로 읽어라."},
+{t:"거시 내러티브",e:"Go Big: Macro Narratives",s:.6,
+ b:["원자재·경기순환·국가 위험에 크게 좌우되는 기업은 회사 이야기보다 거시 이야기가 가치를 좌우한다.","이런 기업을 평가할 때는 원자재 가격, 경기, 환율, 국가 위험에 대한 관점을 먼저 정해야 한다.","거시 예측이 틀리면 기업 분석이 아무리 좋아도 가치가 틀린다."],
+ x:"<b>사례</b> 브라질 광산 기업 발레(Vale): 철광석 가격과 브라질 국가 위험이 가치의 대부분을 결정한다.",
+ k:"어떤 기업은 회사보다 거시가 더 큰 이야기다."},
+{t:"기업 생애주기",e:"The Corporate Life Cycle",s:.5,
+ b:["기업은 스타트업 → 고성장 → 성숙 → 쇠퇴의 단계를 거친다.","초기 기업은 실적이 적어 이야기가 가치를 주도하고, 성숙 기업은 쌓인 숫자가 가치를 주도한다.","초기 기업은 이야기에 따라 가치가 크게 흔들리고, 투자자 간 평가 차이도 크다. 단계마다 맞는 평가 방식이 다르다."],
+ k:"젊은 기업은 이야기, 늙은 기업은 숫자."},
+{t:"경영의 과제",e:"Management Challenges",s:.3,
+ b:["생애주기 단계마다 필요한 경영자가 다르다: 비전을 만드는 창업자, 사업을 키우는 빌더, 효율을 높이는 운영자, 질서 있게 축소하는 관리자.","창업자는 이야기를 만들어야 하고, 성숙 기업의 경영자는 이야기를 숫자로 증명해야 한다.","회사가 자라는데 경영자가 바뀌지 않거나, 이야기와 경영 능력이 맞지 않으면 가치가 훼손된다."],
+ k:"이야기와 경영자의 궁합이 가치를 좌우한다."},
+{t:"엔드게임",e:"The Endgame",s:.5,
+ b:["스토리텔러는 숫자를 배우고, 넘버 크런처는 이야기를 배워야 한다.","가치평가는 정답을 맞히는 일이 아니라, 불확실성 속에서 일관된 판단을 내리는 일이다.","틀릴 것을 인정하고, 새로운 정보에 따라 이야기와 숫자를 계속 고쳐 나가야 한다."],
+ k:"겸손과 열린 마음이 최고의 가치평가 도구다."}
+];
+const flow=[
+ ["이야기 만들기","회사·시장·경쟁을 이해하고 이야기를 세운다 (6장)"],
+ ["3P 테스트","가능·그럴듯함·개연성 검증 (7장)"],
+ ["숫자로 번역","이야기를 가치 동인으로 (8장)"],
+ ["가치 계산","DCF로 내재가치 산출 (9장)"],
+ ["피드백 루프","반론을 듣고 수정한다 (10장)"]
+];
+const mix=s=>`color-mix(in oklab, var(--num) ${Math.round(s*100)}%, var(--story))`;
+document.getElementById('route').innerHTML=parts.map(p=>{
+ let st='';for(let i=p.r[0];i<=p.r[1];i++)st+=`<a class="stop" href="#ch${i}" style="background:${mix(C[i-1].s)}" title="${i}장 ${C[i-1].t}">${i}</a>`;
+ return `<div class="part"><b>${p.n}</b><small>${p.d}</small><div class="stops">${st}</div></div>`}).join('');
+document.getElementById('flow').innerHTML=flow.map(f=>`<div class="step"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+document.getElementById('idx').innerHTML=C.map((c,i)=>`<a href="#ch${i+1}">${i+1}. ${c.t}</a>`).join('');
+let html='';
+parts.forEach(p=>{
+ html+=`<div class="ptitle">${p.n} — ${p.d}</div>`;
+ for(let i=p.r[0];i<=p.r[1];i++){const c=C[i-1];
+  html+=`<article class="ch" id="ch${i}">
+<div class="head"><div class="num" style="background:${mix(c.s)}">${i}</div><div><h3>${c.t}</h3><div class="en">${c.e}</div></div></div>
+<div class="meter"><span>이야기</span><span class="t"><span class="d" style="left:${c.s*100}%;background:${mix(c.s)}"></span></span><span>숫자</span></div>
+<ul>${c.b.map(x=>`<li>${x}</li>`).join('')}</ul>
+${c.x?`<div class="ex">${c.x}</div>`:''}
+<p class="key">${c.k}</p></article>`}
+});
+document.getElementById('chapters').innerHTML=html;
+}
+</script>
+</body>
+</html>
