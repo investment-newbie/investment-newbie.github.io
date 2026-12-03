@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돈의 심리학 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and dense
+   IDEA a latticework: chapters as nodes on a grid of mental models, the book's core image
+   PICTURE five chapter tiles linked by a lattice, each tile tinted by its theme
+   COLOUR deep green ground band, white, brass accent, misjudgment red
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT hero band with lattice tiles; key ideas strip; chapter cards with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#55635d,#98a7a0);--line:light-dark(#e1e8e4,#24312c);--card:light-dark(#f4f7f5,#151d1a);--band:#1d4f3a;--brass:light-dark(#a06b12,#e0aa45);--red:light-dark(#c0392b,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.home{display:inline-block;color:#b9d3c8;font-size:14px;text-decoration:none;margin-bottom:18px}
+.home:hover{color:#fff}
+.hero{background:var(--band);color:#eef5f1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.by{font-size:14px;color:#9fbdb1;margin-bottom:16px}
+.lead{font-size:17px;color:#c6dbd2;max-width:64ch}
+.lat{margin-top:28px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.node{padding:12px}.node i{width:32px;height:32px;margin-bottom:6px;font-size:14px}.node b{font-size:14px}
+.node{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;color:#fff;text-decoration:none;position:relative;transition:transform .15s,background .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.13);outline:none}
+.node:focus-visible{box-shadow:0 0 0 3px #fff}
+.node i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;margin-bottom:10px;color:#0f3d2e}
+.node b{display:block;font-size:16px;line-height:1.35}
+.node small{display:block;color:#a9c6ba;font-size:13px;margin-top:6px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.k b{display:block;font-size:17px;margin-bottom:4px}
+.k span{font-size:14px;color:var(--mute);line-height:1.55;display:block}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:6px}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.speech{font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 12px}
+.grid25 div{font-size:14px;background:var(--card);border-radius:8px;padding:7px 10px;line-height:1.4}
+.grid25 div b{color:var(--red);margin-right:4px}
+.key{font-weight:500;border-left:4px solid var(--brass);padding:2px 0 2px 12px;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:1000px){.lat{grid-template-columns:repeat(4,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
+@media(max-width:600px){.lat{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="home" href="index.html">← Investment Newbie</a>
+<h1>돈의 심리학<br>20개 장 요약</h1>
+<div class="by">모건 하우절 · The Psychology of Money · 2020</div>
+<p class="lead">돈을 잘 다루는 건 지능보다 행동의 문제라는 책이에요. 스프레드시트로 배우는 지식보다 탐욕, 두려움, 비교, 인내 같은 태도가 결과를 더 크게 좌우해요. 장마다 짧은 이야기 하나와 교훈 하나로 구성돼 있어요.</p>
+<div class="lat" id="lat"></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>책을 관통하는 네 가지 생각</h2>
+<div class="keys">
+<div class="k"><b>행동이 지식을 이긴다</b><span>돈 문제의 결과는 얼마나 아느냐보다 어떻게 행동하느냐에 달려 있다. 평범한 사람도 꾸준하면 천재를 이길 수 있다.</span></div>
+<div class="k"><b>시간이 가장 큰 힘</b><span>복리의 위력은 수익률보다 기간에서 나온다. 그래서 오래 버티는 것이 가장 중요한 전략이다.</span></div>
+<div class="k"><b>살아남는 것이 먼저</b><span>부자가 되는 법과 부자로 남는 법은 다르다. 안전마진을 두고 파산만은 피해야 복리가 계속 일한다.</span></div>
+<div class="k"><b>충분함을 아는 것</b><span>목표선이 계속 움직이면 아무리 벌어도 부족하다. 돈의 최고 가치는 내 시간을 내 뜻대로 쓰는 자유다.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap layout">
+<nav class="idx" id="idx" aria-label="장 목차"></nav>
+<main id="chapters"></main>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<p class="note">책의 장 구성과 주장을 바탕으로 직접 정리한 요약이며, 원문 인용은 넣지 않았어요. 장 제목은 원서 제목을 우리말로 옮긴 것이라 한국어판 제목과 조금 다를 수 있어요.</p>
+</div>
+</section>
+
+<script>
+{
+const C=[
+["누구도 미쳤다고 할 수 없다","No One's Crazy","사람마다 돈에 대한 경험이 다르다. 인플레이션 시대에 자란 사람과 강세장에서 자란 사람은 같은 상황에서도 전혀 다른 결정을 내린다. 남의 선택이 이상해 보여도, 그 사람의 경험 안에서는 합리적일 수 있다.","내 경험은 세상의 극히 일부일 뿐이다."],
+["행운과 리스크","Luck & Risk","빌 게이츠는 당시 드물게 컴퓨터가 있는 학교에 다닌 행운이 있었고, 같은 재능을 가진 친구는 사고로 일찍 세상을 떠났다. 행운과 리스크는 같은 동전의 양면이며, 결과만 보고 개인의 능력이나 실수로 판단하면 안 된다.","성공은 과대평가하지 말고, 실패는 지나치게 자책하지 마라."],
+["만족을 모르면","Never Enough","이미 큰 부를 가졌는데도 더 갖기 위해 불법을 저질러 모든 걸 잃은 사람들이 있다. 가진 것의 가치를 잃을 위험을 감수할 이유는 없다. 끝없이 비교하면 결코 이길 수 없는 게임이 된다.","충분함을 아는 것이 가장 어려운 재무 기술이다."],
+["복리의 마법","Confounding Compounding","버핏 자산의 대부분은 65세 이후에 생겼다. 그의 비결은 높은 수익률보다 10대부터 70년 넘게 투자를 이어 온 기간이다. 사람은 기하급수적 성장을 직관적으로 이해하지 못한다.","가장 높은 수익보다 가장 오래 유지할 수 있는 좋은 수익을 노려라."],
+["부자가 되는 것과 부자로 남는 것","Getting Wealthy vs. Staying Wealthy","돈을 버는 데는 위험을 감수하는 낙관이 필요하지만, 지키는 데는 겸손과 두려움이 필요하다. 대공황 때 큰돈을 벌었다가 결국 다 잃은 투자자처럼, 한 번의 파산은 모든 복리를 끝낸다.","살아남는 것이 모든 전략의 기초다."],
+["꼬리가 결과를 좌우한다","Tails, You Win","소수의 극단적 성공이 전체 결과를 결정한다. 대형 투자 포트폴리오도, 기업의 상품도 대부분은 실패하고 몇 개가 전체 수익을 만든다. 많이 틀려도 괜찮은 이유다.","절반쯤 틀려도 소수의 큰 성공으로 충분하다."],
+["자유","Freedom","돈이 주는 가장 큰 배당은 원하는 때에, 원하는 사람과, 원하는 일을 할 수 있는 통제력이다. 소득이 늘어도 시간에 대한 통제력을 잃으면 행복은 늘지 않는다.","돈으로 살 수 있는 최고의 것은 시간이다."],
+["자동차에 탄 남자의 역설","Man in the Car Paradox","멋진 차를 탄 사람을 볼 때 사람들은 운전자가 아니라 그 차를 자기가 탄 모습을 상상한다. 존경받으려고 산 물건은 생각보다 존경을 가져다주지 않는다.","존경은 겸손과 친절에서 온다."],
+["부는 보이지 않는다","Wealth is What You Don't See","부자처럼 보이는 것과 부자인 것은 다르다. 진짜 부는 쓰지 않고 남겨 둔 돈이라 눈에 보이지 않는다. 비싼 물건은 오히려 재산이 줄었다는 증거일 수 있다.","부는 사지 않은 물건들의 합이다."],
+["저축하라","Save Money","소득보다 저축률이 더 통제하기 쉽다. 저축은 특별한 목적 없이도 그 자체로 가치가 있다. 예상하지 못한 일에 대비하고 선택지를 넓혀 준다.","저축에는 이유가 필요 없다."],
+["합리적인 것이 이성적인 것보다 낫다","Reasonable > Rational","완벽하게 이성적인 전략보다, 내가 실제로 끝까지 지킬 수 있는 합리적인 전략이 더 낫다. 좋아하는 투자, 마음 편한 비율이 장기적으로 버티게 해 준다.","오래 지킬 수 있는 전략이 최선의 전략이다."],
+["놀라움","Surprise!","역사는 미래를 예측하는 지도가 아니다. 결과를 바꾼 큰 사건들은 대부분 전례가 없었다. 과거 데이터에 지나치게 의존하면 새로운 위기를 놓친다.","역사의 교훈은 사람의 행동 패턴이지 구체적 사건이 아니다."],
+["안전마진","Room for Error","계획은 틀리기 마련이다. 블랙잭 카드 카운터처럼 확률이 유리해도 판돈을 조절해 실수를 견딜 여유를 남겨야 한다. 저축, 낮은 부채, 현금은 모두 안전마진이다.","틀려도 무너지지 않을 여유를 계획에 넣어라."],
+["당신은 변한다","You'll Change","사람은 미래의 자신이 지금과 비슷할 거라고 착각한다. 목표와 취향은 시간이 지나며 바뀐다. 너무 극단적인 계획은 나중에 후회하게 만든다.","중간 지대를 택하고, 바뀐 마음을 받아들여라."],
+["공짜는 없다","Nothing's Free","시장 수익의 대가는 변동성과 불확실성이다. 이를 벌금이 아니라 입장료로 받아들여야 한다. 대가를 피하려는 시도가 오히려 더 큰 손실을 부른다.","변동성은 수익을 위해 내는 입장료다."],
+["너와 나","You & Me","사람마다 투자 기간과 목표가 다르다. 단타 투자자가 만든 가격을 장기 투자자가 신호로 받아들이면 엉뚱한 게임에 끌려간다.","내가 어떤 게임을 하고 있는지 알아라."],
+["비관론의 유혹","The Seduction of Pessimism","비관론은 똑똑하게 들리고 낙관론은 순진해 보인다. 하지만 진보는 천천히 일어나고 위기는 한순간에 오기 때문에 그렇게 느껴질 뿐이다.","합리적 낙관주의: 좌절은 오지만 장기적으로는 나아진다."],
+["무엇이든 믿고 싶을 때","When You'll Believe Anything","원하는 결과가 간절할수록 그럴듯한 이야기를 쉽게 믿는다. 모르는 부분을 이야기로 채우며 통제감을 착각한다.","확신이 강할수록 내가 모르는 것을 돌아봐라."],
+["모두 함께","All Together Now","책 전체의 정리. 겸손하기, 저축하기, 시간 늘리기, 안전마진 두기, 많이 틀려도 괜찮다고 받아들이기, 변동성을 대가로 인정하기, 내 게임에 집중하기.","돈 관리의 핵심은 몇 가지 단순한 습관이다."],
+["고백","Confessions","저자 자신의 방식: 높은 저축률, 대출 없는 집, 인덱스 펀드 장기 보유, 넉넉한 현금. 수익을 극대화하기보다 밤에 편히 잘 수 있는 쪽을 택했다.","최고의 재무 계획은 내가 편히 잠들 수 있는 계획이다."],
+["덧붙임: 미국 소비자의 사고방식","Postscript","2차 대전 이후 중산층이 넓어졌다가 불평등이 커지면서, 비교와 부채가 늘어난 과정을 짧게 정리한다. 기대치가 어떻게 만들어지는지 보여 주는 역사다.","기대는 시대와 주변 사람들이 만든다."]
+];
+const $=id=>document.getElementById(id);
+const col=i=>i<6?'#2f8a62':i<11?'#c08a1e':i<16?'#2c6fb7':'#9a4a8a';
+const lab=i=>i===20?'+':i+1;
+$('lat').innerHTML=C.map((c,i)=>`<a class="node" href="#ch${i+1}"><i style="background:${col(i)};color:#fff">${lab(i)}</i><b>${c[0]}</b></a>`).join('');
+$('idx').innerHTML=C.map((c,i)=>`<a href="#ch${i+1}">${i===20?'덧붙임':(i+1)+'장'}. ${c[0]}</a>`).join('');
+$('chapters').innerHTML=C.map((c,i)=>`<article class="ch" id="ch${i+1}"><div class="head"><div class="num" style="background:${col(i)}">${lab(i)}</div><div><h3>${c[0]}</h3><div class="speech">${c[1]}</div></div></div><p style="margin:10px 0 0">${c[2]}</p><p class="key">${c[3]}</p></article>`).join('');
+}
+</script>
+</body>
+</html>
