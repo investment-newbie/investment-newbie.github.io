@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>거인의 어깨 1 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and dense
+   IDEA a latticework: chapters as nodes on a grid of mental models, the book's core image
+   PICTURE five chapter tiles linked by a lattice, each tile tinted by its theme
+   COLOUR deep green ground band, white, brass accent, misjudgment red
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT hero band with lattice tiles; key ideas strip; chapter cards with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#55635d,#98a7a0);--line:light-dark(#e1e8e4,#24312c);--card:light-dark(#f4f7f5,#151d1a);--band:#2a3d2e;--brass:light-dark(#a06b12,#e0aa45);--red:light-dark(#c0392b,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.home{display:inline-block;color:#b9d3c8;font-size:14px;text-decoration:none;margin-bottom:18px}
+.home:hover{color:#fff}
+.hero{background:var(--band);color:#eef5f1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.by{font-size:14px;color:#9fbdb1;margin-bottom:16px}
+.lead{font-size:17px;color:#c6dbd2;max-width:64ch}
+.lat{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative}
+.node{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;color:#fff;text-decoration:none;position:relative;transition:transform .15s,background .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.13);outline:none}
+.node:focus-visible{box-shadow:0 0 0 3px #fff}
+.node i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;margin-bottom:10px;color:#0f3d2e}
+.node b{display:block;font-size:16px;line-height:1.35}
+.node small{display:block;color:#a9c6ba;font-size:13px;margin-top:6px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.k b{display:block;font-size:17px;margin-bottom:4px}
+.k span{font-size:14px;color:var(--mute);line-height:1.55;display:block}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:6px}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.speech{font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 12px}
+.grid25 div{font-size:14px;background:var(--card);border-radius:8px;padding:7px 10px;line-height:1.4}
+.grid25 div b{color:var(--red);margin-right:4px}
+.key{font-weight:500;border-left:4px solid var(--brass);padding:2px 0 2px 12px;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:1000px){.lat{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
+@media(max-width:600px){.lat{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row b{font-size:15px;display:block}.row span{font-size:15px;color:var(--ink)}.row em{font-style:normal;font-weight:700;color:var(--mute);font-size:14px;padding-top:1px}
+.row .tg{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}.row .tg i{font-style:normal;font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="home" href="index.html">← Investment Newbie</a>
+<h1>거인의 어깨 1<br>2부 8장 요약</h1>
+<div class="by">홍진채 · 포레스트북스 · 2022</div>
+<p class="lead">주식이라는 자산의 특이한 성격에서 출발해, 벤저민 그레이엄·워런 버핏·피터 린치 세 거장의 투자법을 원점에서 다시 뜯어보는 책이에요. 대가의 말을 외우는 대신 그들의 사고 체계를 해체하고 다시 조립해서 나만의 투자 체계를 세우도록 돕는 것이 목표예요.</p>
+<div class="lat" id="lat"></div>
+</div>
+</header>
+<section class="band"><div class="wrap"><h2>책을 관통하는 네 가지 생각</h2><div class="keys"><div class="k"><b>주식은 특이한 자산</b><span>주식은 사업의 소유권이면서 매일 가격이 매겨지는 자산이다. 이 두 얼굴 때문에 투자가 어렵고, 그래서 기회가 있다.</span></div><div class="k"><b>그만둬도 된다</b><span>개별 주식 투자가 꼭 필요한 건 아니다. 지수 투자로도 충분하다면 거기서 멈추는 것도 현명한 선택이다.</span></div><div class="k"><b>대가를 다시 읽기</b><span>그레이엄은 가치주 할아버지가 아니고, 버핏은 따라 할 수 없는 천재이며, 린치는 생각보다 많은 종목을 샀다. 통념을 걷어내고 본다.</span></div><div class="k"><b>본질은 공통</b><span>소유권, 미스터 마켓, 안전마진, 해자, 능력 범위, 바텀업. 스타일은 달라도 세 사람의 뼈대는 겹친다.</span></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap layout"><nav class="idx" id="idx" aria-label="부 목차"></nav><main id="chapters"></main></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><p class="note">부, 장, 소제목은 한국어판 목차를 따랐어요(1~5장은 소제목 없음). 부록 「벤저민 그레이엄 수익률 구하기」는 생략했어요. 내용은 목차와 출판사 소개를 바탕으로 저자의 주장을 직접 정리한 요약이며, 원문 인용은 넣지 않았어요.</p></div></section>
+<script>
+{
+const P=[{"t": "굳이 열심히 해야 하나", "col": "#5a7d4e", "o": "주식투자를 왜, 얼마나 열심히 해야 하는지부터 묻는다. 주식의 성격, 투자자에게 필요한 태도, 투자자가 늘 괴로운 이유를 짚고, 그만둘 선택지도 열어 둔다.", "c": [["주식, 이 특이한 자산", [], "주식은 기업의 일부를 소유하는 권리이면서 시장에서 실시간으로 가격이 매겨진다. 장기적으로는 사업의 성과를 따라가지만, 단기적으로는 사람들의 심리에 크게 흔들린다. 이 괴리가 위험이자 기회다."], ["창의성과 정직함", [], "좋은 투자자에게는 남과 다르게 보는 창의성과, 자기 판단을 있는 그대로 돌아보는 정직함이 함께 필요하다. 남을 속이기 전에 자신을 속이지 않는 것이 출발점이다."], ["항상 괴로운 투자자", [], "올라도 덜 사서 아쉽고, 내려도 괴롭다. 투자자는 구조적으로 늘 불만족한 상태에 놓인다. 이 감정을 이해해야 휘둘리지 않는다."], ["여기서 그만두셔도 됩니다", [], "개별 주식을 고르는 데 시간과 에너지를 쓸 자신이 없다면 지수에 투자하고 생업에 집중하는 편이 낫다. 그래도 계속하겠다면, 다음 장부터 거인들에게 배운다."]], "lab": null}, {"t": "거인의 어깨", "col": "#2f6f8a", "o": "세 거장의 성과를 먼저 확인하고, 각자의 핵심 레슨과 흔한 오해를 정리한다.", "c": [["어서 오게 인간", [], "거장들의 이야기를 시작하기에 앞서, 대가에게서 무엇을 어떻게 배울 것인지 태도를 정리한다. 결과를 흉내 내는 것이 아니라 생각하는 방식을 배워야 한다."], ["그레이엄, 여전히 너무나 저평가된", ["성과를 보자", "배울 수 있는가", "레슨 1. 주식은 사업에 대한 소유권", "레슨 2. 미스터 마켓", "레슨 3. 안전마진", "오해 1. 가치주", "오해 2. 가격은 가치에 수렴한다", "오해 3. 그레이엄 스타일"], "그레이엄의 핵심은 세 가지다. 주식을 사업의 지분으로 보고, 변덕스러운 시장의 가격 제시를 이용하되 휘둘리지 말며, 가치와 가격 사이에 넉넉한 여유를 둔다. 그를 단순히 싼 주식만 사는 가치주 투자자로 보는 것, 가격이 반드시 가치로 돌아온다고 믿는 것은 오해다. 가치와 성장은 대립하는 개념이 아니다."], ["버핏, 범접할 수 없는 천재", ["성과를 보자", "집에서 따라 하지 마세요", "레슨 1. 젖소를 키웁시다", "레슨 2. 경제적 해자", "레슨 3. 능력 범위", "버핏의 말, 말, 말"], "버핏의 성과는 독보적이지만, 그의 환경과 방식을 개인이 그대로 따라 하기는 어렵다. 배울 것은 꾸준히 현금을 만들어 내는 사업을 오래 보유하는 것, 경쟁자가 넘보기 어려운 해자를 가진 기업을 고르는 것, 자신이 이해하는 범위 안에서만 판단하는 것이다."], ["린치, 단 한 명의 영웅", ["성과를 보자", "참 쉽죠?", "레슨 1. 바텀업", "레슨 2. 10루타", "레슨 3. 분산투자", "피터 린치의 기법들"], "린치는 쉬워 보이게 말했지만 실제로는 엄청난 양의 기업을 조사했다. 시장 전망보다 개별 기업에서 출발하고, 몇 배씩 오르는 소수의 종목이 전체 성과를 만든다는 점, 그리고 생각보다 넓게 분산했다는 점을 배운다."]], "lab": null}];
+const $=id=>document.getElementById(id);
+$('lat').innerHTML=P.map((p,i)=>`<a class="node" href="#p${i+1}"><i style="background:${p.col};color:#fff">${i+1+0}</i><b>${p.t}</b><small>${p.c.length}개 장</small></a>`).join('');
+$('idx').innerHTML=P.map((p,i)=>`<a href="#p${i+1}">${i+1+0}부. ${p.t}</a>`).join('');
+let n=0;
+$('chapters').innerHTML=P.map((p,i)=>`<article class="ch" id="p${i+1}"><div class="head"><div class="num" style="background:${p.col}">${i+1+0}</div><div><h3>${i+1+0}부. ${p.t}</h3><div class="speech">${n+1}~${n+p.c.length}장</div></div></div><p style="margin:10px 0 12px">${p.o}</p>${p.c.map(c=>{n++;return `<div class="row"><em>${n}장</em><div><b>${c[0]}</b>${c[1].length?`<div class="tg">${c[1].map(t=>`<i>${t}</i>`).join('')}</div>`:''}<span>${c[2]}</span></div></div>`}).join('')}</article>`).join('');
+}
+</script>
+</body>
+</html>
