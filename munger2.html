@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가난한 찰리의 연감 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and dense
+   IDEA an almanac: four parts then eleven talks laid out like a calendar of years
+   PICTURE five chapter tiles linked by a lattice, each tile tinted by its theme
+   COLOUR deep green ground band, white, brass accent, misjudgment red
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT hero band with lattice tiles; key ideas strip; chapter cards with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#55635d,#98a7a0);--line:light-dark(#e1e8e4,#24312c);--card:light-dark(#f4f7f5,#151d1a);--band:#14274a;--brass:light-dark(#a06b12,#e0aa45);--red:light-dark(#c0392b,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.home{display:inline-block;color:#b9d3c8;font-size:14px;text-decoration:none;margin-bottom:18px}
+.home:hover{color:#fff}
+.hero{background:var(--band);color:#eef5f1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.by{font-size:14px;color:#9fbdb1;margin-bottom:16px}
+.lead{font-size:17px;color:#c6dbd2;max-width:64ch}
+.lat{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.node{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;color:#fff;text-decoration:none;position:relative;transition:transform .15s,background .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.13);outline:none}
+.node:focus-visible{box-shadow:0 0 0 3px #fff}
+.node i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;margin-bottom:10px;color:#14274a}
+.node b{display:block;font-size:16px;line-height:1.35}
+.node small{display:block;color:#a9c6ba;font-size:13px;margin-top:6px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.k b{display:block;font-size:17px;margin-bottom:4px}
+.k span{font-size:14px;color:var(--mute);line-height:1.55;display:block}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:6px}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.speech{font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 12px}
+.grid25 div{font-size:14px;background:var(--card);border-radius:8px;padding:7px 10px;line-height:1.4}
+.grid25 div b{color:var(--red);margin-right:4px}
+.key{font-weight:500;border-left:4px solid var(--brass);padding:2px 0 2px 12px;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:1000px){.lat{grid-template-columns:repeat(3,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
+@media(max-width:600px){.lat{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="home" href="index.html">← Investment Newbie</a>
+<h1>가난한 찰리의 연감<br>장별·강연별 요약</h1>
+<div class="by">Poor Charlie's Almanack · 피터 코프먼 엮음 · 1986~2007년 강연 수록</div>
+<p class="lead">멍거의 삶, 생각하는 방식, 그리고 20여 년 동안 한 강연 11편을 한 권에 모은 책이에요. 제목은 멍거가 존경한 벤저민 프랭클린의 『가난한 리처드의 연감』에서 따왔어요.</p>
+<div class="lat" id="lat"></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>책을 관통하는 네 가지 생각</h2>
+<div class="keys">
+<div class="k"><b>뒤집어 생각하기</b><span>어떻게 성공할지보다 어떻게 하면 확실히 실패할지를 먼저 찾고, 그것을 피한다.</span></div>
+<div class="k"><b>격자틀 사고 모형</b><span>여러 학문의 큰 모형을 익혀 엮어 쓴다. 한 분야의 도구만으로는 세상을 잘못 본다.</span></div>
+<div class="k"><b>인내와 집중</b><span>좋은 기회는 드물다. 오래 기다리다가 확신이 클 때 크게 걸고, 오래 보유한다.</span></div>
+<div class="k"><b>신뢰와 정직</b><span>받을 자격을 갖추고, 믿을 수 있는 사람들과 일한다. 원칙이 결국 가장 좋은 사업 전략이다.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap layout">
+<nav class="idx" id="idx" aria-label="목차"></nav>
+<main id="chapters"></main>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<p class="note">책의 장 구성과 멍거 강연의 주장을 바탕으로 직접 정리한 요약이며, 원문 인용은 넣지 않았어요. 강연 제목은 원서 제목을 우리말로 풀어 쓴 것이라 한국어판 제목과 다를 수 있어요.</p>
+</div>
+</section>
+
+<script>
+{
+const P=[
+{t:"찰리 멍거의 99년",col:"#2c6fb7",tags:["오마하","대공황","변호사","버크셔"],
+ sec:[["요약",["1924년 오마하에서 태어나 대공황 시기에 자랐다. 어린 시절 버핏 할아버지의 식료품점에서 일한 인연이 있다.","2차 대전 때 공군 기상장교로 복무했고, 학부를 마치지 않고 하버드 로스쿨에 들어가 졸업했다.","로스앤젤레스에서 변호사로 일하다 1959년 버핏을 만났고, 법률보다 투자가 자신에게 맞는다는 걸 깨닫고 투자 파트너십을 운영했다.","첫 결혼의 이혼, 어린 아들의 백혈병 사망, 백내장 수술 부작용으로 한쪽 눈을 잃는 등 큰 시련을 겪었지만 자기연민 없이 버텨냈다.","버크셔 해서웨이 부회장으로서 버핏을 꽁초 투자에서 훌륭한 기업을 적정 가격에 사는 방식으로 이끌었다."]]],
+ k:"시련 앞에서도 자기연민 없이 버텨내는 태도가 그의 삶을 관통한다."},
+{t:"아버지 찰리 멍거",col:"#3b8a6e",tags:["대가족","가정","검소함","가르침"],
+ sec:[["요약",["자녀와 의붓자녀를 합쳐 여덟 명을 키운 대가족의 가장이었다. 가족들이 기억하는 일상의 멍거를 그린다.","늘 책을 들고 있었고, 식탁에서도 생각과 원칙을 자연스럽게 가르쳤다.","큰 부자가 된 뒤에도 생활은 검소했고, 손수 집과 보트를 설계하는 등 실용적인 취미를 즐겼다.","자녀들에게 신뢰와 책임, 약속을 지키는 일의 중요성을 행동으로 보여 줬다."]]],
+ k:"가르침은 말보다 사는 모습으로 전해진다."},
+{t:"인생, 배움, 의사 결정",col:"#a06b12",tags:["격자틀 모형","체크리스트","능력 범위","투자 원칙"],
+ sec:[["요약",["멍거식 접근법의 정리편이다. 여러 학문의 모형을 엮는 격자틀 사고와 평생 학습을 바탕에 둔다.","투자 결정에 쓰는 원칙을 체크리스트처럼 정리한다: 능력 범위 안에 머물기, 해자가 있는 기업, 믿을 만한 경영진, 합리적인 가격, 인내심, 확신이 클 때 집중하기.","거꾸로 생각하기, 단순하게 만들기, 실수를 인정하고 배우기, 남의 실수에서도 배우기를 강조한다.","비관습적인 사고와 성실한 노동 윤리가 그의 성공을 이끈 두 축으로 소개된다."]]],
+ k:"좋은 판단은 똑똑함보다 원칙과 습관에서 나온다."}
+];
+const T=[
+["1986","하버드 스쿨 졸업식 연설","확실하게 불행해지는 처방","행복해지는 법 대신 반대로 불행해지는 법을 알려 준다. 약물과 중독, 시기심, 원망, 믿을 수 없는 사람 되기, 남의 경험에서 배우지 않기, 역경 앞에서 쉽게 무너지기, 남의 관점을 무시하기. 이것만 피해도 삶은 꽤 괜찮아진다."],
+["1994","USC 경영대학원 강연","세상을 살아가는 기본 지혜","여러 학문의 모형을 격자처럼 엮어야 한다는 대표 강연. 복리, 확률, 회계, 임계점 같은 모형과 심리학을 강조한다. 주식시장은 패리 뮤추얼 경마와 같아서 잘못 매겨진 드문 베팅을 기다려야 하고, 훌륭한 기업을 오래 보유하는 편이 낫다."],
+["1996","스탠퍼드 로스쿨 강연","세상을 살아가는 기본 지혜, 재고","2년 전 강연을 이어 가며 다학제적 사고와 거꾸로 생각하기를 다시 강조한다. 자기 분야 도구로만 보는 직업적 편향을 경계한다."],
+["1996","비공개 모임 강연","실용적 사고에 대한 실용적 사고","1884년에 200만 달러로 시작해 150년 뒤 2조 달러짜리 음료 회사를 만드는 사고 실험. 코카콜라 사례로 브랜드, 습관, 규모, 심리적 연상이 어떻게 결합해 거대한 가치를 만드는지 보여 준다. 기본 학문 모형을 엮으면 어려운 문제도 풀린다는 시범이다."],
+["1998","하버드 로스쿨 동문회 강연","전문가에게 다학제적 능력이 더 필요하다","전문가 교육이 한 분야에 갇혀 있어 판단이 좁아진다고 비판한다. 조종사처럼 핵심 모형을 체크리스트로 익히고, 학문 사이를 넘나드는 교육이 필요하다."],
+["1998","재단 재무책임자 모임 강연","주요 자선재단의 투자 관행","재단들이 컨설턴트와 여러 운용사를 겹겹이 쓰며 높은 비용을 내는 관행을 비판한다. 마찰 비용이 수익을 갉아먹으므로, 소수의 좋은 기업에 장기 집중하는 편이 낫다."],
+["2000","자선 원탁회의 조찬 강연","자선 단체와 기부에 대한 생각","좋은 의도만으로는 부족하고, 결과를 냉정하게 따져야 한다고 말한다. 대학과 기관이 인센티브 구조에 휘둘려 원래 목적을 잃는 위험을 경계한다."],
+["2003","UC 샌타바버라 강연","다학제적 관점에서 본 경제학의 강점과 약점","경제학이 물리학처럼 보이려고 수식과 측정 가능한 것에만 매달리고, 2차 효과와 인간 심리를 무시한다고 지적한다. 다른 학문의 모형을 끌어와야 경제를 제대로 이해할 수 있다."],
+["2003","가상의 이야기","2003년의 대형 금융 스캔들","스톡옵션 회계를 허용한 결과 기업들이 숫자를 부풀리다 무너지는 가상의 이야기를 들려준다. 잘못된 회계와 인센티브가 얼마나 큰 해악을 만드는지 경고하는 우화다."],
+["2007","USC 로스쿨 졸업식 연설","성공하기 위해 갖추어야 할 도덕적 의무","원하는 것을 얻으려면 그것을 받을 자격을 갖춰야 한다. 평생 배우는 학습 기계가 되고, 시기와 원망과 자기연민을 버리고, 반대편 논리를 그들보다 잘 설명할 수 있을 때만 의견을 가져라. 믿을 수 있는 사람들과의 신뢰가 최고의 구조다."],
+["1995·2005","강연 및 개정판","오판의 심리학","인간 판단을 흐리는 25가지 심리 경향 목록. 보상과 처벌에 대한 과잉 반응, 시기, 손실 회피, 사회적 증거, 권위 오판 등이 대표적이다. 여러 경향이 한꺼번에 작용하면 극단적 결과가 나오는데, 이를 롤라팔루자 효과라 부른다. 목록을 알고 결정마다 점검하는 것이 해법이다."]
+];
+const $=id=>document.getElementById(id);
+const parts=[...P.map((p,i)=>({id:'p'+(i+1),n:i+1,t:p.t,col:p.col,sub:p.tags.slice(0,2).join(' · ')})),{id:'p4',n:4,t:'찰리 멍거의 11강',col:'#b33a3a',sub:'1986~2007년 강연 11편'}];
+$('lat').innerHTML=parts.map(p=>`<a class="node" href="#${p.id}"><i style="background:${p.col};color:#fff">${p.n}</i><b>${p.t}</b><small>${p.sub}</small></a>`).join('');
+$('idx').innerHTML=parts.map(p=>`<a href="#${p.id}">${p.n}장. ${p.t}</a>`).join('')+T.map((x,i)=>`<a href="#t${i+1}" style="padding-left:20px">${i+1}강. ${x[2]}</a>`).join('');
+let h=P.map((c,i)=>`<article class="ch" id="p${i+1}"><div class="head"><div class="num" style="background:${c.col}">${i+1}</div><div><h3>${c.t}</h3></div></div>
+<div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div>${c.sec.map(([s,items])=>`<div class="sub">${s}</div><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}<p class="key">${c.k}</p></article>`).join('');
+h+=`<article class="ch" id="p4"><div class="head"><div class="num" style="background:#b33a3a">4</div><div><h3>찰리 멍거의 11강</h3><div class="speech">1986년부터 2007년까지의 강연 11편</div></div></div>
+${T.map((x,i)=>`<div id="t${i+1}" style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px"><div class="sub" style="margin-top:0">${i+1}강. ${x[2]}</div><div class="speech" style="margin-bottom:6px">${x[0]} · ${x[1]}</div><p style="margin:0">${x[3]}</p></div>`).join('')}
+<p class="key">강연 11편은 결국 하나의 메시지로 모인다: 여러 학문으로 넓게 보고, 어리석음을 피하고, 신뢰받을 사람이 되라.</p></article>`;
+$('chapters').innerHTML=h;
+}
+</script>
+</body>
+</html>
