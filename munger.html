@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>찰리 멍거 바이블 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and dense
+   IDEA a latticework: chapters as nodes on a grid of mental models, the book's core image
+   PICTURE five chapter tiles linked by a lattice, each tile tinted by its theme
+   COLOUR deep green ground band, white, brass accent, misjudgment red
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT hero band with lattice tiles; key ideas strip; chapter cards with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#55635d,#98a7a0);--line:light-dark(#e1e8e4,#24312c);--card:light-dark(#f4f7f5,#151d1a);--band:#0f3d2e;--brass:light-dark(#a06b12,#e0aa45);--red:light-dark(#c0392b,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.home{display:inline-block;color:#b9d3c8;font-size:14px;text-decoration:none;margin-bottom:18px}
+.home:hover{color:#fff}
+.hero{background:var(--band);color:#eef5f1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.by{font-size:14px;color:#9fbdb1;margin-bottom:16px}
+.lead{font-size:17px;color:#c6dbd2;max-width:64ch}
+.lat{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.node{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;color:#fff;text-decoration:none;position:relative;transition:transform .15s,background .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.13);outline:none}
+.node:focus-visible{box-shadow:0 0 0 3px #fff}
+.node i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;margin-bottom:10px;color:#0f3d2e}
+.node b{display:block;font-size:16px;line-height:1.35}
+.node small{display:block;color:#a9c6ba;font-size:13px;margin-top:6px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.k b{display:block;font-size:17px;margin-bottom:4px}
+.k span{font-size:14px;color:var(--mute);line-height:1.55;display:block}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:6px}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.speech{font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 12px}
+.grid25 div{font-size:14px;background:var(--card);border-radius:8px;padding:7px 10px;line-height:1.4}
+.grid25 div b{color:var(--red);margin-right:4px}
+.key{font-weight:500;border-left:4px solid var(--brass);padding:2px 0 2px 12px;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:1000px){.lat{grid-template-columns:repeat(3,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
+@media(max-width:600px){.lat{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="home" href="index.html">← Investment Newbie</a>
+<h1>찰리 멍거 바이블<br>5개 장 요약</h1>
+<div class="by">김재현·이건 엮고 지음 · 에프엔미디어 · 2022</div>
+<p class="lead">멍거의 대표 연설 다섯 편에 해설을 붙인 책이에요. 장마다 해설이 먼저 나오고 연설 원문이 이어져요. 핵심은 여러 학문에서 가져온 사고 모형을 격자처럼 엮어서 세상과 기업을 보라는 거예요.</p>
+<div class="lat" id="lat"></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>책을 관통하는 네 가지 생각</h2>
+<div class="keys">
+<div class="k"><b>격자틀 사고 모형</b><span>수학, 회계, 물리, 생물, 심리 등 주요 학문의 핵심 모형 수십 개를 익혀 서로 엮어 쓴다. 망치 하나만 든 사람은 모든 문제를 못으로 본다.</span></div>
+<div class="k"><b>잘못 매겨진 베팅</b><span>주식시장은 경마의 패리 뮤추얼처럼 군중이 배당을 정한다. 확률보다 배당이 큰 드문 기회를 기다렸다가 크게 건다.</span></div>
+<div class="k"><b>능력 범위와 집중</b><span>아는 영역 안에서만 판단하고, 확신이 큰 소수 종목에 집중한다. 좋은 기회는 드물기 때문이다.</span></div>
+<div class="k"><b>오판을 피하기</b><span>똑똑해지려 하기보다 어리석음을 피한다. 인간의 심리적 편향을 목록으로 알고 체크리스트로 거른다.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap layout">
+<nav class="idx" id="idx" aria-label="장 목차"></nav>
+<main id="chapters"></main>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<p class="note">책의 목차와 멍거 연설의 주장을 바탕으로 직접 정리한 요약이며, 원문 인용은 넣지 않았어요. 각 장의 연설 제목은 책의 번역 제목을 따랐어요.</p>
+</div>
+</section>
+
+<script>
+{
+const C=[
+{t:"세상을 살아가는 지혜",sp:"멍거의 연설: 세상을 살아가는 기본 지혜 (1994, USC 경영대학원)",col:"#1f8a63",
+ tags:["잘못 매겨진 베팅","패리 뮤추얼","4할 타자","4단계 프로세스"],
+ sec:[["해설",["주식시장은 경마장의 배당 방식과 닮았다. 군중이 베팅해 가격이 정해지므로 대부분은 공정하게 매겨지지만, 가끔 확률에 비해 배당이 지나치게 큰 베팅이 나온다.","마지막 4할 타자 테드 윌리엄스는 스트라이크 존을 잘게 나눠 가장 잘 치는 칸에 오는 공만 쳤다. 투자자도 모든 공에 휘두를 필요 없이 확실한 기회만 기다리면 된다.","멍거의 투자 과정은 대략 네 단계로 정리된다: 능력 범위 안의 기업 고르기, 지속 가능한 경쟁 우위 확인하기, 믿을 만한 경영진인지 보기, 합리적인 가격에 사기."]],
+ ["연설 요지",["단편적 사실을 외우는 대신, 여러 학문의 큰 모형을 머릿속 격자에 걸어 두고 경험을 거기에 매달아야 한다.","꼭 필요한 모형으로 복리와 확률(수학), 회계, 여유분과 임계점(공학), 임계질량(물리), 진화(생물), 그리고 무엇보다 심리학을 꼽는다.","기업 분석에서는 규모의 이점, 해자, 가격 결정력, 기술이 누구에게 이익을 주는지(고객인가 회사인가)를 따져야 한다.","장기 수익률은 결국 그 기업의 자본수익률에 수렴한다. 그래서 싼 평범한 기업보다 적당한 가격의 훌륭한 기업이 낫다."]]],
+ k:"기회는 드물다. 아는 곳에서 기다렸다가, 왔을 때 크게 걸어라."},
+{t:"세상을 살아가는 지혜 2",sp:"멍거의 연설: 세상을 살아가는 기본 지혜 재고(再考) (1996, 스탠퍼드 로스쿨)",col:"#2c7fa8",
+ tags:["기질","평생 학습","격자틀 인식 모형","역발상"],
+ sec:[["해설",["투자 성공을 가르는 건 지능보다 기질이다. 군중을 따라가지 않고, 기다릴 줄 알고, 틀렸을 때 인정하는 성격이 필요하다.","멍거와 버핏은 평생 읽고 배우는 학습 기계였다. 매일 조금씩 더 현명해지는 습관이 장기적으로 복리처럼 쌓인다.","빨리 부자가 되는 비법을 묻는 사람들에게 멍거는 지름길이 없다고 답한다. 버는 것보다 덜 쓰고, 남는 돈을 꾸준히 현명하게 투자하는 것뿐이다."]],
+ ["연설 요지",["2년 전 연설에서 말한 격자틀 모형을 다시 다루면서, 학문 사이의 벽을 넘나드는 사고를 강조한다.","문제를 거꾸로 뒤집어 보라(역발상). 어떻게 성공할지보다 어떻게 하면 확실히 실패할지를 먼저 찾고 그것을 피한다.","한 분야의 전문가가 자기 도구로만 세상을 보는 직업적 편향을 경계한다. 여러 모형을 함께 쓸 때 판단이 정확해진다."]]],
+ k:"꾸준한 학습과 올바른 기질이 IQ보다 중요하다."},
+{t:"경제학에 대한 다학제적 접근과 주식 투자",sp:"멍거의 연설: 경제학, 다학제 관점에서 본 강점과 약점 (2003, UC 샌타바버라)",col:"#a06b12",
+ tags:["체크리스트","집중 투자","톱 5","멍거의 포트폴리오"],
+ sec:[["해설",["멍거는 결정을 내리기 전에 체크리스트로 확인한다. 조종사가 이륙 전에 점검표를 쓰는 것과 같은 원리다.","분산은 모르는 사람을 위한 방어다. 기업을 깊이 이해한다면 가장 좋은 몇 종목에 집중하는 편이 낫다고 본다.","돈 버는 기업을 고르는 핵심 기준(해자, 경영진, 가격 등)과 멍거가 실제로 투자한 종목 사례(코스트코, BYD 등)를 살펴본다."]],
+ ["연설 요지",["경제학은 다른 학문보다 낫지만 여러 결함이 있다. 물리학처럼 보이려고 정밀한 수식에 집착하고, 쉽게 측정되는 것만 중시한다.","2차, 3차 효과를 무시하고, 인간 심리를 경제 모형에서 빼놓는 경우가 많다.","해법은 다학제적 접근이다. 다른 학문의 핵심 모형을 가져와 경제 현상을 설명해야 한다."]]],
+ k:"모르면 분산하고, 알면 집중하라. 판단 전에는 체크리스트를 거쳐라."},
+{t:"오판의 심리학",sp:"멍거의 연설: 오판의 심리학 (1995년 강연, 2005년 개정판)",col:"#c0392b",
+ tags:["확증 편향","인간 행동 패턴","롤라팔루자 효과","추천 도서"],
+ sec:[["해설",["세상을 있는 그대로 보면 인간의 어리석음이 너무 뚜렷해서 웃음이 나올 정도다. 멍거의 유머는 이런 냉정한 관찰에서 나온다.","다윈은 자기 이론에 반하는 증거를 발견하면 즉시 기록해 두었고, 버핏은 비판적인 동업자를 곁에 두었다. 둘 다 확증 편향을 의도적으로 거스른 방법이다.","멍거가 추천한 책으로는 로버트 치알디니의 『설득의 심리학』 등이 소개된다."]],
+ ["연설 요지 · 판단을 흐리는 25가지 경향",[]]],
+ list:["보상과 처벌 과잉 반응","좋아함·사랑 경향","싫어함·증오 경향","의심 회피","일관성 유지(변화 거부)","호기심 경향","공정성 경향","시기와 질투","상호성 경향","단순 연상 경향","고통 회피를 위한 부정","과도한 자기 존중","과도한 낙관주의","박탈 초반응(손실 회피)","사회적 증거(남 따라하기)","대비 오반응","스트레스 영향","가용성 오판(눈앞 정보 과신)","쓰지 않으면 잃는다","약물 오용","노화 오판","권위 오판","헛소리 경향","이유 존중 경향","롤라팔루자 효과(여러 경향이 동시에 작용)"],
+ after:["이 경향들은 혼자보다 여러 개가 한꺼번에 작용할 때 극단적인 결과를 만든다. 멍거는 이를 롤라팔루자 효과라 부른다.","해결책은 목록을 외워 두고, 중요한 결정마다 어느 경향이 작동하는지 점검하는 것이다."],
+ k:"똑똑해지려 하기보다 어리석음을 피하는 편이 훨씬 쉽고 효과가 크다."},
+{t:"멍거주의",sp:"멍거의 연설: 세상을 살아가는 유용한 개념과 태도 (2007, USC 로스쿨 졸업식)",col:"#5b4a9e",
+ tags:["직설과 유머","데일리 저널 주총","신뢰받는 삶","철칙"],
+ sec:[["해설",["멍거는 돌려 말하지 않는다. 듣기 불편할 만큼 직설적이지만 위트가 섞여 있어 오래 기억된다.","멍거 스스로 정리한 삶과 투자의 원칙, 그리고 그가 회장으로 있던 데일리 저널 주주총회 질의응답을 통해 말년의 생각을 엿본다."]],
+ ["연설 요지",["원하는 것을 얻는 가장 확실한 길은 그것을 받을 만한 사람이 되는 것이다. 세상은 신뢰할 수 있는 사람에게 보상한다.","평생 배워라. 오늘 잠자리에 들 때 아침보다 조금 더 현명해져 있어야 한다.","시기, 원망, 자기연민은 아무것도 해결하지 못하는 독이다. 불운이 와도 버텨내야 한다.","자기 의견을 고집하기 전에 반대편 논리를 그들보다 더 잘 설명할 수 있어야 한다. 그 전에는 의견을 가질 자격이 없다고 본다.","믿을 수 있는 사람들과 서로 신뢰하는 관계를 만드는 것이 삶에서 가장 좋은 구조다."]]],
+ k:"받을 자격을 갖추고, 배움을 멈추지 말고, 원망 없이 버텨라."}
+];
+const $=id=>document.getElementById(id);
+$('lat').innerHTML=C.map((c,i)=>`<a class="node" href="#ch${i+1}"><i style="background:${c.col};color:#fff">${i+1}</i><b>${c.t}</b><small>${c.tags.slice(0,2).join(' · ')}</small></a>`).join('');
+$('idx').innerHTML=C.map((c,i)=>`<a href="#ch${i+1}">${i+1}장. ${c.t}</a>`).join('');
+$('chapters').innerHTML=C.map((c,i)=>{
+ let body=c.sec.map(([h,items])=>`<div class="sub">${h}</div>${items.length?`<ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`).join('');
+ if(c.list)body+=`<div class="grid25">${c.list.map((x,j)=>`<div><b>${j+1}</b>${x}</div>`).join('')}</div><ul>${c.after.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ return `<article class="ch" id="ch${i+1}"><div class="head"><div class="num" style="background:${c.col}">${i+1}</div><div><h3>${c.t}</h3><div class="speech">${c.sp}</div></div></div>
+<div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div>${body}<p class="key">${c.k}</p></article>`}).join('');
+}
+</script>
+</body>
+</html>
