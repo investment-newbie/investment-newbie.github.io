@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주식투자의 지혜 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and dense
+   IDEA a latticework: chapters as nodes on a grid of mental models, the book's core image
+   PICTURE five chapter tiles linked by a lattice, each tile tinted by its theme
+   COLOUR deep green ground band, white, brass accent, misjudgment red
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT hero band with lattice tiles; key ideas strip; chapter cards with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#55635d,#98a7a0);--line:light-dark(#e1e8e4,#24312c);--card:light-dark(#f4f7f5,#151d1a);--band:#5a1a1a;--brass:light-dark(#a06b12,#e0aa45);--red:light-dark(#c0392b,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.home{display:inline-block;color:#b9d3c8;font-size:14px;text-decoration:none;margin-bottom:18px}
+.home:hover{color:#fff}
+.hero{background:var(--band);color:#eef5f1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.by{font-size:14px;color:#9fbdb1;margin-bottom:16px}
+.lead{font-size:17px;color:#c6dbd2;max-width:64ch}
+.lat{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.node{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;color:#fff;text-decoration:none;position:relative;transition:transform .15s,background .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.13);outline:none}
+.node:focus-visible{box-shadow:0 0 0 3px #fff}
+.node i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;margin-bottom:10px;color:#0f3d2e}
+.node b{display:block;font-size:16px;line-height:1.35}
+.node small{display:block;color:#a9c6ba;font-size:13px;margin-top:6px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.k b{display:block;font-size:17px;margin-bottom:4px}
+.k span{font-size:14px;color:var(--mute);line-height:1.55;display:block}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:6px}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.speech{font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 12px}
+.grid25 div{font-size:14px;background:var(--card);border-radius:8px;padding:7px 10px;line-height:1.4}
+.grid25 div b{color:var(--red);margin-right:4px}
+.key{font-weight:500;border-left:4px solid var(--brass);padding:2px 0 2px 12px;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:1000px){.lat{grid-template-columns:repeat(3,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
+@media(max-width:600px){.lat{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="home" href="index.html">← Investment Newbie</a>
+<h1>주식투자의 지혜<br>9개 장 요약</h1>
+<div class="by">천장팅 지음 · 김재현 옮김 · 에프엔미디어 · 2021 (원서 『炒股的智慧』, 2000)</div>
+<p class="lead">중국 출신으로 월스트리트에서 30여 년 전업 투자자로 활동한 저자의 실전 기록이에요. 주식 분석 지식보다 확률, 자금 관리, 추세, 그리고 자기 마음을 다스리는 법에 무게를 둬요.</p>
+<div class="lat" id="lat"></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>책을 관통하는 네 가지 생각</h2>
+<div class="keys">
+<div class="k"><b>투자는 확률 게임</b><span>시장에서 확실한 건 없다. 이길 확률이 높을 때만 걸고, 틀렸으면 빨리 인정하고 나온다.</span></div>
+<div class="k"><b>추세를 따르라</b><span>시장을 이기려 하지 말고 흐름에 올라탄다. 상승 추세의 주식을 사고, 추세가 꺾이면 판다.</span></div>
+<div class="k"><b>자금 관리가 생존</b><span>한 번의 큰 손실이 모든 걸 끝낸다. 손절 기준과 투자 비중을 먼저 정한다.</span></div>
+<div class="k"><b>최대의 적은 나</b><span>탐욕, 두려움, 조급함이 실패의 주원인이다. 지능보다 자기 통제가 성과를 가른다.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap layout">
+<nav class="idx" id="idx" aria-label="장 목차"></nav>
+<main id="chapters"></main>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<p class="note">장과 소제목은 한국어판 목차를 따랐어요. 내용은 목차, 출판사 소개, 독자 리뷰를 바탕으로 저자의 핵심 주장을 정리한 것이라, 책 본문을 그대로 옮기지 않았고 세부 사례는 원서와 다를 수 있어요.</p>
+</div>
+</section>
+
+<script>
+{
+const C=[
+{t:"도전, 주식투자",col:"#8a2b2b",s:["주식투자와 인생","특별한 도박장","개인 투자자는 왜 실패할까?"],
+ b:["주식시장은 인간의 탐욕과 두려움이 그대로 드러나는 곳이라, 투자는 곧 자기 수련의 과정이다.","시장은 일종의 특별한 도박장이다. 다만 카지노와 달리 실력과 규칙으로 확률을 자기 쪽으로 기울일 수 있다.","개인 투자자가 실패하는 이유는 원칙 없이 소문을 따르고, 손실은 버티고 이익은 일찍 끊으며, 자금 관리를 하지 않기 때문이다."],
+ k:"시장은 지능보다 자기 통제력이 강한 사람에게 보상한다."},
+{t:"주식 분석에 필요한 기본 지식",col:"#a64b1f",s:["기본적 분석을 위한 기본 지식","기술적 분석을 위한 기본 지식","주식 분석에 대한 나의 생각","합리적인 가격대"],
+ b:["재무제표, 이익, 업종 같은 기본적 분석과 차트, 거래량, 추세 같은 기술적 분석을 모두 소개한다.","두 방법 중 하나만 옳다고 보지 않는다. 기본적 분석으로 무엇을 살지, 기술적 분석으로 언제 살지를 판단하는 식으로 함께 쓴다.","가치를 하나의 숫자로 정하기보다 합리적인 가격대로 보고, 시장 가격이 그 범위를 크게 벗어날 때를 주목한다."],
+ k:"분석은 도구일 뿐, 정답을 주지 않는다. 확률을 높이는 데 쓴다."},
+{t:"성공의 요인",col:"#b8860b",s:["성공 투자의 기본 원칙","자금 관리","정상적인 주가 움직임 구별하기","성공한 투자자의 공통점"],
+ b:["손실은 짧게 자르고 이익은 길게 가져간다는 원칙이 기본이다.","자금 관리는 기법보다 중요하다. 한 종목에 거는 비중과 손절 기준을 미리 정해 한 번의 실수로 무너지지 않게 한다.","주가의 정상적인 등락과 추세가 바뀌는 신호를 구별해야 불필요한 매매를 줄일 수 있다.","성공한 투자자들은 자기만의 방법이 있고, 그것을 꾸준히 지키며, 틀렸을 때 빨리 인정한다는 공통점이 있다."],
+ k:"살아남는 것이 먼저다. 자금 관리가 수익보다 앞선다."},
+{t:"언제 사고 언제 팔까?",col:"#3b7d4f",s:["언제 살까?","언제 팔까?","좋은 방법을 정한 후 끈기 있게 지속하라","상대방의 심리를 꿰뚫어야 한다"],
+ b:["매수는 확률이 유리한 시점, 즉 추세가 시작되거나 확인되는 때에 한다. 바닥을 맞히려 하지 않는다.","매도는 예상이 틀렸을 때, 그리고 추세가 꺾였을 때 한다. 매수 전에 매도 조건을 먼저 정해 둔다.","좋은 방법을 정했으면 몇 번의 실패에 흔들리지 말고 계속 지킨다. 방법을 자주 바꾸면 아무것도 쌓이지 않는다.","시장은 다른 참여자들과의 게임이다. 대중과 큰손이 어떻게 생각하고 움직이는지 읽어야 한다."],
+ k:"사기 전에 팔 조건을 정하고, 정한 방법을 끝까지 지켜라."},
+{t:"월스트리트의 교훈",col:"#2c6fb7",s:["월스트리트의 교훈","투자 대가의 비법","추세를 따르라"],
+ b:["저자가 월스트리트에서 직접 보고 겪은 성공과 실패에서 얻은 교훈을 정리한다.","전설적인 투자자들의 방식을 살펴보며, 방법은 달라도 원칙과 규율을 지킨다는 공통점을 짚는다.","시장의 흐름을 거스르지 말고 추세를 따르는 것이 개인 투자자에게 가장 현실적인 전략이라고 본다."],
+ k:"추세는 친구다. 흐름을 거스르지 마라."},
+{t:"어떻게 마음을 다스릴 것인가?",col:"#5b4a9e",s:["주식투자 성공을 방해하는 심리 요인","심리 훈련"],
+ b:["탐욕, 두려움, 희망, 후회, 조급함이 판단을 흐리는 주요 심리 요인이다. 손실 종목을 붙들고 희망을 품는 것이 대표적인 실수다.","이를 이기려면 심리를 훈련해야 한다. 미리 정한 규칙에 따라 기계적으로 행동하고, 매매 기록을 남겨 자신의 실수 패턴을 파악한다.","시장이 아니라 자기 자신과 싸우는 것이 투자라는 점을 받아들여야 한다."],
+ k:"기법은 배우기 쉽지만, 마음을 다스리는 데는 훈련이 필요하다."},
+{t:"큰 기회를 잡아라",col:"#9a4a8a",s:["주식 광풍 이야기","광풍 이야기 해부"],
+ b:["역사 속 투기 광풍이 어떻게 시작되고, 부풀고, 무너지는지 이야기로 보여 준다.","광풍을 해부하면 대중 심리의 패턴이 반복된다. 이 패턴을 알면 큰 상승 추세 초반에 올라타고, 광기의 끝에서 빠져나올 수 있다.","큰돈은 잦은 매매가 아니라 드물게 오는 큰 추세에서 나온다."],
+ k:"큰 기회는 드물다. 대중 심리를 읽으면 올라타고 내릴 때를 알 수 있다."},
+{t:"진정한 성공은 소문나지 않는다",col:"#1f8a7a",s:["먼저 전략적 목표를 확정하라","합리적인 기대 수익률은 얼마인가?","전쟁을 잘하는 장수는 혁혁한 공이 없다","목표가 명확하면 원망할 것도, 후회할 것도 없다"],
+ b:["먼저 자신의 투자 목표와 전략을 분명히 정해야 한다.","기대 수익률을 비현실적으로 높게 잡으면 무리한 매매로 이어진다. 합리적인 목표를 세우고 꾸준히 복리로 쌓는다.","손자병법처럼, 정말 잘 싸우는 장수는 위험한 승부를 하지 않아 화려한 공이 없다. 투자 고수도 조용히 꾸준하게 이긴다.","목표가 명확하면 남과 비교하며 원망하거나 후회할 일이 줄어든다."],
+ k:"화려한 한 방보다 조용한 꾸준함이 진짜 성공이다."},
+{t:"오늘 다시 시작한다면",col:"#4a5a66",s:["주식투자를 배우는 4단계","독자 질문에 대한 답변","만약 오늘 다시 시작한다면"],
+ b:["주식투자를 배우는 과정을 네 단계로 나눠, 지식을 쌓고 실전에서 실패하며 자기만의 방법을 찾아 가는 흐름을 설명한다.","독자들이 자주 묻는 질문에 저자가 직접 답한다.","오늘 다시 시작한다면 무엇을 먼저 할지, 30년 경험을 압축한 조언으로 마무리한다."],
+ k:"투자는 단계를 밟아 배우는 기술이다. 자기만의 방법을 찾을 때까지 계속하라."}
+];
+const $=id=>document.getElementById(id);
+$('lat').innerHTML=C.map((c,i)=>`<a class="node" href="#ch${i+1}"><i style="background:${c.col};color:#fff">${i+1}</i><b>${c.t}</b></a>`).join('')+`<a class="node" href="#epi"><i style="background:#777;color:#fff">+</i><b>에필로그: 돈에 대한 반성</b></a>`;
+$('idx').innerHTML=C.map((c,i)=>`<a href="#ch${i+1}">${i+1}장. ${c.t}</a>`).join('')+'<a href="#epi">에필로그</a>';
+$('chapters').innerHTML=C.map((c,i)=>`<article class="ch" id="ch${i+1}"><div class="head"><div class="num" style="background:${c.col}">${i+1}</div><div><h3>${c.t}</h3></div></div>
+<div class="tags">${c.s.map(t=>`<span>${t}</span>`).join('')}</div><ul>${c.b.map(x=>`<li>${x}</li>`).join('')}</ul><p class="key">${c.k}</p></article>`).join('')+
+`<article class="ch" id="epi"><div class="head"><div class="num" style="background:#777">+</div><div><h3>에필로그: 돈에 대한 반성</h3></div></div><ul><li>돈을 버는 것이 삶의 목적이 될 때의 위험을 돌아본다.</li><li>투자로 얻은 돈의 의미와, 돈보다 중요한 것들에 대한 저자의 생각으로 책을 맺는다.</li></ul><p class="key">돈은 수단이지 목적이 아니다.</p></article>`;
+}
+</script>
+</body>
+</html>
