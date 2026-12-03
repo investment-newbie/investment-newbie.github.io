@@ -57,7 +57,7 @@ section.dragging{outline:2px dashed var(--mute);outline-offset:8px;border-radius
   <a href="#books"><i style="background:var(--book)"></i>BOOK REVIEWS</a>
   <a href="#valuations"><i style="background:var(--val)"></i>VALUATIONS</a>
 </nav>
-<div class="tools"><span>카드나 섹션 제목 왼쪽 ⠿를 끌어서 순서를 바꿀 수 있어요. 순서는 이 브라우저에 저장돼요.</span><button type="button" id="resetOrder">순서 초기화</button></div>
+<div class="tools"><span>카드나 섹션 제목 왼쪽 ⠿를 끌어서 순서를 바꿀 수 있어요. 순서는 이 브라우저에 저장돼요.</span></div>
 
 <section id="books">
   <h2><span class="grip" title="끌어서 섹션 순서 바꾸기">⠿</span>BOOK REVIEWS <span style="background:var(--book)"></span></h2>
@@ -115,6 +115,12 @@ section.dragging{outline:2px dashed var(--mute);outline-offset:8px;border-radius
       <b>나의 투자술</b>
       <small>기요하라 다쓰로 · 2024</small>
       <p>일본 전설의 헤지펀드 매니저. 저평가 소형 성장주, 순현금 기준 PER, 25년 운용의 성공과 실패.</p>
+      <em style="color:var(--book)">읽기 →</em>
+    </a>
+    <a class="card" href="hong.html" style="border-color:var(--book)">
+      <b>주식하는 마음</b>
+      <small>홍진채 · 2020</small>
+      <p>마음은 투자에 실패하도록 설계됐다. 질문 바꾸기, 가격과 초과수익, 확률론적 사고, 바벨 전략.</p>
       <em style="color:var(--book)">읽기 →</em>
     </a>
   </div>
@@ -178,7 +184,6 @@ document.addEventListener('dragover',e=>{
 document.addEventListener('drop',e=>{if(drag)e.preventDefault()});
 document.addEventListener('dragend',()=>{if(!drag)return;drag.classList.remove('dragging');if(drag.matches('section'))drag.draggable=false;if(moved)save();drag=null});
 document.addEventListener('click',e=>{if(moved&&e.target.closest('.card')){e.preventDefault();moved=false}},true);
-document.getElementById('resetOrder').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}apply(orig)});
 }
 </script>
 </body>
