@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아빠와 딸의 주식 투자 레슨 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and dense
+   IDEA a latticework: chapters as nodes on a grid of mental models, the book's core image
+   PICTURE five chapter tiles linked by a lattice, each tile tinted by its theme
+   COLOUR deep green ground band, white, brass accent, misjudgment red
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT hero band with lattice tiles; key ideas strip; chapter cards with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#55635d,#98a7a0);--line:light-dark(#e1e8e4,#24312c);--card:light-dark(#f4f7f5,#151d1a);--band:#3a2a3e;--brass:light-dark(#a06b12,#e0aa45);--red:light-dark(#c0392b,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.home{display:inline-block;color:#b9d3c8;font-size:14px;text-decoration:none;margin-bottom:18px}
+.home:hover{color:#fff}
+.hero{background:var(--band);color:#eef5f1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.by{font-size:14px;color:#9fbdb1;margin-bottom:16px}
+.lead{font-size:17px;color:#c6dbd2;max-width:64ch}
+.lat{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.node{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;color:#fff;text-decoration:none;position:relative;transition:transform .15s,background .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.13);outline:none}
+.node:focus-visible{box-shadow:0 0 0 3px #fff}
+.node i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;margin-bottom:10px;color:#0f3d2e}
+.node b{display:block;font-size:16px;line-height:1.35}
+.node small{display:block;color:#a9c6ba;font-size:13px;margin-top:6px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.k b{display:block;font-size:17px;margin-bottom:4px}
+.k span{font-size:14px;color:var(--mute);line-height:1.55;display:block}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:6px}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.speech{font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 12px}
+.grid25 div{font-size:14px;background:var(--card);border-radius:8px;padding:7px 10px;line-height:1.4}
+.grid25 div b{color:var(--red);margin-right:4px}
+.key{font-weight:500;border-left:4px solid var(--brass);padding:2px 0 2px 12px;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:1000px){.lat{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
+@media(max-width:600px){.lat{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row b{font-size:15px;display:block}.row span{font-size:15px;color:var(--ink)}.row em{font-style:normal;font-weight:700;color:var(--mute);font-size:14px;padding-top:1px}
+.row .tg{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}.row .tg i{font-style:normal;font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="home" href="index.html">← Investment Newbie</a>
+<h1>아빠와 딸의 주식 투자 레슨<br>12개월 요약</h1>
+<div class="by">대니얼 타운·필 타운 · Invested · 김인정 옮김 · 에프엔미디어 · 2020</div>
+<p class="lead">투자를 두려워하던 딸이 가치투자자인 아빠와 1년 동안 매달 한 단계씩 공부하며 주식 투자자로 거듭나는 이야기예요. 버핏과 멍거의 원칙을 바탕으로, 이해할 수 있는 기업, 해자, 경영진, 안전마진이 있는 가격이라는 네 가지 원칙을 차례로 익혀요.</p>
+<div class="lat" id="lat"></div>
+</div>
+</header>
+<section class="band"><div class="wrap"><h2>책을 관통하는 네 가지 생각</h2><div class="keys"><div class="k"><b>찰리의 4대 원칙</b><span>이해할 수 있는 기업, 지속 가능한 경쟁 우위(해자), 진정성 있고 유능한 경영진, 안전마진이 있는 가격.</span></div><div class="k"><b>사명에 투자하기</b><span>내가 지지하는 가치와 사명을 가진 기업에 돈으로 투표한다. 관심이 있어야 공부를 오래 할 수 있다.</span></div><div class="k"><b>세 가지 가격 산정</b><span>10캡(주주이익의 10배), 투자 회수 기간, 안전마진. 세 방법으로 적정 가격을 확인한다.</span></div><div class="k"><b>안티프래질 포트폴리오</b><span>좋은 기업 목록을 만들어 두고, 시장이 흔들릴 때 나눠서 산다. 이야기가 바뀌면 판다.</span></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap layout"><nav class="idx" id="idx" aria-label="부 목차"></nav><main id="chapters"></main></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><p class="note">장(월)과 소제목은 한국어판 목차를 따랐고, 소제목은 일부만 골라 태그로 달았어요. 묶음 이름은 읽기 쉽게 제가 붙인 거예요. 내용은 목차와 출판사 소개를 바탕으로 정리한 요약이며, 원문 인용은 넣지 않았어요.</p></div></section>
+<script>
+{
+const P=[{"t": "기초 다지기 (1~3개월)", "col": "#a0522d", "o": "돈과 투자에 대한 생각을 바꾸고, 목표를 세우고, 관심 기업을 찾는 단계.", "c": [["용감히 맞서기", ["워런 버핏과 가치투자", "제1 원칙", "비축하기 또는 전권 위임하기", "인플레이션"], "투자를 두려워하던 마음과 마주한다. 가치투자의 기본, 절대 돈을 잃지 말라는 제1 원칙, 직접 투자할지 남에게 맡길지의 선택지, 인플레이션이 저축을 갉아먹는 이유를 배운다.", "1개월"], ["은퇴 숫자 알기", ["주식시장 입문", "나의 은퇴 숫자", "경제적 자유의 구성 요소", "숙련에 이르는 네 단계"], "경제적으로 자유로워지려면 얼마가 필요한지 나만의 은퇴 숫자를 계산한다. 주식시장의 기초와, 무의식적 무능에서 무의식적 능숙함까지 숙련의 네 단계를 익힌다.", "2개월"], ["지지하는 사명에 돈으로 투표하기", ["투자 사무실 만들기", "기업 입문", "정보 비대칭에 대처하기", "사명 찾기", "기업의 이야기"], "투자 공간을 마련하고 기업이 무엇인지 배운다. 내가 지지하는 가치와 사명을 찾고, 그 사명을 가진 기업의 이야기를 정리한다.", "3개월"]], "lab": null}, {"t": "찰리의 4대 원칙 (4~8개월)", "col": "#2c6fb7", "o": "멍거의 네 가지 투자 원칙을 하나씩 배우고 실제 숫자로 적용하는 단계.", "c": [["가치투자 제1 원칙", ["효율적 시장 가설", "실러 PER", "버핏 지표", "투자의 4대 원칙", "능력범위와 세 가지 원 그리기", "연차보고서 입문"], "시장은 항상 효율적이지 않다. 실러 PER과 버핏 지표로 시장 전체의 온도를 보고, 첫 번째 원칙인 이해할 수 있는 기업을 고르기 위해 능력범위를 세 개의 원(열정, 재능, 돈)으로 그려 본다.", "4개월"], ["찰리의 경제적 해자와 경영진", ["해자의 다섯 종류", "코카콜라·애플 해자 사례", "4대 지표와 성장률", "경영진 지표", "1~3원칙 체크리스트"], "두 번째 원칙인 해자의 다섯 종류(브랜드, 비밀, 독점, 전환 비용, 가격 등)를 사례로 배우고, 재무제표의 핵심 지표와 성장률로 해자를 확인한다. 세 번째 원칙인 경영진의 진정성과 능력을 평가한다.", "5개월"], ["능력범위", ["아는 것에 투자하기", "관심 목록", "가상 투자", "주식 계좌 기초", "가족의 역사"], "아는 것에 투자한다. 관심 목록을 만들고 가상 투자로 연습한다. 가족에게서 물려받은 돈에 대한 선입견도 돌아본다.", "6개월"], ["찰리의 투자 원칙 4: 가격 산정", ["가격 산정 방법 1: 10캡", "주주이익", "가격 산정 방법 2: 투자 회수 기간", "잉여현금흐름"], "네 번째 원칙인 안전마진이 있는 가격. 주주이익을 계산해 10배를 적정가로 보는 10캡 방식과, 잉여현금흐름으로 투자금을 몇 년 만에 회수하는지 보는 방식을 배운다.", "7개월"], ["찰리의 투자 원칙 4: 가치 평가", ["주당 지표를 사용한 가격 산정", "가격 산정 방법 3: 안전마진", "주식 계좌 만들기"], "주당 지표와 성장률로 미래 가치를 추정하고, 그 절반 정도를 매수 가격으로 삼는 안전마진 방식을 배운다. 실제 주식 계좌도 만든다.", "8개월"]], "lab": null}, {"t": "실전 투자 (9~12개월)", "col": "#2f8a62", "o": "실수를 막고, 포트폴리오를 짜고, 사고팔고, 감사하는 단계.", "c": [["이야기 반전하기", ["값비싼 실수를 막는 체크리스트", "이야기 구성하기", "이야기 반전하기"], "투자 이야기를 쓰고, 일부러 반대 입장에서 반박해 본다. 체크리스트로 값비싼 실수를 미리 막는다.", "9개월"], ["안티프래질 포트폴리오 구축하기", ["안티프래질 포트폴리오", "소극적이면서 적극적인 전략", "관심 목록 기업 매수 계획서", "트랑셰 매수", "사건에 따른 감정 다스리기"], "평소에는 현금을 들고 기다리다가, 시장 충격으로 좋은 기업이 싸지면 나눠서(트랑셰) 산다. 충격이 오히려 기회가 되는 포트폴리오다.", "10개월"], ["매도 시점 결정하기", ["기업 매수하기", "이야기가 바뀔 때 매도하기", "투자 기저 줄이기", "배당금", "자사주 매입"], "가격이 아니라 이야기가 바뀌었을 때 판다. 배당과 자사주 매입으로 투자 원금을 줄여 가는 방법도 배운다.", "11개월"], ["감사하는 삶", ["지속적인 투자 수련을 위한 체크리스트", "감사하기"], "1년의 수련을 돌아보고, 앞으로도 꾸준히 투자 공부를 이어 갈 체크리스트를 만든다. 돈과 투자에 감사하는 마음으로 마무리한다.", "12개월"]], "lab": null}];
+const $=id=>document.getElementById(id);
+$('lat').innerHTML=P.map((p,i)=>`<a class="node" href="#p${i+1}"><i style="background:${p.col};color:#fff">${i+1+0}</i><b>${p.t}</b><small>${p.c.length}개 장</small></a>`).join('');
+$('idx').innerHTML=P.map((p,i)=>`<a href="#p${i+1}">${i+1+0}. ${p.t}</a>`).join('');
+let n=0;
+$('chapters').innerHTML=P.map((p,i)=>`<article class="ch" id="p${i+1}"><div class="head"><div class="num" style="background:${p.col}">${i+1+0}</div><div><h3>${i+1+0}. ${p.t}</h3><div class="speech">${p.c.length}개 항목</div></div></div><p style="margin:10px 0 12px">${p.o}</p>${p.c.map(c=>{n++;return `<div class="row"><em>${c[3]||n}차</em><div><b>${c[0]}</b>${c[1].length?`<div class="tg">${c[1].map(t=>`<i>${t}</i>`).join('')}</div>`:''}<span>${c[2]}</span></div></div>`}).join('')}</article>`).join('');
+}
+</script>
+</body>
+</html>
