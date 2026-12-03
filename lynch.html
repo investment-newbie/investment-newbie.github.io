@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월가의 영웅 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and dense
+   IDEA a latticework: chapters as nodes on a grid of mental models, the book's core image
+   PICTURE five chapter tiles linked by a lattice, each tile tinted by its theme
+   COLOUR deep green ground band, white, brass accent, misjudgment red
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT hero band with lattice tiles; key ideas strip; chapter cards with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#55635d,#98a7a0);--line:light-dark(#e1e8e4,#24312c);--card:light-dark(#f4f7f5,#151d1a);--band:#123a5c;--brass:light-dark(#a06b12,#e0aa45);--red:light-dark(#c0392b,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.home{display:inline-block;color:#b9d3c8;font-size:14px;text-decoration:none;margin-bottom:18px}
+.home:hover{color:#fff}
+.hero{background:var(--band);color:#eef5f1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.by{font-size:14px;color:#9fbdb1;margin-bottom:16px}
+.lead{font-size:17px;color:#c6dbd2;max-width:64ch}
+.lat{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.node{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;color:#fff;text-decoration:none;position:relative;transition:transform .15s,background .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.13);outline:none}
+.node:focus-visible{box-shadow:0 0 0 3px #fff}
+.node i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;margin-bottom:10px;color:#0f3d2e}
+.node b{display:block;font-size:16px;line-height:1.35}
+.node small{display:block;color:#a9c6ba;font-size:13px;margin-top:6px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.k b{display:block;font-size:17px;margin-bottom:4px}
+.k span{font-size:14px;color:var(--mute);line-height:1.55;display:block}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:6px}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.speech{font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 12px}
+.grid25 div{font-size:14px;background:var(--card);border-radius:8px;padding:7px 10px;line-height:1.4}
+.grid25 div b{color:var(--red);margin-right:4px}
+.key{font-weight:500;border-left:4px solid var(--brass);padding:2px 0 2px 12px;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:1000px){.lat{grid-template-columns:repeat(3,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
+@media(max-width:600px){.lat{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row b{font-size:15px;display:block}.row span{font-size:15px;color:var(--ink)}.row em{font-style:normal;font-weight:700;color:var(--mute);font-size:14px;padding-top:1px}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="home" href="index.html">← Investment Newbie</a>
+<h1>전설로 떠나는 월가의 영웅<br>3부 20장 요약</h1>
+<div class="by">피터 린치·존 로스차일드 · One Up on Wall Street · 1989</div>
+<p class="lead">마젤란 펀드를 13년 동안 운용하며 큰 수익을 낸 피터 린치가 개인 투자자에게 쓴 책이에요. 개인은 생활 속에서 좋은 회사를 기관보다 먼저 발견할 수 있고, 그 회사를 제대로 조사하면 전문가를 이길 수 있다고 말해요.</p>
+<div class="lat" id="lat"></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>책을 관통하는 네 가지 생각</h2>
+<div class="keys">
+<div class="k"><b>아는 것에 투자하라</b><span>매장, 직장, 일상에서 먼저 눈에 띈 회사가 출발점이다. 다만 발견은 시작일 뿐, 반드시 조사해야 한다.</span></div>
+<div class="k"><b>기업을 분류하라</b><span>저성장주, 대형우량주, 고성장주, 경기순환주, 회생주, 자산주로 나누면 기대할 것과 팔 때가 달라진다.</span></div>
+<div class="k"><b>결국 이익이 주가를 끈다</b><span>장기적으로 주가는 이익을 따라간다. 이익이 꾸준히 늘 회사인지, 그 이야기를 2분 안에 설명할 수 있는지 본다.</span></div>
+<div class="k"><b>시장 예측은 하지 마라</b><span>경제와 시장 방향을 맞히려 하지 말고 개별 기업에 집중한다. 하락장은 반복되며 버틸 수 있는 돈만 투자한다.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap layout">
+<nav class="idx" id="idx" aria-label="부 목차"></nav>
+<main id="chapters"></main>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<p class="note">장 제목은 원서 제목을 우리말로 풀어 쓴 것이라 한국어판 제목과 다를 수 있어요. 내용은 원서의 주장을 바탕으로 직접 정리한 요약이며, 원문 인용은 넣지 않았어요.</p>
+</div>
+</section>
+
+<script>
+{
+const P=[
+{t:"투자를 준비하며",col:"#2c6fb7",o:"주식을 사기 전에 자신과 시장을 점검하는 단계. 개인 투자자가 가진 강점과, 투자해도 되는 사람인지 확인하는 법을 다룬다.",c:[
+["종목 선정가가 되기까지","골프장 캐디 시절 들은 투자 이야기에서 시작해 피델리티에 들어가기까지 린치의 성장기. 역사와 철학이 수학보다 투자에 더 도움이 됐다고 말한다."],
+["월스트리트의 모순","기관 투자자는 규정, 위원회, 남들과 비슷해야 한다는 압박 때문에 좋은 종목을 늦게 산다. 개인은 이런 제약이 없어 먼저 발견할 수 있다."],
+["이건 도박인가, 아닌가?","채권과 예금보다 주식이 장기적으로 수익이 높다. 조사하고 확률을 따지면 주식은 도박이 아니라 유리한 게임이 된다."],
+["거울 테스트","투자 전에 스스로 물어야 할 세 가지: 집이 있는가, 당장 쓸 돈이 아닌가, 하락을 견딜 성격인가. 인내, 자립심, 상식, 고통을 견디는 힘이 필요하다."],
+["지금이 좋은 시장인가? 묻지 마라","시장과 경제를 예측하려는 시도는 쓸모없다. 칵테일파티에서 모두 주식 이야기를 할 때는 과열 신호일 수 있지만, 결국 개별 기업에 집중해야 한다."]]},
+{t:"좋은 종목 고르기",col:"#2f8a62",o:"책의 핵심. 텐배거를 생활 속에서 발견하고, 기업을 여섯 유형으로 분류하고, 숫자와 이야기를 확인하는 실전 방법.",c:[
+["텐배거를 찾아서","10배 오르는 주식은 쇼핑몰, 직장, 동네에서 먼저 보인다. 소비자로서 좋아한 제품이 투자 아이디어가 된다. 단, 발견 후 조사가 필수다."],
+["이 회사는 어떤 유형인가","기업을 여섯 유형으로 나눈다. 저성장주, 대형우량주, 고성장주, 경기순환주, 회생주, 자산주. 유형마다 기대 수익, 위험, 매도 시점이 다르다."],
+["완벽한 주식","이상적인 종목의 특징 13가지: 이름이 따분하다, 하는 일이 지루하거나 불쾌하다, 분사된 회사다, 기관이 안 갖고 있다, 성장 없는 업종이다, 틈새 독점이 있다, 반복 구매 제품이다, 기술을 쓰는 쪽이다, 내부자가 산다, 자사주를 산다 등."],
+["피하고 싶은 주식","가장 인기 있는 업종의 인기주, 다음 마이크로소프트라는 별명이 붙은 주식, 다각화로 사업을 망치는 회사, 소문만 무성한 주식, 매출이 한 고객에 몰린 회사, 이름만 그럴듯한 회사."],
+["이익, 이익, 이익","장기적으로 주가는 이익을 따라간다. PER을 성장률과 비교해서 비싼지 싼지 판단하고, 이익이 어떻게 늘어날 수 있는지(비용 절감, 가격 인상, 새 시장, 사업 정리 등) 확인한다."],
+["2분 연습","왜 이 주식을 사는지, 회사가 성공하려면 무엇이 일어나야 하는지를 2분 안에 말할 수 있어야 한다. 유형별로 확인할 내용이 다르다."],
+["사실 확인하기","증권사, 회사 IR 담당자에게 전화하기, 매장 방문, 연차보고서 읽기 등 개인이 정보를 얻는 방법. 연차보고서는 앞쪽 광고보다 재무제표 몇 줄이 중요하다."],
+["유명한 숫자들","매출 비중, PER, 현금, 부채, 배당, 장부가치, 숨은 자산, 현금흐름, 재고, 연금, 성장률, 세전 이익률 등 확인할 지표와 의미."],
+["이야기 다시 점검하기","몇 달마다 처음의 투자 이야기가 아직 유효한지 확인한다. 회사가 성장 단계(초기, 확장, 성숙) 중 어디에 있는지 본다."],
+["최종 체크리스트","유형별로 정리한 매수 전 체크리스트. 저성장주는 배당, 대형우량주는 PER과 성장 둔화, 고성장주는 확장 여지, 경기순환주는 재고와 수급, 회생주는 현금과 부채, 자산주는 숨은 자산 가치를 본다."]]},
+{t:"장기적 관점",col:"#b33a3a",o:"포트폴리오를 짜고, 사고팔 때를 정하고, 흔한 착각과 위험한 상품을 피하는 법.",c:[
+["포트폴리오 설계","정해진 종목 수는 없다. 조사해서 이야기가 확실한 만큼만 보유하고, 유형을 섞어 위험을 나눈다. 이야기가 좋아진 종목에 비중을 옮긴다."],
+["사고팔기 가장 좋은 때","연말 절세 매도나 폭락 같은 시기에 좋은 주식이 싸진다. 매도는 주가가 아니라 이야기가 바뀌었을 때 한다. 유형별 매도 신호가 다르다."],
+["주가에 관한 가장 어리석은 말 12가지","이미 많이 떨어졌으니 더 안 떨어진다, 많이 올랐으니 더 못 오른다, 싸니까 잃을 게 없다, 결국 회복된다, 10달러만 오르면 판다, 보수적인 주식은 변하지 않는다 등 흔한 착각을 하나씩 반박한다."],
+["옵션, 선물, 공매도","옵션과 선물은 개인에게 사실상 도박이다. 공매도는 손실이 무한할 수 있어 위험하다. 주식을 사는 것으로 충분하다."],
+["5만 명의 프랑스인도 틀릴 수 있다","대중과 전문가가 한 방향으로 쏠려도 틀릴 수 있다. 1987년 폭락 같은 사건 앞에서도 기업을 보고 버티는 것이 중요하다."]]}
+];
+const $=id=>document.getElementById(id);
+$('lat').innerHTML=P.map((p,i)=>`<a class="node" href="#p${i+1}"><i style="background:${p.col};color:#fff">${i+1}</i><b>${p.t}</b><small>${p.c.length}개 장</small></a>`).join('');
+$('idx').innerHTML=P.map((p,i)=>`<a href="#p${i+1}">${i+1}부. ${p.t}</a>`).join('');
+let n=0;
+$('chapters').innerHTML=P.map((p,i)=>`<article class="ch" id="p${i+1}"><div class="head"><div class="num" style="background:${p.col}">${i+1}</div><div><h3>${i+1}부. ${p.t}</h3><div class="speech">${n+1}~${n+p.c.length}장</div></div></div><p style="margin:10px 0 12px">${p.o}</p>${p.c.map(c=>{n++;return `<div class="row"><em>${n}장</em><div><b>${c[0]}</b><span>${c[1]}</span></div></div>`}).join('')}</article>`).join('');
+}
+</script>
+</body>
+</html>
