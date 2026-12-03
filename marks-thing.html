@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>투자에 대한 생각 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and dense
+   IDEA a latticework: chapters as nodes on a grid of mental models, the book's core image
+   PICTURE five chapter tiles linked by a lattice, each tile tinted by its theme
+   COLOUR deep green ground band, white, brass accent, misjudgment red
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT hero band with lattice tiles; key ideas strip; chapter cards with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#55635d,#98a7a0);--line:light-dark(#e1e8e4,#24312c);--card:light-dark(#f4f7f5,#151d1a);--band:#1f2d3d;--brass:light-dark(#a06b12,#e0aa45);--red:light-dark(#c0392b,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.home{display:inline-block;color:#b9d3c8;font-size:14px;text-decoration:none;margin-bottom:18px}
+.home:hover{color:#fff}
+.hero{background:var(--band);color:#eef5f1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.by{font-size:14px;color:#9fbdb1;margin-bottom:16px}
+.lead{font-size:17px;color:#c6dbd2;max-width:64ch}
+.lat{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.node{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;color:#fff;text-decoration:none;position:relative;transition:transform .15s,background .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.13);outline:none}
+.node:focus-visible{box-shadow:0 0 0 3px #fff}
+.node i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;margin-bottom:10px;color:#0f3d2e}
+.node b{display:block;font-size:16px;line-height:1.35}
+.node small{display:block;color:#a9c6ba;font-size:13px;margin-top:6px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.k b{display:block;font-size:17px;margin-bottom:4px}
+.k span{font-size:14px;color:var(--mute);line-height:1.55;display:block}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:6px}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.speech{font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 12px}
+.grid25 div{font-size:14px;background:var(--card);border-radius:8px;padding:7px 10px;line-height:1.4}
+.grid25 div b{color:var(--red);margin-right:4px}
+.key{font-weight:500;border-left:4px solid var(--brass);padding:2px 0 2px 12px;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:1000px){.lat{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
+@media(max-width:600px){.lat{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row b{font-size:15px;display:block}.row span{font-size:15px;color:var(--ink)}.row em{font-style:normal;font-weight:700;color:var(--mute);font-size:14px;padding-top:1px}
+.row .tg{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}.row .tg i{font-style:normal;font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="home" href="index.html">← Investment Newbie</a>
+<h1>투자에 대한 생각<br>20개 장 요약</h1>
+<div class="by">하워드 막스 · The Most Important Thing · 2011</div>
+<p class="lead">오크트리 캐피털 공동 창업자가 고객에게 보낸 메모를 바탕으로 쓴 책이에요. 장마다 가장 중요한 것을 하나씩 꼽는데, 결국 2차적 사고, 위험에 대한 이해, 사이클과 심리, 방어적인 태도가 모두 맞물려야 좋은 투자가 된다고 말해요.</p>
+<div class="lat" id="lat"></div>
+</div>
+</header>
+<section class="band"><div class="wrap"><h2>책을 관통하는 네 가지 생각</h2><div class="keys"><div class="k"><b>2차적 사고</b><span>좋은 회사니까 산다가 1차적 사고라면, 다들 좋다고 하니 이미 비싸다가 2차적 사고다. 남들과 다르게, 그리고 더 정확하게 생각해야 초과수익이 난다.</span></div><div class="k"><b>위험은 손실 가능성</b><span>위험은 변동성이 아니라 영구적으로 돈을 잃을 가능성이다. 위험은 모두가 안전하다고 느낄 때 가장 크다.</span></div><div class="k"><b>진자와 사이클</b><span>시장 심리는 탐욕과 공포 사이를 진자처럼 오간다. 지금이 어디쯤인지 아는 것이 예측보다 중요하다.</span></div><div class="k"><b>방어적 투자</b><span>큰 수익보다 큰 손실을 피하는 것이 장기 성과를 만든다. 실수를 줄이고, 운의 역할을 인정한다.</span></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap layout"><nav class="idx" id="idx" aria-label="부 목차"></nav><main id="chapters"></main></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><p class="note">장 제목은 원서 제목을 우리말로 풀어 쓴 것이라 한국어판 제목과 다를 수 있고, 묶음 이름은 읽기 쉽게 제가 붙인 거예요. 내용은 원서의 주장을 바탕으로 직접 정리한 요약이며, 원문 인용은 넣지 않았어요.</p></div></section>
+<script>
+{
+const P=[{"t": "생각하는 방식", "col": "#2c6fb7", "o": "시장에서 이기기 위한 사고의 출발점.", "c": [["2차적 사고", [], "다른 사람들이 무엇을 생각하는지, 그 생각이 가격에 얼마나 반영됐는지까지 따져야 한다. 평범한 생각으로는 평범한 성과밖에 얻지 못한다.", 1], ["시장 효율성과 그 한계", [], "주요 시장은 꽤 효율적이라 쉽게 이기기 어렵다. 하지만 사람들의 감정 때문에 가끔 가격이 잘못 매겨지고, 덜 효율적인 시장에서 기회가 생긴다.", 2], ["가치", [], "안정적인 투자의 기초는 내재가치에 대한 확고한 판단이다. 가치를 모르면 가격이 떨어질 때 버틸 수 없다.", 3], ["가격과 가치의 관계", [], "좋은 자산을 사는 것이 아니라 좋은 가격에 사는 것이 중요하다. 아무리 좋은 자산도 비싸게 사면 나쁜 투자가 된다.", 4]], "lab": null}, {"t": "위험", "col": "#b33a3a", "o": "위험을 이해하고, 알아보고, 통제하는 법.", "c": [["위험 이해하기", [], "위험은 변동성이 아니라 손실 가능성이다. 위험이 크면 기대수익이 클 수 있지만, 반드시 그렇다는 보장은 없다. 결과는 여러 가능성 중 하나일 뿐이다.", 5], ["위험 인식하기", [], "위험은 모두가 위험을 무시할 때 가장 크고, 모두가 두려워할 때 가장 작다. 높은 가격 자체가 위험의 신호다.", 6], ["위험 통제하기", [], "좋은 투자자는 위험을 피하는 것이 아니라 감당할 만큼 통제한다. 위험 통제의 성과는 나쁜 일이 일어나지 않으면 드러나지 않는다.", 7]], "lab": null}, {"t": "사이클과 심리", "col": "#a06b12", "o": "시장의 반복되는 흐름과 사람들의 감정.", "c": [["사이클에 주의하기", [], "경제, 기업 이익, 투자자 심리는 모두 오르내린다. 추세가 영원히 갈 거라고 믿을 때 실수가 생긴다.", 8], ["투자 심리의 진자", [], "시장 심리는 낙관과 비관, 탐욕과 공포 사이를 진자처럼 오가고 중간에 오래 머물지 않는다.", 9], ["부정적 영향과 싸우기", [], "탐욕, 두려움, 시기, 자기기만, 남 따라하기가 판단을 흐린다. 이런 심리적 압력을 이겨내는 것이 실력의 큰 부분이다.", 10], ["역발상 투자", [], "남들이 팔 때 사고, 살 때 판다. 단, 반대로만 하는 것이 아니라 왜 다수가 틀렸는지 이유가 있어야 한다.", 11]], "lab": null}, {"t": "기회를 찾고 기다리기", "col": "#2f8a62", "o": "싼 것을 찾고, 기다리고, 모르는 것을 인정하는 법.", "c": [["싼 것 찾기", [], "싼 자산은 대개 인기 없고 무시당하는 곳에 있다. 남들이 불편해하는 자산에서 기회를 찾는다.", 12], ["인내하며 기회 기다리기", [], "모든 시기가 투자하기 좋은 때는 아니다. 기회가 올 때까지 기다리고, 시장이 주는 것을 받는다.", 13], ["모른다는 것을 알기", [], "미래, 특히 거시경제는 예측할 수 없다. 모른다는 것을 인정하는 사람이 더 안전한 투자를 한다.", 14], ["지금 어디쯤인지 감 잡기", [], "미래는 몰라도 현재 시장이 과열인지 침체인지는 판단할 수 있다. 분위기와 가격 수준을 보고 공격과 방어의 비중을 조정한다.", 15], ["운의 역할 인정하기", [], "결과에는 운이 크게 작용한다. 좋은 결과가 좋은 결정의 증거는 아니며, 다른 가능성도 함께 생각해야 한다.", 16]], "lab": null}, {"t": "방어와 마무리", "col": "#5b4a9e", "o": "손실을 피하고, 함정을 피하고, 가치를 더하는 법.", "c": [["방어적 투자", [], "멋진 승리보다 실수를 줄이는 것이 장기 성과를 만든다. 강세장에서 덜 벌어도 약세장에서 덜 잃는 쪽을 택한다.", 17], ["함정 피하기", [], "정보 부족, 계산 실수, 레버리지, 과도한 집중, 심리적 오류 같은 함정을 미리 알고 피한다.", 18], ["가치 더하기", [], "좋은 투자자는 위험에 비해 더 높은 수익을 낸다. 상승장에서 따라가고 하락장에서 덜 빠지는 비대칭이 진짜 실력이다.", 19], ["모든 것을 종합하기", [], "지금까지의 가장 중요한 것들은 따로가 아니라 함께 작동해야 한다. 가치, 가격, 위험, 심리, 사이클을 모두 고려한 일관된 철학이 필요하다.", 20]], "lab": null}];
+const $=id=>document.getElementById(id);
+$('lat').innerHTML=P.map((p,i)=>`<a class="node" href="#p${i+1}"><i style="background:${p.col};color:#fff">${i+1+0}</i><b>${p.t}</b><small>${p.c.length}개 장</small></a>`).join('');
+$('idx').innerHTML=P.map((p,i)=>`<a href="#p${i+1}">${i+1+0}. ${p.t}</a>`).join('');
+let n=0;
+$('chapters').innerHTML=P.map((p,i)=>`<article class="ch" id="p${i+1}"><div class="head"><div class="num" style="background:${p.col}">${i+1+0}</div><div><h3>${i+1+0}. ${p.t}</h3><div class="speech">${p.c[0][3]||n+1}~${p.c[p.c.length-1][3]||n+p.c.length}장</div></div></div><p style="margin:10px 0 12px">${p.o}</p>${p.c.map(c=>{n++;return `<div class="row"><em>${c[3]||n}장</em><div><b>${c[0]}</b>${c[1].length?`<div class="tg">${c[1].map(t=>`<i>${t}</i>`).join('')}</div>`:''}<span>${c[2]}</span></div></div>`}).join('')}</article>`).join('');
+}
+</script>
+</body>
+</html>
