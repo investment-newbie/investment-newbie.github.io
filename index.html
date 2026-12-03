@@ -17,7 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all}
-.wrap{max-width:1000px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+.wrap{max-width:max(1000px,82vw);margin:0 auto;padding:clamp(32px,4vw,72px) clamp(16px,2vw,40px)}
 h1{font:800 clamp(40px,7vw,64px)/1 "Sofia Sans Condensed",sans-serif;margin:0 0 10px;letter-spacing:-.01em}
 .lead{color:var(--mute);margin:0 0 28px}
 nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px}
@@ -26,9 +26,9 @@ nav a i{width:10px;height:10px;border-radius:50%}
 nav a:hover{background:var(--ink);color:var(--bg)}
 section{margin-bottom:48px}
 h2{font:800 32px/1 "Sofia Sans Condensed",sans-serif;margin:0 0 6px;display:flex;align-items:center;gap:12px}
-h2 span{flex:1;height:4px;border-radius:2px}
+h2 span:not(.grip){flex:1;height:4px;border-radius:2px}
 .desc{color:var(--mute);font-size:15px;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;min-height:60px}
 .card{display:block;background:var(--card);border-radius:14px;padding:20px;color:var(--ink);text-decoration:none;border-top:6px solid;transition:transform .15s}
 .card:hover,.card:focus-visible{transform:translateY(-3px)}
 .card:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -37,6 +37,15 @@ h2 span{flex:1;height:4px;border-radius:2px}
 .card p{margin:0;font-size:15px}
 .card em{display:inline-block;margin-top:12px;font-style:normal;font-weight:600;font-size:14px}
 footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+h2 .grip{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:6px;color:var(--mute);cursor:grab;font:700 18px/1 system-ui;user-select:none}
+h2 .grip:hover{background:var(--card);color:var(--ink)}
+.card[draggable=true]{cursor:grab}
+.dragging{opacity:.35}
+section.dragging{outline:2px dashed var(--mute);outline-offset:8px;border-radius:8px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:-28px 0 40px;font-size:14px;color:var(--mute)}
+.tools button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.tools button:hover{border-color:var(--ink)}
+@media(min-width:1800px){body{font-size:17px}.card b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
@@ -48,9 +57,10 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding
   <a href="#books"><i style="background:var(--book)"></i>BOOK REVIEWS</a>
   <a href="#valuations"><i style="background:var(--val)"></i>VALUATIONS</a>
 </nav>
+<div class="tools"><span>카드나 섹션 제목 왼쪽 ⠿를 끌어서 순서를 바꿀 수 있어요. 순서는 이 브라우저에 저장돼요.</span><button type="button" id="resetOrder">순서 초기화</button></div>
 
 <section id="books">
-  <h2>BOOK REVIEWS <span style="background:var(--book)"></span></h2>
+  <h2><span class="grip" title="끌어서 섹션 순서 바꾸기">⠿</span>BOOK REVIEWS <span style="background:var(--book)"></span></h2>
   <p class="desc">투자·가치평가 책 챕터별 요약</p>
   <div class="grid">
     <a class="card" href="narrative.html" style="border-color:var(--book)">
@@ -111,7 +121,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding
 </section>
 
 <section id="valuations">
-  <h2>VALUATIONS <span style="background:var(--val)"></span></h2>
+  <h2><span class="grip" title="끌어서 섹션 순서 바꾸기">⠿</span>VALUATIONS <span style="background:var(--val)"></span></h2>
   <p class="desc">종목별 적정가치 계산기</p>
   <div class="grid">
     <a class="card" href="samsung-valuation.html" style="border-color:var(--val)">
@@ -125,5 +135,51 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding
 
 <footer>투자 권유가 아닌 개인 공부 기록이에요.</footer>
 </div>
+<script>
+{
+const KEY='nb_order_v1';
+const wrap=document.querySelector('.wrap'),foot=document.querySelector('footer');
+const secs=()=>[...document.querySelectorAll('section[id]')];
+const grids=()=>[...document.querySelectorAll('section .grid')];
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({secs:secs().map(s=>s.id),cards:Object.fromEntries(grids().map(g=>[g.closest('section').id,[...g.children].map(c=>c.getAttribute('href'))]))}))}catch(e){}};
+const orig={secs:secs().map(s=>s.id),cards:Object.fromEntries(grids().map(g=>[g.closest('section').id,[...g.children].map(c=>c.getAttribute('href'))]))};
+function apply(o){
+  if(!o)return;
+  (o.secs||[]).forEach(id=>{const s=document.getElementById(id);if(s)wrap.insertBefore(s,foot)});
+  Object.entries(o.cards||{}).forEach(([id,list])=>{const g=document.querySelector('#'+CSS.escape(id)+' .grid');if(!g)return;list.forEach(h=>{const c=[...g.children].find(x=>x.getAttribute('href')===h);if(c)g.appendChild(c)})});
+}
+apply(load());
+let drag=null,moved=false;
+document.querySelectorAll('.card').forEach(c=>{c.draggable=true});
+document.querySelectorAll('h2 .grip').forEach(g=>{const s=g.closest('section');g.addEventListener('mousedown',()=>{s.draggable=true});g.addEventListener('touchstart',()=>{s.draggable=true},{passive:true})});
+document.addEventListener('mouseup',()=>secs().forEach(s=>{if(s!==drag)s.draggable=false}));
+document.addEventListener('dragstart',e=>{
+  const t=e.target;
+  if(t.matches&&(t.matches('.card')||t.matches('section[id]'))){drag=t;moved=false;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','')}catch(x){}requestAnimationFrame(()=>t.classList.add('dragging'))}
+});
+document.addEventListener('dragover',e=>{
+  if(!drag)return;
+  if(drag.matches('.card')){
+    const g=drag.parentElement,over=e.target.closest&&e.target.closest('.card');
+    if(!g.contains(e.target)&&e.target!==g)return;
+    e.preventDefault();
+    if(!over||over===drag){return}
+    const r=over.getBoundingClientRect(),after=e.clientX>r.left+r.width/2;
+    const ref=after?over.nextSibling:over;if(ref!==drag&&ref!==drag.nextSibling||!after){g.insertBefore(drag,ref)}moved=true;
+  }else{
+    e.preventDefault();
+    const over=e.target.closest&&e.target.closest('section[id]');
+    if(!over||over===drag)return;
+    const r=over.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;
+    wrap.insertBefore(drag,after?over.nextSibling:over);moved=true;
+  }
+});
+document.addEventListener('drop',e=>{if(drag)e.preventDefault()});
+document.addEventListener('dragend',()=>{if(!drag)return;drag.classList.remove('dragging');if(drag.matches('section'))drag.draggable=false;if(moved)save();drag=null});
+document.addEventListener('click',e=>{if(moved&&e.target.closest('.card')){e.preventDefault();moved=false}},true);
+document.getElementById('resetOrder').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}apply(orig)});
+}
+</script>
 </body>
 </html>
