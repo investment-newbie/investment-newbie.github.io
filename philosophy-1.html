@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계 1%의 철학수업 요약</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and dense
+   IDEA a latticework: chapters as nodes on a grid of mental models, the book's core image
+   PICTURE five chapter tiles linked by a lattice, each tile tinted by its theme
+   COLOUR deep green ground band, white, brass accent, misjudgment red
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT hero band with lattice tiles; key ideas strip; chapter cards with side index on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#13201b,#e8efec);--mute:light-dark(#55635d,#98a7a0);--line:light-dark(#e1e8e4,#24312c);--card:light-dark(#f4f7f5,#151d1a);--band:#1f3a4a;--brass:light-dark(#a06b12,#e0aa45);--red:light-dark(#c0392b,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+h3{font-size:21px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+.home{display:inline-block;color:#b9d3c8;font-size:14px;text-decoration:none;margin-bottom:18px}
+.home:hover{color:#fff}
+.hero{background:var(--band);color:#eef5f1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.by{font-size:14px;color:#9fbdb1;margin-bottom:16px}
+.lead{font-size:17px;color:#c6dbd2;max-width:64ch}
+.lat{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.node{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;color:#fff;text-decoration:none;position:relative;transition:transform .15s,background .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.13);outline:none}
+.node:focus-visible{box-shadow:0 0 0 3px #fff}
+.node i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;margin-bottom:10px;color:#0f3d2e}
+.node b{display:block;font-size:16px;line-height:1.35}
+.node small{display:block;color:#a9c6ba;font-size:13px;margin-top:6px;line-height:1.4}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.k b{display:block;font-size:17px;margin-bottom:4px}
+.k span{font-size:14px;color:var(--mute);line-height:1.55;display:block}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.idx{position:sticky;top:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:6px}
+.idx a:hover{color:var(--ink);background:var(--card)}
+.ch{border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
+.speech{font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-size:15px;font-weight:700;margin:18px 0 6px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:6px 0 12px}
+.grid25 div{font-size:14px;background:var(--card);border-radius:8px;padding:7px 10px;line-height:1.4}
+.grid25 div b{color:var(--red);margin-right:4px}
+.key{font-weight:500;border-left:4px solid var(--brass);padding:2px 0 2px 12px;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:1000px){.lat{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}}
+@media(max-width:600px){.lat{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}.ch{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row b{font-size:15px;display:block}.row span{font-size:15px;color:var(--ink)}.row em{font-style:normal;font-weight:700;color:var(--mute);font-size:14px;padding-top:1px}
+.row .tg{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}.row .tg i{font-style:normal;font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="home" href="index.html">← Investment Newbie</a>
+<h1>세계 1%의 철학수업<br>8개 장 요약</h1>
+<div class="by">후쿠하라 마사히로 · 임해성 옮김 · 21세기북스 · 2016</div>
+<p class="lead">은행원에서 세계 최대 자산운용사의 최연소 임원이 된 저자가, 그 비결을 철학적으로 생각하는 습관에서 찾는 책이에요. 여기서 철학은 어려운 학문이 아니라 정답 없는 문제를 끝까지 스스로 생각하는 힘이에요. 의심하고, 대화하고, 다양한 사람과 연결하며 생각을 넓히는 법을 다뤄요.</p>
+<div class="lat" id="lat"></div>
+</div>
+</header>
+<section class="band"><div class="wrap"><h2>책을 관통하는 네 가지 생각</h2><div class="keys"><div class="k"><b>철학은 계속 생각하는 것</b><span>철학을 어려운 학문으로 볼 필요는 없다. 남의 머리가 아니라 내 머리로 끝까지 생각하는 것이 철학이다.</span></div><div class="k"><b>지식을 의심하라</b><span>교과서의 정답도 의심해 볼 때 지식이 교양이 된다. 내 생각을 부정할 용기가 생각을 깊게 만든다.</span></div><div class="k"><b>대화와 이해</b><span>아는 게 없다는 자세로 다양한 사람과 대화하고, 숫자로 표현되지 않는 생각까지 상상력으로 이해한다.</span></div><div class="k"><b>다양성이 혁신을 만든다</b><span>혼자서는 답을 찾을 수 없다. 서로 다른 사람들이 모여 생각의 점을 이을 때 새로운 것이 나온다.</span></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap layout"><nav class="idx" id="idx" aria-label="부 목차"></nav><main id="chapters"></main></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><p class="note">장과 소제목은 한국어판 목차를 따랐고, 소제목은 일부만 골라 태그로 달았어요. 묶음 이름은 읽기 쉽게 제가 붙인 거예요. 내용은 목차와 출판사 소개를 바탕으로 정리한 요약이며, 원문 인용은 넣지 않았어요.</p></div></section>
+<script>
+{
+const P=[{"t": "생각의 출발", "col": "#2c6fb7", "o": "왜 철학적 사고가 필요한지, 그리고 진짜 지식이란 무엇인지 묻는다.", "c": [["나는 어떻게 생각하는가?", ["나는 그렇게 생각하지 않는다", "정답이 없는 문제", "글로벌 인재에게 필요한 3가지 힘"], "다른 의견을 말하는 아니오가 깊은 대화의 출발점이다. 인터넷 검색으로도 답이 나오지 않는 정답 없는 문제가 많아졌고, 이런 문제 앞에서 질문하고 생각하는 힘이 영어 실력보다 중요하다."], ["진짜 지식은 무엇인가?", ["물고기는 헤엄친다, 새는 ( )", "의심을 권함", "죽은 철학자와 나누는 대화", "나의 멘토"], "정해진 답을 맞히는 교육과 다양한 답을 허용하는 교육의 차이를 보여 준다. 고전 속 철학자와 대화하듯 생각하는 경험, 저자가 철학적 사고에 눈뜨고 멘토를 만나 성장한 과정을 이야기한다."]], "lab": null}, {"t": "의심과 교양", "col": "#a06b12", "o": "지식을 의심하고, 얕은 지식을 깊은 교양으로 바꾸고, 대화로 이해를 넓힌다.", "c": [["세상 모든 지식을 의심한다", ["배우는 사람의 10가지 태도", "지식을 의심하면 교양이 된다", "내 생각을 부정할 수 있는 용기"], "의도된 정답만 고르게 하는 교육에서 벗어나야 한다. 배우는 사람의 태도를 갖추고, 받아들인 지식을 의심하며, 자기 생각까지 부정할 수 있어야 진짜 교양이 쌓인다."], ["얕은 지식에서 깊은 교양으로", ["교양이란 무엇인가?", "의심은 질문이다", "토대가 있어야 테크닉이 산다"], "교양은 많이 아는 것이 아니라 스스로 질문하고 생각하는 토대다. 기술이나 요령은 이 토대 위에서만 제 역할을 한다. 시간이 지나도 남는 것은 철학적 사고뿐이다."], ["대화하고, 의심하고, 이해한다", ["나는 아는 게 없다", "믿으면서 의심한다", "공감과 이해는 상상력이다", "차이를 허용한다는 것"], "모른다는 자세로 많은 사람과 대화한다. 상대를 믿으면서도 의심하고, 숫자로 드러나지 않는 생각을 상상력으로 이해한다. 사람과 문화의 차이를 허용하는 관용이 필요하다."]], "lab": null}, {"t": "넓히고 연결하기", "col": "#2f8a62", "o": "언어로 세계를 넓히고, 커뮤니티를 만들고, 다양성으로 혁신을 이끈다.", "c": [["질문으로 생각을 넓힌다", ["섬 밖으로 나가야 산다", "도구로서의 제2언어", "자신의 언어로 전달하라", "부딪치면서 배운다"], "익숙한 환경 밖으로 나가야 생각이 넓어진다. 영어 같은 제2언어는 접할 수 있는 정보와 사람을 크게 늘려 주는 도구다. 완벽하게 배우기보다 부딪치며 몸으로 익히고, 자기 말로 전달하는 것이 중요하다."], ["커뮤니티를 만든다", ["힘이 없다면 힘을 모은다", "커뮤니티의 3단계", "1% 인재는 스스로 커뮤니티를 만든다"], "혼자 힘이 부족하면 사람을 모은다. 커뮤니티에 참여하고 공헌하는 데서 나아가, 스스로 주체가 되어 커뮤니티를 만드는 사람이 될 때 영향력이 커진다."], ["다양성과 이노베이션", ["내 힘만으로는 정답을 찾을 수 없다", "필연적 우연, 세렌디피티", "점과 점의 연결", "다양성의 대전제는 허용"], "서로 다른 배경의 사람들이 모이면 생각이 깊어지고 뜻밖의 발견이 생긴다. 흩어진 경험과 지식의 점을 연결해 현재를 조합하면 미래를 만들 수 있다. 다양성의 전제는 차이를 허용하는 태도다."]], "lab": null}];
+const $=id=>document.getElementById(id);
+$('lat').innerHTML=P.map((p,i)=>`<a class="node" href="#p${i+1}"><i style="background:${p.col};color:#fff">${i+1+0}</i><b>${p.t}</b><small>${p.c.length}개 장</small></a>`).join('');
+$('idx').innerHTML=P.map((p,i)=>`<a href="#p${i+1}">${i+1+0}. ${p.t}</a>`).join('');
+let n=0;
+$('chapters').innerHTML=P.map((p,i)=>`<article class="ch" id="p${i+1}"><div class="head"><div class="num" style="background:${p.col}">${i+1+0}</div><div><h3>${i+1+0}. ${p.t}</h3><div class="speech">${p.c[0][3]||n+1}~${p.c[p.c.length-1][3]||n+p.c.length}장</div></div></div><p style="margin:10px 0 12px">${p.o}</p>${p.c.map(c=>{n++;return `<div class="row"><em>${c[3]||n}장</em><div><b>${c[0]}</b>${c[1].length?`<div class="tg">${c[1].map(t=>`<i>${t}</i>`).join('')}</div>`:''}<span>${c[2]}</span></div></div>`}).join('')}</article>`).join('');
+}
+</script>
+</body>
+</html>
