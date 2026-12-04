@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스톡옵션은 재무제표를 어떻게 바꿀까</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE curious study notes, one question leading to the next
+   IDEA the same 97.5 bonus paid two ways: cash out of the till vs a slice of the pie
+   PICTURE side-by-side ledgers, cash vs option
+   COLOUR white ground, ink, amber for curiosity, teal for cash, violet for option
+   TYPE IBM Plex Sans KR 700 + 400 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#17140f,#efebe4);--mute:light-dark(#625a4f,#a89f93);--line:light-dark(#e8e2d8,#2e2a25);--card:light-dark(#faf7f2,#1b1916);--acc:light-dark(#b45309,#f5a524);--cash:light-dark(#0b7a80,#3cc3c9);--opt:light-dark(#5b45d6,#a493ff);--band:#2b1d0e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--band);color:#f3ece2}
+.back{display:inline-block;color:#e3c9a4;text-decoration:none;font-size:14px;margin-bottom:16px}
+.back:hover{color:#fff}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:20px;line-height:1.35;margin:28px 0 10px}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:#e3c9a4;max-width:64ch}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.toc a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.toc a:hover{background:#fff;color:var(--band)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.q{display:inline-block;font-size:14px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.note{background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:14px 18px;margin:16px 0}
+.note b{color:var(--acc)}
+.tbl{overflow-x:auto;margin:12px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--card);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+.c{color:var(--cash);font-weight:700}
+.o{color:var(--opt);font-weight:700}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:16px 0}
+.box{background:var(--card);border-radius:12px;padding:18px 20px;border-top:5px solid}
+.box h4{margin:0 0 8px;font-size:17px}
+.box p,.box ul{margin:0;font-size:15px}
+.box ul{padding-left:1.1em}
+ul{margin:0 0 14px;padding-left:1.2em}
+li{margin-bottom:6px}
+footer{color:var(--mute);font-size:13px;padding:32px 0 56px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="wrap">
+<a class="back" href="index.html">← Investment Newbie</a>
+<h1>스톡옵션은 재무제표를<br>어떻게 바꿀까</h1>
+<p class="lead">토모큐브 자본잉여금이 왜 스톡옵션 행사로 늘었는지 궁금해서 시작한 질문들. 직원에게 주식을 주는데 왜 자본이 늘고, 비용은 어디로 가고, 결손금은 왜 안 사라지는지 순서대로 정리했어요.</p>
+<nav class="toc">
+<a href="#s1">1. 스톡옵션이란</a>
+<a href="#s2">2. 두 가지 숫자</a>
+<a href="#s3">3. 줄 때의 회계</a>
+<a href="#s4">4. 행사할 때의 회계</a>
+<a href="#s5">5. 현금 vs 스톡옵션</a>
+<a href="#s6">6. 결손금이 남는 이유</a>
+<a href="#s7">7. 재평가는 안 한다</a>
+<a href="#s8">8. 토모큐브 vs 시프트업</a>
+<a href="#s9">9. 투자자 체크리스트</a>
+</nav>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+
+<section id="s1">
+<span class="q">Q. 스톡옵션은 직원에게 주식을 주는 거 아냐?</span>
+<h2>1. 스톡옵션은 '싸게 살 권리'예요</h2>
+<p>스톡옵션은 주식을 공짜로 주는 게 아니라 <b>정해진 가격(행사가격)에 회사의 새 주식을 살 수 있는 권리</b>예요. 직원은 행사할 때 그 가격을 회사에 <b>현금으로 내고</b> 새로 찍은 주식을 받아요.</p>
+<ul>
+<li>회사로 현금이 들어오니 자본이 늘어나요</li>
+<li>받은 돈 중 액면가 몫은 <b>자본금</b>, 액면가를 넘는 부분은 <b>자본잉여금(주식발행초과금)</b>이 돼요. 상장 공모 때 1주를 16,000원에 팔아 500원은 자본금, 15,500원은 잉여금으로 잡은 것과 같은 원리예요</li>
+<li>예: 토모큐브 7차 옵션은 행사가격 7,500원. 1주 행사 시 현금 7,500원 → 자본금 500원 + 자본잉여금 7,000원</li>
+</ul>
+<div class="note"><b>비유</b> — "1년 뒤 아이폰을 100만 원에 살 수 있는 쿠폰"을 보너스로 받은 것과 같아요. 쿠폰을 쓸 때 100만 원은 직접 내야 해요.</div>
+<p>참고로 주식을 정말 공짜로 주는 방식은 따로 있어요(양도제한조건부주식 RSU, 자사주 지급 등). 토모큐브 공시의 스톡옵션은 모두 직원이 행사가격을 내고 새 주식을 받는 '신주발행형'이에요.</p>
+</section>
+
+<section id="s2">
+<span class="q">Q. 옵션 가치는 뭐고 직원이 낸 돈은 뭐야?</span>
+<h2>2. 완전히 다른 두 가지 숫자</h2>
+<div class="duo">
+<div class="box" style="border-color:var(--cash)"><h4 class="c">직원이 낸 돈 (행사가격)</h4><p>쿠폰을 <b>쓸 때</b> 직원이 실제로 회사에 내는 현금. 실제로 오가는 돈이에요.</p></div>
+<div class="box" style="border-color:var(--opt)"><h4 class="o">옵션 가치 (공정가치)</h4><p>쿠폰 <b>자체가</b> 얼마짜리 선물인지 회사가 추정한 값. 아무도 돈을 내지 않아요. 이 값을 월급처럼 <b>비용</b>으로 잡아요.</p></div>
+</div>
+<ul>
+<li><b>옵션 가치는</b> "이 옵션이 직원에게 얼마짜리 보상인지 <b>옵션을 주는 날</b> 미리 매긴 값"이에요. 그날의 주가, 주가 변동성, 행사가격, 만기 등을 넣어 정해진 공식으로 계산해요</li>
+<li>주가가 크게 오르면 실제 이득은 이보다 훨씬 크고, 주가가 행사가격보다 낮으면 직원은 행사하지 않아 실제 이득은 0원이에요. 옵션 가치는 이런 가능성을 다 섞은 <b>기대값</b>이에요</li>
+</ul>
+<div class="tbl"><table><thead><tr><th>토모큐브 7차 옵션 (1주당)</th><th class="n">금액</th><th>의미</th></tr></thead><tbody>
+<tr><td class="c">직원이 낸 돈 (행사가격)</td><td class="n">7,500원</td><td>행사할 때 현금으로 들어옴</td></tr>
+<tr><td class="o">옵션 가치 (공시의 '주당보상비용')</td><td class="n">9,752원</td><td>옵션을 줄 때 비용으로 잡음</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s3">
+<span class="q">Q. 옵션을 줄 때 비용으로 처리해 따로 적어 둔 금액이 뭐야? 그건 자산이야?</span>
+<h2>3. 옵션을 줄 때: 비용 + '약속 메모'</h2>
+<p>스톡옵션은 직원 노동의 대가, 즉 <b>월급의 일부</b>예요. 그래서 월급처럼 비용으로 처리해요(현금 월급만 비용으로 잡으면 이익이 실제보다 좋아 보이니까요).</p>
+<p>그런데 현금은 안 나갔어요. 대신 회사는 "나중에 주식을 내주겠다"는 약속을 했어요. 장부의 양쪽을 맞추려고 이 약속을 <b>자본 안의 '주식선택권'(기타자본항목) 칸</b>에 적어 둬요. 돈을 갚을 빚이 아니라 주식으로 줄 약속이라 부채가 아니에요.</p>
+<div class="note"><b>자산이 아니에요</b> — 쿠폰(옵션)은 직원이 가진 것이라 직원에게는 자산이지만, 회사에는 남에게 내준 약속이에요. 회사가 받은 건 직원의 노동이고, 그 노동은 그해 연구·영업에 이미 쓰였으니 비용으로 사라져요. 주식선택권 칸은 자산의 반대편(자본)에 있는 "회사 주인 자리를 나눠 주기로 했다"는 표시예요.</div>
+<div class="tbl"><table><thead><tr><th>옵션 부여 시 (100주 × 9,752원 ≈ 97.5만 원)</th><th class="n">변화</th></tr></thead><tbody>
+<tr><td>손익계산서: 주식보상비용</td><td class="n">+97.5만 원 (이익 감소)</td></tr>
+<tr><td>재무상태표 자본: 결손금</td><td class="n">-97.5만 원</td></tr>
+<tr><td>재무상태표 자본: 주식선택권</td><td class="n">+97.5만 원</td></tr>
+<tr><td>자산(현금)</td><td class="n">변화 없음</td></tr>
+<tr><td><b>자본총계</b></td><td class="n"><b>변화 없음</b></td></tr>
+</tbody></table></div>
+<p>실제로는 의무 근무 기간(보통 2~3년)에 나눠서 비용을 잡아요.</p>
+</section>
+
+<section id="s4">
+<span class="q">Q. 스톡옵션 행사가 왜 자본잉여금을 늘려? 받은 돈보다 더 늘던데?</span>
+<h2>4. 행사할 때: 현금 유입 + 메모 이동</h2>
+<p>행사하면 두 가지가 동시에 일어나요.</p>
+<ol>
+<li><b>직원이 낸 현금</b>이 들어와요 → 액면가 몫은 자본금, 나머지는 자본잉여금</li>
+<li>약속을 지켰으니 <b>주식선택권 메모를 지우고</b> 그 금액을 자본잉여금으로 옮겨요(자본 안에서 칸만 이동)</li>
+</ol>
+<p>그래서 <b>자본잉여금 증가 = 직원이 낸 돈(액면가 초과분) + 주식선택권에서 옮겨 온 금액</b>이에요.</p>
+<div class="note"><b>토모큐브 실제 사례 (2026년 1~9월)</b> — 행사로 들어온 현금은 9.6억 원인데 자본잉여금은 20.1억 원 늘었어요. 같은 기간 기타자본항목(주식선택권)은 13.6억 → 6.4억으로 줄었어요. 이 차이가 '메모 이동'의 흔적이에요.</div>
+<div class="tbl"><table><thead><tr><th>단계</th><th>자본금</th><th>자본잉여금</th><th>주식선택권</th><th>결손금</th><th>자본총계</th></tr></thead><tbody>
+<tr><td>옵션 부여 (비용 처리)</td><td>-</td><td>-</td><td>↑</td><td>↑ (손실)</td><td>변화 없음</td></tr>
+<tr><td>행사 (직원이 돈 냄)</td><td>↑ 액면가</td><td>↑ 낸 돈 − 액면가</td><td>-</td><td>-</td><td><b>낸 돈만큼 ↑</b></td></tr>
+<tr><td>행사 후 메모 이동</td><td>-</td><td>↑</td><td>↓</td><td>-</td><td>변화 없음</td></tr>
+</tbody></table></div>
+<p>결국 <b>회사 자본이 실제로 늘어난 건 직원이 낸 현금만큼</b>이에요. 나머지는 장부 안에서 이름표만 바꾼 거예요.</p>
+</section>
+
+<section id="s5">
+<span class="q">Q. 월급은 비용인데 스톡옵션은 변화가 없어? 재무제표가 어떻게 바뀌는지 비교해 봐</span>
+<h2>5. 현금 보너스 vs 스톡옵션, 재무제표 3종 비교</h2>
+<p><b>비용은 둘 다 똑같이 인식돼요.</b> 다른 건 비용을 치르는 수단이에요. 현금 보너스는 회사 통장으로, 스톡옵션은 새 주식(기존 주주 지분)으로 치러요.</p>
+<p style="color:var(--mute);font-size:15px">예시 조건 (단위: 만 원) — 시작: 현금 1,000, 주식 2,000주(액면가 500원), 자본금 100, 자본잉여금 900.<br><span class="c">A. 현금 보너스</span> 97.5 지급 / <span class="o">B. 스톡옵션</span> 100주, 옵션 가치 97.5, 행사가격 1주 7,500원(=75)</p>
+
+<h3>① 손익계산서 — 둘이 똑같아요</h3>
+<div class="tbl"><table><thead><tr><th></th><th class="n c">A. 현금</th><th class="n o">B. 스톡옵션</th></tr></thead><tbody>
+<tr><td>인건비 / 주식보상비용</td><td class="n">97.5</td><td class="n">97.5</td></tr>
+<tr><td><b>당기순이익</b></td><td class="n"><b>-97.5</b></td><td class="n"><b>-97.5</b></td></tr>
+</tbody></table></div>
+
+<h3>② 재무상태표 — 여기서 갈려요</h3>
+<div class="tbl"><table><thead><tr><th>항목</th><th class="n">시작</th><th class="n c">A. 현금 지급 후</th><th class="n o">B. 옵션 부여 후</th><th class="n o">B. 행사 후</th></tr></thead><tbody>
+<tr><td><b>현금 (자산)</b></td><td class="n">1,000</td><td class="n"><b>902.5</b></td><td class="n">1,000</td><td class="n"><b>1,075</b></td></tr>
+<tr><td>자본금</td><td class="n">100</td><td class="n">100</td><td class="n">100</td><td class="n">105</td></tr>
+<tr><td>자본잉여금</td><td class="n">900</td><td class="n">900</td><td class="n">900</td><td class="n">1,067.5</td></tr>
+<tr><td>주식선택권</td><td class="n">0</td><td class="n">0</td><td class="n">97.5</td><td class="n">0</td></tr>
+<tr><td>결손금</td><td class="n">0</td><td class="n">-97.5</td><td class="n">-97.5</td><td class="n">-97.5</td></tr>
+<tr><td><b>자본총계</b></td><td class="n">1,000</td><td class="n"><b>902.5</b></td><td class="n">1,000</td><td class="n"><b>1,075</b></td></tr>
+<tr><td>주식 수</td><td class="n">2,000주</td><td class="n">2,000주</td><td class="n">2,000주</td><td class="n"><b>2,100주</b></td></tr>
+</tbody></table></div>
+<p style="font-size:15px">B 행사 후: 직원이 낸 75 중 액면가 5(100주 × 500원)는 자본금, 70은 자본잉여금. 여기에 주식선택권 97.5가 자본잉여금으로 이동 → 900 + 70 + 97.5 = 1,067.5</p>
+
+<h3>③ 현금흐름표</h3>
+<div class="tbl"><table><thead><tr><th></th><th class="n c">A. 현금</th><th class="n o">B. 스톡옵션</th></tr></thead><tbody>
+<tr><td>영업활동현금흐름</td><td class="n"><b>-97.5</b></td><td class="n"><b>0</b> (순손실 -97.5에 현금 안 나간 비용 +97.5를 다시 더함)</td></tr>
+<tr><td>재무활동현금흐름</td><td class="n">0</td><td class="n"><b>+75</b> (주식선택권 행사)</td></tr>
+</tbody></table></div>
+<p style="font-size:15px">토모큐브 현금흐름표의 "주식선택권의 행사 9.6억 원"(2026년 1~9월)이 바로 이 +75에 해당하는 항목이에요.</p>
+
+<h3>최종 비교</h3>
+<div class="tbl"><table><thead><tr><th></th><th class="c">A. 현금 보너스</th><th class="o">B. 스톡옵션</th></tr></thead><tbody>
+<tr><td>이익</td><td>-97.5</td><td>-97.5 (같음)</td></tr>
+<tr><td>회사 현금</td><td>97.5 줄어듦</td><td>75 늘어남</td></tr>
+<tr><td>주식 수</td><td>그대로</td><td>100주 늘어남</td></tr>
+<tr><td>비용을 실제로 부담한 사람</td><td>회사 통장</td><td><b>기존 주주 (지분 희석)</b></td></tr>
+</tbody></table></div>
+<div class="note"><b>피자 비유</b> — 현금 보너스는 피자를 새로 사 와서 직원에게 주는 것, 스톡옵션은 이미 있는 피자를 더 잘게 잘라 한 조각을 직원에게 주는 것. 피자 전체 크기는 그대로인데 기존 주주의 조각이 작아져요.</div>
+</section>
+
+<section id="s6">
+<span class="q">Q. 옵션 가치는 미래 가정인데, 행사하고 나면 결손금이 사라져야 하는 거 아냐?</span>
+<h2>6. 행사 후에도 결손금이 남는 이유</h2>
+<p>그 비용은 "미래에 대한 가정"이 아니라 <b>이미 받은 노동에 대한 대가</b>예요. 직원은 옵션을 받는 대신 몇 년 동안 일했고, 회사는 그 노동으로 연구도 하고 제품도 팔았어요. 이미 받은 노동은 되돌릴 수 없으니 비용도 사라지지 않아요.</p>
+<div class="note"><b>상품권 비유</b> — 회사가 일 잘했다고 10만 원 상품권을 보너스로 줬어요. 나중에 직원이 상품권을 써도 "보너스를 줬다"는 사실은 그대로예요. 행사는 약속한 보상을 <b>건네주는 순간</b>이지 보상을 취소하는 게 아니에요.</div>
+<div class="tbl"><table><thead><tr><th></th><th>결손금 (비용)</th><th>주식선택권 (약속 메모)</th></tr></thead><tbody>
+<tr><td>뜻</td><td>직원 노동의 대가로 쓴 보상</td><td>아직 주식을 안 건넸다는 메모</td></tr>
+<tr><td>행사 때</td><td><b>그대로 남음</b></td><td><b>사라짐</b> → 자본잉여금으로 이동</td></tr>
+</tbody></table></div>
+<h3>비용이 취소되는 경우는?</h3>
+<ul>
+<li><b>취소됨:</b> 의무 근무 기간을 못 채우고 퇴사해 옵션이 없어지면 그동안 잡은 비용을 되돌려요. 약속한 노동을 끝까지 받지 못했으니까요</li>
+<li><b>남음:</b> 근무 기간은 다 채웠는데 주가가 낮아 행사하지 않으면 비용은 그대로예요. 노동은 이미 다 받았으니까요</li>
+</ul>
+</section>
+
+<section id="s7">
+<span class="q">Q. 옵션은 상품권처럼 가격이 정해진 게 아닌데, 나중에 재평가해?</span>
+<h2>7. 재평가하지 않아요 (주식결제형 기준)</h2>
+<p>토모큐브·시프트업처럼 새 주식을 내주는 스톡옵션(주식결제형)은 <b>옵션을 준 날 매긴 1주당 가치로 끝까지 고정</b>돼요(K-IFRS 제1102호).</p>
+<ul>
+<li><b>이유:</b> 회계가 보는 건 "회사가 직원 노동을 얼마에 샀나"이고, 그 가격은 계약한 날 정해졌다고 봐요. 연봉 5,000만 원에 계약한 직원이 나중에 10억 원어치 성과를 내도 비용은 5,000만 원인 것과 같아요. 그 뒤 주가 변동으로 생기는 차이는 노동비용이 아니라 <b>주주들끼리 나누는 이익·손해</b>예요</li>
+<li><b>바뀌는 건 개수뿐:</b> 끝까지 근무해서 실제로 받을 옵션 수는 매년 다시 추정해요. 최종 비용 = 준 날의 1주당 가치 × 실제로 근무 조건을 채운 옵션 수</li>
+</ul>
+<h3>예외: 다시 평가하는 경우</h3>
+<ul>
+<li><b>현금결제형(주가차액보상권):</b> "주가가 오른 만큼 현금으로 주겠다"는 방식은 진짜 현금을 줘야 하는 부채라, 매 결산마다 그날 주가로 다시 평가해 비용을 바꿔요</li>
+<li><b>조건 변경:</b> 회사가 나중에 행사가격을 낮춰 주면 그로 인해 늘어난 가치만큼 비용을 추가로 잡아요</li>
+</ul>
+<div class="note"><b>그래서 생기는 일</b> — 주가가 크게 오르면 직원이 실제로 얻는 이득이 장부상 비용보다 훨씬 커요. 그 차이는 손익계산서에 나오지 않고 <b>기존 주주의 지분 희석</b>으로만 나타나요. 손익계산서의 주식보상비용만 보지 말고 <b>새로 발행된 주식 수</b>도 같이 봐야 하는 이유예요.</div>
+</section>
+
+<section id="s8">
+<span class="q">Q. 시프트업은 그냥 500원에 주지 않아?</span>
+<h2>8. 토모큐브 vs 시프트업</h2>
+<p>시프트업도 공짜가 아니라 <b>액면가에 파는 것</b>이에요. 시프트업 액면가는 200원이고, 스톡옵션 행사가격은 대부분 200원(일부 최대 2,000원)이에요. 2025년 한 해 임직원 행사로 새 주식 62만 6,720주가 발행됐어요.</p>
+<div class="tbl"><table><thead><tr><th>구분</th><th>시프트업</th><th>토모큐브</th></tr></thead><tbody>
+<tr><td>액면가</td><td>200원</td><td>500원</td></tr>
+<tr><td>행사가격</td><td>대부분 200원(액면가), 일부 2,000원</td><td>초기 500~750원(이미 전량 행사) → 최근 23,100~57,000원</td></tr>
+<tr><td>직원이 내는 돈</td><td>거의 없음</td><td>최근 부여분은 시가에 가까운 금액</td></tr>
+<tr><td>현금으로 늘어나는 잉여금</td><td>행사가격 = 액면가면 0원 (대신 주식선택권 메모 이동분만큼은 늘어요)</td><td>행사가격 − 500원만큼</td></tr>
+<tr><td>스톡옵션 주식 의무보유</td><td>없음 — 받자마자 매도 가능</td><td>임원 등 일부만 상장 규정상 보호예수</td></tr>
+<tr><td>미행사 잔량 (참고)</td><td>-</td><td>251,300주 (발행주식의 1.9%), 가중평균 행사가 19,035원 (2026.9 기준)</td></tr>
+</tbody></table></div>
+<p>행사가격이 낮을수록 회사로 들어오는 돈은 적고 기존 주주의 희석 부담만 커져요. 시프트업은 2025~2026년 주가 약세 속에서 스톡옵션으로 발행된 신주(62만 6,720주)가 주주환원용 자사주 소각(33만 주)보다 많다는 지적을 받았어요.</p>
+</section>
+
+<section id="s9">
+<h2>9. 투자자 체크리스트</h2>
+<p>공시를 볼 때 스톡옵션은 이 다섯 가지를 확인하면 돼요.</p>
+<div class="tbl"><table><thead><tr><th>확인할 것</th><th>어디서</th><th>왜</th></tr></thead><tbody>
+<tr><td>주식보상비용</td><td>손익계산서 판관비, 현금흐름표 조정 항목</td><td>현금은 안 나가지만 이익을 줄이는 비용. 영업이익과 영업현금흐름 차이의 원인</td></tr>
+<tr><td>미행사 옵션 잔량 ÷ 발행주식수</td><td>주석 '주식기준보상'</td><td>앞으로 생길 수 있는 희석 규모</td></tr>
+<tr><td>가중평균 행사가격 vs 현재 주가</td><td>주석 '주식기준보상'</td><td>주가보다 많이 낮으면 곧 행사돼 매물로 나올 가능성</td></tr>
+<tr><td>연간 새로 발행된 주식 수</td><td>'증자(감자)현황', 자본변동표</td><td>장부 비용보다 실제 희석을 더 정확히 보여 줌</td></tr>
+<tr><td>의무보유(보호예수) 여부</td><td>'보호예수 현황', 임원 지분 변동 공시</td><td>행사 직후 매도 가능하면 단기 수급 부담</td></tr>
+</tbody></table></div>
+</section>
+
+<footer>토모큐브 공시(2024~2026)와 회계기준(K-IFRS 제1102호 주식기준보상)을 바탕으로 정리한 개인 공부 기록이에요. 예시 숫자는 이해를 돕기 위한 단순화이고, 투자 권유가 아니에요.</footer>
+</div></main>
+</body>
+</html>
