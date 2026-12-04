@@ -220,7 +220,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({secs:secs().map(s=>
 const orig={secs:secs().map(s=>s.id),cards:Object.fromEntries(grids().map(g=>[g.closest('section').id,[...g.children].map(c=>c.getAttribute('href'))]))};
 function apply(o){
   if(!o)return;
-  (o.secs||[]).forEach(id=>{const s=document.getElementById(id);if(s)wrap.insertBefore(s,foot)});
+  const saved=o.secs||[];
+  saved.forEach(id=>{const s=document.getElementById(id);if(s)wrap.insertBefore(s,foot)});
+  secs().filter(s=>!saved.includes(s.id)).forEach(s=>wrap.insertBefore(s,foot));
   Object.entries(o.cards||{}).forEach(([id,list])=>{const g=document.querySelector('#'+CSS.escape(id)+' .grid');if(!g)return;list.forEach(h=>{const c=[...g.children].find(x=>x.getAttribute('href')===h);if(c)g.appendChild(c)})});
 }
 apply(load());
