@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOTP 쉽게 이해하기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and clear
+   IDEA a company is a stack of different businesses, each priced by its own yardstick
+   PICTURE stacked blocks, one per segment, sized by value, then extras and per-share
+   COLOUR white ground, ink, violet for knowledge, segment tints
+   TYPE IBM Plex Sans KR 700 + 400 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14181d,#e9edf1);--mute:light-dark(#56606b,#9aa6b2);--line:light-dark(#e2e6eb,#27303a);--card:light-dark(#f6f7f9,#161c23);--kn:light-dark(#5b45d6,#a493ff);--ex:light-dark(#c7790a,#ffb347);--band:light-dark(#1b1736,#0c0a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--band);color:#eeecfa}
+.hero .lead{color:#c3bfe0}
+.back{display:inline-block;color:#c3bfe0;text-decoration:none;font-size:14px;margin-bottom:16px}
+.back:hover{color:#fff}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:20px;line-height:1.35;margin:28px 0 10px}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.toc a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.toc a:hover{background:#fff;color:var(--band)}
+.stack{margin-top:28px;display:flex;align-items:stretch;gap:4px;height:64px;max-width:760px;border-radius:10px;overflow:hidden;font-size:13px;font-weight:700}
+.stack div{display:grid;place-items:center;text-align:center;padding:0 4px;line-height:1.25}
+.cap{margin-top:10px;color:#c3bfe0;font-size:14px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--kn);letter-spacing:.04em;margin-bottom:6px}
+.f{background:var(--card);border-left:4px solid var(--kn);border-radius:10px;padding:14px 18px;margin:12px 0 16px;font-weight:500;font-size:17px;line-height:1.8}
+.f small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.steps{counter-reset:s;display:grid;gap:10px;margin:14px 0}
+.steps div{counter-increment:s;background:var(--card);border-radius:12px;padding:14px 18px 14px 56px;position:relative}
+.steps div::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--kn);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps b{display:block;margin-bottom:2px}
+.steps ul{margin:6px 0 0}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sub td{font-weight:700;background:var(--card)}
+tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.box h4{margin:0 0 6px;font-size:17px}
+.box p{margin:0;font-size:15px}
+.key{font-weight:500;border-left:4px solid var(--ex);padding:4px 0 4px 14px;margin:18px 0}
+.warn{background:color-mix(in oklab,var(--ex) 12%,var(--bg));border-radius:14px;padding:16px 20px;margin:16px 0}
+ul{padding-left:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mute);padding:24px 0 48px}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.f{font-size:16px}.stack{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="back" href="index.html">← Investment Newbie</a>
+<h1>SOTP<br>쉽게 이해하기</h1>
+<p class="lead">Sum of the Parts. 회사를 사업부별로 나눠서 각각 따로 가치를 매긴 다음 합치는 방식이에요. 계산 순서를 단계별로 정리하고, 삼성전자 같은 구조의 회사로 직접 계산해 봅니다.</p>
+<nav class="toc">
+<a href="#why">1. 왜 나눠서 보나</a>
+<a href="#how">2. 계산 순서</a>
+<a href="#ex">3. 예시</a>
+<a href="#care">4. 주의할 점</a>
+</nav>
+<div class="stack" aria-hidden="true">
+<div style="flex:360;background:#3cc3c9;color:#002a2c">반도체 360조</div>
+<div style="flex:90;background:#a493ff;color:#1b1150">세트 90조</div>
+<div style="flex:32;background:#ffb347;color:#2a1a00">디스플레이</div>
+<div style="flex:16;background:#ff7a5e;color:#2a0b00">전장</div>
+<div style="flex:14;background:#cfd6dc;color:#1a2026">지분</div>
+<div style="flex:90;background:#7fd48a;color:#062a0c">순현금 90조</div>
+</div>
+<p class="cap">아래 예시의 주주가치 602조를 조각별로 쌓은 모양 (가상 숫자)</p>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+
+<section id="why">
+<span class="tag">STEP 1</span>
+<h2>왜 나눠서 보나</h2>
+<p>한 회사 안에 성격이 아주 다른 사업이 섞여 있으면 PER 하나로는 제대로 평가하기 어려워요. 예를 들어 반도체, 스마트폰, 디스플레이, 다른 회사 지분을 함께 가진 회사가 그렇습니다.</p>
+<p>사업마다 성장성과 이익 변동성이 다르니까, 시장이 붙여 주는 멀티플도 다릅니다. 그래서 각 사업을 "그 사업만 하는 회사라면 얼마일까?"로 따로 평가한 뒤 더하는 거예요.</p>
+<p class="key">건물로 비유하면, 1층 상가·2층 사무실·옥상 광고판을 각각의 시세로 따로 매기고 합치는 것과 같아요. 전체를 "평당 얼마"로 한 번에 매기면 성격이 다른 공간의 가치가 뭉개집니다.</p>
+</section>
+
+<section id="how">
+<span class="tag">STEP 2</span>
+<h2>계산 순서</h2>
+<div class="steps">
+<div><b>사업부를 나눈다</b>사업보고서의 부문별 매출과 영업이익을 기준으로 삼아요.</div>
+<div><b>사업부마다 알맞은 잣대로 가치를 매긴다</b>
+<ul>
+<li><b>EV/EBITDA</b>: 제조업이나 설비가 많은 사업. 감가상각 영향을 빼고 비교할 수 있어서 가장 흔하게 써요.</li>
+<li><b>PER</b>: 이익이 안정적인 사업</li>
+<li><b>PBR</b>: 금융이나 자산 위주의 사업</li>
+<li><b>DCF, PSR</b>: 성장 초기라 이익이 적은 사업</li>
+</ul>
+멀티플은 그 사업과 비슷한 경쟁사들의 평균을 기준으로 정해요. 반도체 부문은 마이크론·SK하이닉스, 스마트폰 부문은 애플·샤오미와 비교하는 식이에요.</div>
+<div><b>사업부 가치를 모두 더한다</b>이 합계가 영업가치(EV)예요.</div>
+<div><b>영업 외 자산을 더한다</b>
+<ul>
+<li><b>다른 회사 지분</b>: 상장사는 시가총액 × 보유 지분율로 계산하고 보통 20~50% 할인해요. 당장 팔 수 없고, 팔면 세금이 붙기 때문이에요.</li>
+<li><b>순현금</b>(현금 − 차입금)을 더해요. 순차입금이면 빼고요.</li>
+</ul></div>
+<div><b>필요하면 지주사 할인과 비지배지분을 반영한다</b>비지배지분은 자회사 지분 중 내 몫이 아닌 부분이라 빼야 해요.</div>
+<div><b>주식 수로 나눈다</b>주당 적정가치가 나와요. 이 값을 현재 주가와 비교해서 저평가인지 고평가인지 판단합니다.</div>
+</div>
+<div class="f">주당가치 = (Σ 사업부 가치 + 지분 가치 × (1 − 할인율) + 순현금 − 비지배지분) ÷ 주식 수</div>
+</section>
+
+<section id="ex">
+<span class="tag">STEP 3</span>
+<h2>예시: 삼성전자 같은 구조의 IT 제조사</h2>
+<p>삼성전자처럼 반도체·세트(스마트폰·가전)·디스플레이·전장 자회사·상장 지분을 가진 회사를 가정했어요. <b>숫자는 계산 연습용 가상 숫자</b>이고 실제 실적이 아니에요.</p>
+<div class="scroll"><table>
+<thead><tr><th>항목</th><th>기준</th><th class="n">멀티플</th><th class="n">가치</th></tr></thead>
+<tbody>
+<tr><td>반도체</td><td>EBITDA 60조</td><td class="n">6배</td><td class="n">360조</td></tr>
+<tr><td>스마트폰·가전</td><td>EBITDA 18조</td><td class="n">5배</td><td class="n">90조</td></tr>
+<tr><td>디스플레이</td><td>EBITDA 8조</td><td class="n">4배</td><td class="n">32조</td></tr>
+<tr><td>전장(자회사)</td><td>EBITDA 2조</td><td class="n">8배</td><td class="n">16조</td></tr>
+<tr class="sub"><td colspan="3">영업가치 합계</td><td class="n">498조</td></tr>
+<tr><td>상장 지분</td><td>시가 20조 × (1 − 30% 할인)</td><td class="n"></td><td class="n">+14조</td></tr>
+<tr><td>순현금</td><td></td><td class="n"></td><td class="n">+90조</td></tr>
+<tr class="sum"><td colspan="3">주주가치</td><td class="n">602조</td></tr>
+</tbody>
+</table></div>
+<p>주식 수가 60억 주라면 602조 ÷ 60억 주 = <b>주당 약 10만 원</b>입니다.</p>
+<p class="key">반도체 멀티플만 6배에서 7배로 바꿔도 가치가 60조 늘어나 주당 1만 원이 올라가요. SOTP는 멀티플 하나하나가 결과를 크게 움직입니다.</p>
+</section>
+
+<section id="care">
+<span class="tag">STEP 4</span>
+<h2>주의할 점</h2>
+<div class="grid2">
+<div class="box"><h4>멀티플 선택이 결과를 좌우</h4><p>멀티플을 낙관·기본·보수 세 가지로 넣어 범위로 보는 게 좋아요.</p></div>
+<div class="box"><h4>이중 계산</h4><p>연결재무제표에 이미 포함된 자회사 이익을 사업부 가치에 넣었다면, 그 자회사 지분을 또 더하면 안 돼요.</p></div>
+<div class="box"><h4>본사 공통비</h4><p>사업부 이익에 본사 비용이 배분돼 있지 않다면 따로 빼야 해요. 빠뜨리기 쉬운 항목이에요.</p></div>
+<div class="box"><h4>사이클 업종의 기준 시점</h4><p>반도체처럼 이익이 크게 오르내리는 사업에 최고점 이익을 넣으면 고평가돼요. 평균 이익이나 내년 예상치를 쓰는 경우가 많아요.</p></div>
+</div>
+<div class="warn"><b>복합기업 할인</b><br>실제 시장에서는 SOTP 합계보다 시가총액이 낮게 형성되는 경우가 많아요. 한국 지주사는 특히 그렇습니다. 그래서 이 차이가 좁혀질 계기(분할, 지분 매각, 주주환원)가 있는지가 투자 포인트가 돼요.</div>
+<p>RIM이 "자기자본 위에 초과이익을 얹는" 방식이라면, SOTP는 "사업 조각마다 시장 가격표를 붙여 더하는" 방식이에요. 같은 회사에 둘 다 해 보고 비교하면 어느 가정이 과한지 보이기 쉬워요. → <a href="rim.html">RIM과 S-RIM 보기</a></p>
+</section>
+
+</div>
+</main>
+<footer class="band" style="padding-top:0"><div class="wrap">
+예시의 실적·멀티플·주식 수는 계산 연습용 가상 숫자예요. 2026년 12월 4일 작성. 투자 권유가 아닌 개인 공부 기록이에요.
+</div></footer>
+</body>
+</html>
