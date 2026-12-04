@@ -51,6 +51,8 @@ thead th{background:var(--card);font-weight:700}
 .tabs .wrap{display:flex;gap:4px;overflow-x:auto}
 .tabs button{flex:none;min-height:52px;padding:0 18px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:700 16px "IBM Plex Sans KR",sans-serif;cursor:pointer}
 .tabs button:hover{color:var(--ink)}
+.tabs .home{margin-left:auto;flex:none;align-self:center;color:var(--mute);text-decoration:none;font-size:14px;padding:0 4px 0 16px;white-space:nowrap}
+.tabs .home:hover{color:var(--acc)}
 .tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
 .panel[hidden]{display:none}
 .subtoc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
@@ -72,8 +74,16 @@ footer{color:var(--mute);font-size:13px;padding:32px 0 56px}
 </style>
 </head>
 <body>
+<div class="tabs"><div class="wrap" role="tablist">
+<button role="tab" id="t-summary" aria-controls="summary" aria-selected="true">기업설명 요약</button>
+<button role="tab" id="t-glossary" aria-controls="glossary" aria-selected="false">용어정리</button>
+<button role="tab" id="t-qa" aria-controls="qa" aria-selected="false">Q&amp;A</button>
+<a class="home" href="index.html">← Investment Newbie</a>
+</div></div>
+<main>
+
+<div class="panel" id="summary" role="tabpanel" aria-labelledby="t-summary">
 <header class="hero"><div class="wrap">
-<a class="back" href="index.html">← Investment Newbie</a>
 <h1>토모큐브 IPO 기업설명회</h1>
 <p>홀로토모그래피(HT) 기술 기반 3D 세포 이미징 장비 기업. 코스닥 상장 전 한국IR협의회 기업설명회(2024년 11월경)에서 박용근 대표가 발표한 내용을 슬라이드 순서대로 정리했어요.</p>
 <p>원본 영상: <a class="src" href="https://www.youtube.com/watch?v=I0ZtP-w8R6o">YouTube</a> · 각 슬라이드의 ▶ 시간은 영상 위치예요. 발표 당시 기준이라 '올해'는 2024년, '내년'은 2025년이에요.</p>
@@ -86,13 +96,7 @@ footer{color:var(--mute);font-size:13px;padding:32px 0 56px}
 </div>
 <nav class="toc"><a href="#intro">Prologue</a><a href="#ch1">Chapter 1. Why HT</a><a href="#ch2">Chapter 2. HT 응용 확장</a><a href="#ch3">Chapter 3. Investment Highlights</a><a href="#ch4">Appendix. 경영진</a></nav>
 </div></header>
-<div class="tabs"><div class="wrap" role="tablist">
-<button role="tab" id="t-summary" aria-controls="summary" aria-selected="true">기업설명 요약</button>
-<button role="tab" id="t-glossary" aria-controls="glossary" aria-selected="false">용어정리</button>
-<button role="tab" id="t-qa" aria-controls="qa" aria-selected="false">Q&amp;A</button>
-</div></div>
-<main class="wrap">
-<div class="panel" id="summary" role="tabpanel" aria-labelledby="t-summary">
+<div class="wrap">
 <h2 class="chap" id="intro">Prologue</h2><article class="slide" id="s01">
 <figure><img src="tomocube/01_0m32s.jpg" alt="바이오 산업 세포분석의 패러다임 변화 슬라이드" loading="lazy" width="1600" height="900"></figure>
 <div class="txt"><div class="meta"><span class="no">01</span><span class="t">▶ 0:32</span></div>
@@ -230,12 +234,12 @@ footer{color:var(--mute);font-size:13px;padding:32px 0 56px}
 <div class="txt"><div class="meta"><span class="no">34</span><span class="t">▶ 32:50</span></div>
 <h3>이사회 구성</h3>
 <p>주요 임원진은 각 분야 <b>15년 이상 경력</b>의 전문가들이고, 주요 경영 결정은 <b>실질적인 이사회</b>를 통해 이뤄진다고 강조합니다. 독립적인 사외이사 두 명이 실질적으로 경영에 참여합니다.</p><ul><li><b>박상일</b> 사외이사 — 현 파크시스템스 대표</li><li><b>함병균</b> 사외이사 — 변호사, 한 기업의 성장을 이끈 경험(자막상 회사명 불명확)</li><li>그 밖에 고성호(COO), 오경태(CFO) 사내이사</li></ul><p>발표는 여기서 마무리됩니다.</p></div></article>
-</div>
-<div class="panel" id="glossary" role="tabpanel" aria-labelledby="t-glossary" hidden>
+</div></div>
+<div class="panel wrap" id="glossary" role="tabpanel" aria-labelledby="t-glossary" hidden>
 <nav class="subtoc"><a href="#g1">1. 바이오 기본 용어</a><a href="#g2">2. 이미징·현미경 기술</a><a href="#g3">3. 응용 시장 (전방 산업)</a><a href="#g4">4. 신약 개발</a></nav>
 <section class="gsec" id="g1"><h2 class="chap">1. 바이오 기본 용어</h2><div class="tbl"><table class="gl"><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>바이오 분석</td><td>세포를 관찰·측정해 신약 개발, 연구, 진단, 치료에 필요한 정보를 얻는 일</td></tr><tr><td>3차원(3D) 생물학</td><td>평평한 접시에서 키운 2D 세포 대신, 실제 몸처럼 입체로 자란 세포 덩어리로 연구하는 분야</td></tr><tr><td>재생의학</td><td>손상된 조직이나 장기를 세포로 되살리거나 대체하는 의학</td></tr><tr><td>오가노이드 (올가노이드)</td><td>줄기세포로 만든 손톱보다 작은 '미니 장기'로, 사람 장기의 구조와 기능을 흉내 냄</td></tr><tr><td>염색</td><td>투명한 세포를 보이게 하려고 색소를 넣는 것. 세포가 죽거나 변형됨</td></tr><tr><td>형광 / 유전자 변형</td><td>세포 유전자를 바꿔 스스로 빛이 나게 해서 보는 방법</td></tr><tr><td>전처리</td><td>촬영 전에 샘플을 염색하거나 자르는 등 미리 가공하는 과정</td></tr><tr><td>표지 없이 (Label-free)</td><td>염색이나 형광 표시 없이 있는 그대로 측정하는 것</td></tr><tr><td>소기관</td><td>세포 안의 작은 기관. 미토콘드리아(에너지 공장), 핵(유전정보 보관), 지질 방울(지방 저장) 등</td></tr><tr><td>활성산소 (ROS)</td><td>세포를 손상시키는 반응성 높은 산소. 발표에서는 이걸 넣어 세포가 죽어 가는 모습을 보여 줌</td></tr><tr><td>크로모좀</td><td>염색체. 세포가 분열할 때 뭉쳐서 보이는 유전물질</td></tr><tr><td>간 독성</td><td>약이 간을 손상시키는 부작용. 신약이 실패하는 주요 원인</td></tr></tbody></table></div></section><section class="gsec" id="g2"><h2 class="chap">2. 이미징·현미경 기술</h2><div class="tbl"><table class="gl"><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>홀로그래피</td><td>빛의 세기뿐 아니라 위상(파동이 어긋난 정도)까지 기록하는 기술</td></tr><tr><td>토모그래피</td><td>여러 각도에서 찍은 2D 영상을 합쳐 단면이나 3D로 재구성하는 기술</td></tr><tr><td>홀로토모그래피 (HT)</td><td>둘을 합친 것. 여러 각도의 빛 홀로그램으로 세포를 3D로 재구성함. '빛으로 찍는 CT'</td></tr><tr><td>X-ray / CT</td><td>X-ray는 한 방향으로 찍는 2D 영상이고, CT는 여러 각도의 X-ray를 컴퓨터로 합쳐 만든 3D 영상</td></tr><tr><td>굴절률</td><td>빛이 물질을 지날 때 꺾이는 정도. HT는 세포 부위마다 다른 굴절률 차이로 구조를 구분함</td></tr><tr><td>해상도 (nm)</td><td>얼마나 작은 것까지 구분해 보이는지. 숫자가 작을수록 선명함 (1nm = 10억분의 1m)</td></tr><tr><td>측정 높이 / 투과심도 (μm)</td><td>얼마나 두꺼운 샘플까지 속을 볼 수 있는지. 두꺼운 오가노이드를 찍는 데 핵심</td></tr><tr><td>1세대 HT (레이저)</td><td>레이저 광원 방식. 만들기는 쉽지만 보정이 번거롭고 얇은 세포만 찍을 수 있음</td></tr><tr><td>2세대 HT (LED)</td><td>LED 광원 방식. 토모큐브만 상용화했고 쓰기 쉬우며 두꺼운 샘플도 촬영 가능</td></tr><tr><td>캘리브레이션</td><td>장비를 정확하게 맞추는 보정 작업</td></tr><tr><td>명시야 현미경</td><td>빛을 비춰 그림자처럼 보는 가장 기본적인 현미경</td></tr><tr><td>위상차 현미경 / 형광 현미경</td><td>각각 20세기, 21세기 현미경 혁신. 형광 현미경은 염색이 필요함</td></tr><tr><td>절편 (대패 삼겹살 썰듯)</td><td>샘플을 아주 얇게 잘라 한 장씩 보는 방식</td></tr><tr><td>투명화</td><td>조직을 화학 처리로 투명하게 만들어 속을 보는 방식 ('인체의 신비전'처럼)</td></tr><tr><td>HT-2H / HT-X1 / HT-X1 Max</td><td>토모큐브 장비 모델명. 1세대 / 2세대 / 차세대(더 두꺼운 샘플용)</td></tr></tbody></table></div></section><section class="gsec" id="g3"><h2 class="chap">3. 응용 시장 (전방 산업)</h2><div class="tbl"><table class="gl"><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>HCS (High Content Screening)</td><td>세포 영상을 대량으로 찍어 신약 후보물질을 걸러내는 방식</td></tr><tr><td>IVF (체외수정)</td><td>몸 밖에서 정자와 난자를 수정시킨 뒤 자궁에 넣는 난임 시술</td></tr><tr><td>수정란 / 배반포 (blastocyst)</td><td>수정된 난자 / 수정 후 5~6일쯤 자란 착상 직전 단계의 배아</td></tr><tr><td>착상</td><td>수정란이 자궁벽에 자리 잡는 것</td></tr><tr><td>시퀀싱</td><td>유전자 염기서열을 읽는 검사. 수정란이나 줄기세포에 하면 세포를 못 쓰게 됨</td></tr><tr><td>세포치료제</td><td>살아 있는 세포 자체를 약으로 넣는 치료제</td></tr><tr><td>줄기세포</td><td>여러 종류의 세포로 바뀔 수 있는 세포</td></tr><tr><td>iPSC (역분화 줄기세포)</td><td>다 자란 체세포를 되돌려 줄기세포로 만든 것</td></tr><tr><td>분화</td><td>줄기세포가 특정 세포(신경, 간 등)로 바뀌는 과정</td></tr><tr><td>QC (품질 검사)</td><td>제품이 기준에 맞는지 확인하는 것. 세포치료제는 출하 전에 세포 상태를 확인해야 함</td></tr><tr><td>동물실험 대체 시험법</td><td>동물 대신 오가노이드 등으로 약의 안전성과 효과를 검증하는 방법</td></tr><tr><td>NIH / NCATS</td><td>미국 국립보건원 / 그 산하에서 신약 개발 기술과 대체 시험법을 맡는 기관</td></tr><tr><td>IRB</td><td>사람 대상 연구의 윤리를 심사하는 위원회</td></tr></tbody></table></div></section><section class="gsec" id="g4"><h2 class="chap">4. 신약 개발</h2><div class="tbl"><table class="gl"><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>TDD (타깃 기반 신약 발굴)</td><td>질병 원인 단백질(타깃)을 먼저 정하고, 거기에 붙는 약을 찾는 전통적인 방식</td></tr><tr><td>PDD (표현형 기반 신약 발굴)</td><td>세포에 약을 넣고 세포 모양이나 반응이 어떻게 바뀌는지 보고 약을 고르는 방식</td></tr><tr><td>리간드</td><td>타깃 단백질에 결합하는 물질</td></tr><tr><td>스몰 몰레큘 / 항체</td><td>저분자 화합물 약 / 단백질로 만든 바이오 의약품</td></tr><tr><td>리드 (후보물질)</td><td>약이 될 가능성이 있어 골라낸 물질</td></tr><tr><td>세포실험 → 동물실험 → 임상시험</td><td>신약 개발 순서. 임상시험은 사람 대상 시험</td></tr><tr><td>재현율</td><td>같은 실험을 반복했을 때 같은 결과가 나오는 비율</td></tr><tr><td>R사</td><td>엔비디아가 투자한 나스닥 상장 AI 신약 개발 기업 (Recursion으로 보임)</td></tr></tbody></table></div></section>
 </div>
-<div class="panel" id="qa" role="tabpanel" aria-labelledby="t-qa" hidden>
+<div class="panel wrap" id="qa" role="tabpanel" aria-labelledby="t-qa" hidden>
 <h2 class="chap">Q&amp;A</h2>
 <div id="qa-list">
 <article class="qa" id="q1"><div class="meta"><span class="no">Q1</span><span>2026-12-04</span></div><div class="q">Future HT(HT-X1 MAX) 개발은 언제 예정이었고, 지금은 어떻게 되고 있나?</div><p><b>한 줄 요약:</b> IR 당시(2024년 11월)에는 2025년 상반기 출시 예정이라고 했지만 두 번 미뤄졌어요. 2026년 11월에야 정식 공개하고 예약 주문을 받기 시작했고, 실제 출하는 <b>2027년 1분기</b> 예정이에요. 처음 계획보다 약 2년 늦어졌어요.</p>
@@ -328,7 +332,8 @@ footer{color:var(--mute);font-size:13px;padding:32px 0 56px}
 </ul><details class="src"><summary>출처</summary><ul><li><a href="https://www.cbinsights.com/company/nanolive/financials" target="_blank" rel="noopener">Nanolive 투자 이력 (CB Insights)</a></li><li><a href="https://optics.org/news/14/6/7" target="_blank" rel="noopener">Nanolive 보스턴 진출 (optics.org)</a></li><li><a href="https://www.sartorius.com/applications/life-science-research/live-cell-assays/organoid-assay" target="_blank" rel="noopener">Sartorius Incucyte 오가노이드 분석</a></li><li><a href="https://ca.marketscreener.com/quote/stock/SARTORIUS-AG-436559/valuation/" target="_blank" rel="noopener">Sartorius 시가총액 (MarketScreener)</a></li><li><a href="https://monoist.itmedia.co.jp/mn/spv/1711/02/news010.html" target="_blank" rel="noopener">SCREEN Cell3iMager Estier 발표 (MONOist)</a></li><li><a href="https://www.morningstar.com/quotes/0P0000EC07" target="_blank" rel="noopener">SCREEN Holdings 시세 (Morningstar)</a></li><li><a href="https://simplywall.st/stock/TSE/7731?blueprint=4830848" target="_blank" rel="noopener">Nikon 시가총액 (Simply Wall St)</a></li><li><a href="https://moleculardevices.com/products/cellular-imaging-systems/high-content-imaging/imagexpress-confocal-ht-ai" target="_blank" rel="noopener">Molecular Devices ImageXpress Confocal HT.ai</a></li><li><a href="https://stockanalysis.com/stocks/DHR/statistics/" target="_blank" rel="noopener">Danaher 시가총액 (StockAnalysis)</a></li><li><a href="https://biz.kebhana.com/cont/hanafx/file/Daily261201.pdf" target="_blank" rel="noopener">환율: 하나은행 데일리 (2026.12.01)</a></li></ul></details></article>
 </div>
 </div>
-<footer>회사 발표 내용을 요약한 개인 공부 기록이에요. 수치와 비교 우위는 회사 주장 기준이고, 투자 권유가 아니에요.</footer>
+<div class="wrap"><footer>회사 발표 내용을 요약한 개인 공부 기록이에요. 수치와 비교 우위는 회사 주장 기준이고, 투자 권유가 아니에요.</footer>
+</div>
 </main>
 <script>
 {
@@ -338,7 +343,7 @@ function show(id,push){
   panels.forEach(p=>p.hidden=p.id!==id);
   if(push)history.replaceState(null,'','#'+id);
 }
-tabs.forEach(t=>t.addEventListener('click',()=>{show(t.getAttribute('aria-controls'),true);window.scrollTo({top:document.querySelector('.tabs').offsetTop})}));
+tabs.forEach(t=>t.addEventListener('click',()=>{show(t.getAttribute('aria-controls'),true);window.scrollTo({top:0})}));
 function fromHash(){
   const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
   const el=document.getElementById(h);if(!el)return;
