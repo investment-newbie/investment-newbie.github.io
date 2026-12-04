@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIM과 S-RIM 쉽게 이해하기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and clear
+   IDEA value = the principal you already own + the extra rent above what you demand
+   PICTURE a two-layer bar: book value at the base, excess return stacked on top
+   COLOUR white ground, ink, violet for knowledge, teal for book value, amber for excess
+   TYPE IBM Plex Sans KR 700 + 400 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14181d,#e9edf1);--mute:light-dark(#56606b,#9aa6b2);--line:light-dark(#e2e6eb,#27303a);--card:light-dark(#f6f7f9,#161c23);--kn:light-dark(#5b45d6,#a493ff);--book:light-dark(#0b7a80,#3cc3c9);--ex:light-dark(#c7790a,#ffb347);--band:light-dark(#1b1736,#0c0a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--band);color:#eeecfa}
+.hero .lead{color:#c3bfe0}
+.back{display:inline-block;color:#c3bfe0;text-decoration:none;font-size:14px;margin-bottom:16px}
+.back:hover{color:#fff}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-size:20px;line-height:1.35;margin:28px 0 10px}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:var(--mute);max-width:64ch}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.toc a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.toc a:hover{background:#fff;color:var(--band)}
+.stack{margin-top:28px;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.bar{width:120px;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;font-size:13px;font-weight:700;text-align:center;color:#fff}
+.bar .e{background:#ffb347;color:#2a1a00;padding:10px 4px}
+.bar .b{background:#3cc3c9;color:#002a2c;padding:22px 4px}
+.stack p{margin:0;color:#c3bfe0;font-size:15px;max-width:46ch}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--kn);letter-spacing:.04em;margin-bottom:6px}
+.f{background:var(--card);border-left:4px solid var(--kn);border-radius:10px;padding:14px 18px;margin:12px 0 16px;font-weight:500;font-size:17px;line-height:1.8}
+.f small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.steps{counter-reset:s;display:grid;gap:10px;margin:14px 0}
+.steps div{counter-increment:s;background:var(--card);border-radius:12px;padding:14px 18px 14px 56px;position:relative}
+.steps div::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--kn);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps b{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.box h4{margin:0 0 6px;font-size:17px}
+.box p{margin:0;font-size:15px}
+.key{font-weight:500;border-left:4px solid var(--ex);padding:4px 0 4px 14px;margin:18px 0}
+.warn{background:color-mix(in oklab,var(--ex) 12%,var(--bg));border-radius:14px;padding:16px 20px;margin:16px 0}
+.warn ul{margin:6px 0 0}
+ul{padding-left:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+.big{font-size:20px;font-weight:700;color:var(--kn)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+footer{font-size:13px;color:var(--mute);padding:24px 0 48px}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.f{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<a class="back" href="index.html">← Investment Newbie</a>
+<h1>RIM과 S-RIM<br>쉽게 이해하기</h1>
+<p class="lead">회사의 가치를 "내가 이미 가진 원금(자기자본)"과 "요구한 것보다 더 버는 만큼(초과이익)"으로 나눠서 보는 방법이에요. 건물 월세 비유로 시작해서 RIM, S-RIM 순서로 정리하고, 둘 다 삼성전자로 계산해 봅니다.</p>
+<nav class="toc">
+<a href="#start">0. 출발점: 건물 월세</a>
+<a href="#rim">1. RIM</a>
+<a href="#srim">2. S-RIM</a>
+<a href="#sum">3. 정리</a>
+</nav>
+<div class="stack">
+<div class="bar"><div class="e">초과이익의 가치</div><div class="b">자기자본<br>(장부가치)</div></div>
+<p>RIM이 보는 기업가치의 모양. 바닥은 장부에 이미 있는 돈이고, 그 위에 "요구수익률보다 더 버는 부분"의 가치가 얹혀요. ROE가 요구수익률보다 낮으면 윗부분은 마이너스가 되어 장부가치보다 싸집니다.</p>
+</div>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+
+<section id="start">
+<span class="tag">STEP 0</span>
+<h2>출발점: 건물 월세로 생각하기</h2>
+<p>매년 월세 1억 원이 영원히 나오는 건물이 있고, 나는 이 정도 건물이면 연 10%는 벌어야 한다고 생각한다고 해 볼게요. 이 건물에 낼 수 있는 값은 이렇습니다.</p>
+<div class="f">가치 = 월세 ÷ 요구수익률 = 1억 ÷ 10% = 10억<small>매년 같은 금액이 영원히 나오는 권리의 가치 (영구채 계산)</small></div>
+<p>그런데 월세는 "원금 × 수익률"로 바꿔 쓸 수 있어요.</p>
+<div class="f">가치 = 원금 × 수익률 ÷ 요구수익률</div>
+<p>회사로 바꾸면 원금은 <b>자기자본</b>, 수익률은 <b>ROE</b>, 월세는 <b>순이익</b>입니다. 양변을 원금으로 나누면 바로 이런 결론이 나와요.</p>
+<div class="f">가치 ÷ 원금 = ROE ÷ 요구수익률 → 적정 PBR = ROE ÷ 요구수익률</div>
+<ul>
+<li>ROE &gt; 요구수익률 → PBR &gt; 1 (원금보다 비싸게 쳐줌)</li>
+<li>ROE = 요구수익률 → PBR = 1 (원금만큼)</li>
+<li>ROE &lt; 요구수익률 → PBR &lt; 1 (원금보다 싸게 쳐줌)</li>
+</ul>
+<p class="key">"수익률이 요구수익률보다 높아야 원금 이상의 가치가 있다"는 건 특정 모델의 통찰이 아니라 가치 자체의 성질이에요. 어떤 식으로 써도 같은 결론이 나옵니다. RIM과 S-RIM은 이 생각을 계산하기 편한 모양으로 정리한 것이에요.</p>
+<p><b>ROE는 믿음일까?</b> 맞아요. 월세가 "얼마가 들어올 것이다"라는 믿음이라면, ROE는 "내 자기자본 대비 몇 %가 들어올 것이다"라는 믿음입니다. 어떤 가치평가든 미래에 대한 가정이 들어가니까, 믿음이 들어간다는 것 자체는 약점이 아니에요. 문제는 그 믿음을 <b>하나의 숫자로 영원히 고정하느냐</b>, <b>연도별로 다르게 넣을 수 있느냐</b>입니다. 이 차이가 RIM과 S-RIM을 가릅니다.</p>
+</section>
+
+<section id="rim">
+<span class="tag">STEP 1</span>
+<h2>RIM (Residual Income Model)</h2>
+<p>우리말로 잔여이익모델 또는 초과이익모델이에요. residual income은 순이익에서 주주가 요구하는 몫을 빼고 <b>남은 이익</b>을 뜻합니다.</p>
+
+<h3>① 초과이익이란</h3>
+<div class="f">초과이익 = 순이익 − 자기자본 × 요구수익률 = 자기자본 × (ROE − 요구수익률)</div>
+<p>주주가 연 10%를 요구하는데 회사가 ROE 15%를 낸다면, 해마다 자기자본의 5%만큼 초과이익이 생깁니다.</p>
+
+<h3>② RIM 공식: 연도별로 다른 값을 넣을 수 있다</h3>
+<div class="f">가치 = 현재 자기자본 + 1년차 초과이익의 현재가치 + 2년차 초과이익의 현재가치 + … + 이후 영구가치</div>
+<p>DCF처럼 해마다 다른 ROE를 넣을 수 있어요. "2027·2028년에는 특수 월세를 받고, 그 뒤로는 평범해진다" 같은 가정을 그대로 담을 수 있습니다.</p>
+
+<h3>③ 삼성전자 예시: 다단계 RIM</h3>
+<p>현재 BPS 10만 원, 요구수익률 10%로 둡니다. 계산을 단순하게 하려고 이익은 전부 배당해서 BPS가 그대로라고 가정할게요.</p>
+<div class="scroll"><table>
+<thead><tr><th>연도</th><th>가정 ROE</th><th>초과이익</th><th class="n">현재가치</th></tr></thead>
+<tbody>
+<tr><td>2027</td><td>50% (메모리 호황, 특수 월세)</td><td>10만 × 40% = 4만</td><td class="n">4만 ÷ 1.1 = 3.64만</td></tr>
+<tr><td>2028</td><td>30% (둔화)</td><td>10만 × 20% = 2만</td><td class="n">2만 ÷ 1.21 = 1.65만</td></tr>
+<tr><td>2029~</td><td>12% (평상시, 영원히)</td><td>매년 0.2만</td><td class="n">(0.2만 ÷ 10%) ÷ 1.21 = 1.65만</td></tr>
+<tr><td>바닥</td><td colspan="2">현재 BPS (장부에 이미 있는 돈)</td><td class="n">10만</td></tr>
+<tr class="sum"><td colspan="3">적정주가</td><td class="n">약 16.9만 원</td></tr>
+</tbody>
+</table></div>
+<p>16.9만 원 중 10만 원은 이미 장부에 있는 돈이에요. 믿음(미래 가정)에 기대는 부분은 6.9만 원뿐입니다. 아래 S-RIM에서 ROE 45%를 고정하면 45만 원, 평균 15%를 고정하면 15만 원이 나오는데, 다단계 RIM은 특수 월세 2년치는 반영하되 그게 영원하다고 믿지는 않아서 그 사이의 현실적인 값이 나와요.</p>
+
+<h3>④ 왜 순이익이 아니라 ROE로 표현할까</h3>
+<p>ROE × 자기자본 = 순이익이니까 둘은 같은 "월세"예요. 실제로 애널리스트들은 과거 ROE 통계로 이익을 정하지 않습니다. 아래쪽부터 쌓아 올려요.</p>
+<div class="f">DRAM·NAND 가격 × 출하량 → 매출 → 원가·마진 → 사업부 영업이익 → 순이익 → (나누기 자기자본) → ROE</div>
+<p>ROE는 예측의 <b>결과물</b>이에요. 그래도 RIM이 ROE로 쓰는 데는 이유가 있습니다.</p>
+<div class="grid2">
+<div class="box"><h4>비교하기 쉽다</h4><p>비율이라서 규모가 다른 회사끼리, 다른 시기끼리 나란히 놓고 볼 수 있어요. 삼성전자와 SK하이닉스는 자기자본 크기가 달라도 ROE는 바로 비교됩니다.</p></div>
+<div class="box"><h4>먼 미래를 가정하기 좋다</h4><p>경쟁자가 들어와 초과이익을 깎아 먹기 때문에, 장기적으로 ROE는 업종 평균 쪽으로 돌아가려 해요. "10년 뒤 순이익 몇 조"보다 "ROE 12%로 수렴"이 근거 대기 쉬운 가정입니다.</p></div>
+<div class="box"><h4>성장에는 돈이 든다</h4><p>이익을 쌓으면 자기자본이 커지고, 같은 ROE로도 다음 해 이익이 늘어요. 이익을 키우려면 자본을 더 넣어야 한다는 사실이 식에 들어 있어서, 성장의 비용을 빠뜨리지 않게 해 줍니다.</p></div>
+<div class="box"><h4>실전 조합</h4><p>가까운 몇 년은 애널리스트처럼 순이익을 직접 예측하고, 먼 미래는 ROE 수렴으로 가정합니다. 위 삼성전자 예시가 바로 이 구조예요.</p></div>
+</div>
+
+<h3>⑤ DCF, DDM과 비교</h3>
+<p>세 방식은 "월세"로 무엇을 세느냐가 다를 뿐, 가정을 일관되게 맞추면 이론적으로 같은 값이 나옵니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>방식</th><th>"월세"로 쓰는 것</th><th>재투자 처리</th><th>값이 주로 어디서 나오나</th></tr></thead>
+<tbody>
+<tr><td><b>DCF</b></td><td>잉여현금흐름(FCF) = 영업현금 − 설비투자</td><td>CAPEX를 직접 뺌</td><td>먼 미래의 잔존가치. 영구성장률·할인율을 조금만 바꿔도 크게 흔들림</td></tr>
+<tr><td><b>RIM</b></td><td>순이익 (회계이익)</td><td>자기자본 증가로 반영</td><td>현재 장부가치가 바닥을 받쳐서 상대적으로 덜 흔들림</td></tr>
+<tr><td><b>DDM</b></td><td>배당</td><td>배당하고 남은 돈은 따로 보지 않음</td><td>배당 정책에 크게 좌우됨</td></tr>
+</tbody>
+</table></div>
+<p class="note">DCF의 월세는 순이익이 아니라 FCF예요. 삼성전자처럼 공장에 매년 수십조를 쓰는 회사는 순이익과 FCF 차이가 큽니다. 건물로 치면 순이익은 "장부상 월세", FCF는 "수리비와 증축비를 다 내고 통장에 남는 돈"이에요.</p>
+</section>
+
+<section id="srim">
+<span class="tag">STEP 2</span>
+<h2>S-RIM</h2>
+<p>사경인 회계사가 『재무제표 모르면 주식투자 절대로 하지마라』에서 소개해 널리 알려진 방식으로, RIM을 개인투자자가 쓰기 쉽게 줄인 버전이에요. S가 무엇의 약자인지는 공식적으로 정해진 설명을 찾지 못했는데, 흔히 Simple(단순화)의 의미로 받아들여요. 핵심 단순화는 하나입니다. <b>ROE 하나를 정해서 계속 간다고 본다.</b></p>
+
+<h3>① 기본형: 초과이익이 영원히 지속된다고 가정</h3>
+<div class="f">기업가치 = 자기자본 + 자기자본 × (ROE − 요구수익률) ÷ 요구수익률</div>
+<p>이 식은 주당 식으로 깔끔하게 정리됩니다. 요구수익률을 k로 쓸게요.</p>
+<div class="steps">
+<div><b>주식 수로 나누기</b>기업가치 ÷ 주식 수 = 적정주가, 자기자본 ÷ 주식 수 = BPS. ROE와 k는 비율이라 그대로예요.<br>→ 적정주가 = BPS + BPS × (ROE − k) ÷ k</div>
+<div><b>BPS로 묶기</b>→ 적정주가 = BPS × [ 1 + (ROE − k) ÷ k ]</div>
+<div><b>괄호 안 정리</b>1을 k ÷ k로 바꿔 더하면 (k + ROE − k) ÷ k. +k와 −k가 지워져서 ROE ÷ k만 남아요.</div>
+</div>
+<div class="f">적정주가 = BPS × ROE ÷ k = EPS ÷ k<small>BPS × ROE = EPS(주당순이익). 결국 "매년 EPS를 영원히 버는 회사"의 가치이고, PER 1 ÷ k배(k = 10%면 10배)를 적용한 것과 같아요. 맨 앞의 "월세 ÷ 요구수익률"과 똑같은 식입니다.</small></div>
+<p><b>숫자로 확인</b> (BPS 10만, ROE 15%, k 10%)<br>긴 식: 10만 + 10만 × 5% ÷ 10% = 10만 + 5만 = 15만 원<br>짧은 식: 10만 × 15% ÷ 10% = 15만 원 → 같아요.</p>
+<p>ROE가 일정할 때는 짧은 식으로 충분해요. 긴 식은 가치를 "장부가치 + 초과이익의 가치"로 쪼개서 보여 준다는 점, 그리고 RIM처럼 연도별로 ROE를 바꿀 때 계산을 쪼갤 수 있다는 점에서 쓸모가 있습니다.</p>
+
+<h3>② 지속계수(w)를 넣은 형태: 초과이익이 점점 줄어든다고 가정</h3>
+<div class="f">기업가치 = 자기자본 + 초과이익 × w ÷ (1 + k − w)<small>초과이익 = 자기자본 × (ROE − k). w는 초과이익이 다음 해에 얼마나 남는지. 이 식은 +k와 −k가 지워지지 않아서 긴 형태 그대로 계산해요.</small></div>
+<ul>
+<li><b>w = 1</b>: 초과이익이 그대로 유지 → 낙관적 가격 (기본형과 같음)</li>
+<li><b>w = 0.9</b>: 매년 10%씩 줄어듦 → 적정가격</li>
+<li><b>w = 0.8</b>: 매년 20%씩 줄어듦 → 보수적(매수) 가격</li>
+</ul>
+<p>w는 ROE를 가변적으로 만들려는 장치지만, "매년 일정 비율로 줄어든다"는 한 가지 모양만 표현할 수 있어요. 급등했다가 급락하는 반도체 사이클을 담기에는 거칩니다.</p>
+
+<h3>③ 입력값 세 가지</h3>
+<div class="grid2">
+<div class="box"><h4>자기자본</h4><p>최근 분기 지배주주지분 자본총계. 주당으로 쓸 때는 BPS.</p></div>
+<div class="box"><h4>ROE</h4><p>최근 3년 추세나 컨센서스 전망치.</p></div>
+<div class="box"><h4>요구수익률</h4><p>보통 BBB- 회사채 5년물 금리. "이 정도 위험한 채권도 이만큼 주는데, 주식이면 최소 이 정도는 받아야 한다"는 논리예요.</p></div>
+<div class="box"><h4>주식 수</h4><p>보통주 + 우선주 − 자사주. 삼성전자는 자사주 매입·소각을 진행 중이라 최신 수치를 확인해야 해요.</p></div>
+</div>
+
+<h3>④ 삼성전자 예시</h3>
+<p><b>입력값</b>: iM증권은 2026년 7월 보고서에서 삼성전자의 FY26 예상 BPS를 약 10.3만 원, ROE를 49%로 추정했어요. 계산을 쉽게 하려고 BPS 10만 원, ROE 45%로 둡니다. 요구수익률은 2026년 11월 4일 고시 기준 국고채 3년물(약 3.71%)에 BBB- 스프레드(651bp)를 더한 약 10.2%를 반올림해 10%로 씁니다.</p>
+
+<p><b>(가) 올해 ROE 45%를 그대로 넣으면</b> (초과이익 = 10만 × 35% = 3.5만)</p>
+<div class="scroll"><table>
+<thead><tr><th>시나리오</th><th>계산</th><th class="n">적정주가</th></tr></thead>
+<tbody>
+<tr><td>w = 1</td><td>10만 × 45% ÷ 10%</td><td class="n"><b>45만 원</b></td></tr>
+<tr><td>w = 0.9</td><td>10만 + 3.5만 × 0.9 ÷ 0.2</td><td class="n"><b>약 25.8만 원</b></td></tr>
+<tr><td>w = 0.8</td><td>10만 + 3.5만 × 0.8 ÷ 0.3</td><td class="n"><b>약 19.3만 원</b></td></tr>
+</tbody>
+</table></div>
+
+<p><b>(나) 사이클을 감안해 평균 ROE 15%를 넣으면</b> (초과이익 = 10만 × 5% = 0.5만)</p>
+<div class="scroll"><table>
+<thead><tr><th>시나리오</th><th>계산</th><th class="n">적정주가</th></tr></thead>
+<tbody>
+<tr><td>w = 1</td><td>10만 × 15% ÷ 10%</td><td class="n"><b>15만 원</b></td></tr>
+<tr><td>w = 0.9</td><td>10만 + 0.5만 × 0.9 ÷ 0.2</td><td class="n"><b>약 12.3만 원</b></td></tr>
+<tr><td>w = 0.8</td><td>10만 + 0.5만 × 0.8 ÷ 0.3</td><td class="n"><b>약 11.3만 원</b></td></tr>
+</tbody>
+</table></div>
+<p class="key">같은 회사인데 ROE 가정 하나로 적정주가가 11만 원에서 45만 원까지 벌어져요. 사이클이 큰 삼성전자에서 S-RIM을 쓸 때 가장 중요한 포인트가 이것입니다.</p>
+
+<div class="warn"><b>삼성전자에 쓸 때 주의할 점</b>
+<ul>
+<li><b>ROE 45%는 메모리 사이클 정점의 숫자일 가능성이 커요.</b> 같은 보고서도 이 ROE가 지난 30년 최고점(FY00, 41%)을 넘는다고 봤어요. S-RIM은 ROE가 오래 유지된다는 가정 위에 서 있어서, 정점 ROE를 그대로 넣으면 과대평가되기 쉬워요. (가)와 (나)를 둘 다 해 보고 범위로 보세요.</li>
+<li><b>자기자본이 크게 바뀔 수 있어요.</b> 2026년 12월 초 삼성전자 100조 원 특별배당이 임박했다는 보도가 있었어요. 실제로 지급되면 BPS는 줄고 ROE는 올라가니까, 공시가 나오면 입력값을 다시 넣어야 합니다.</li>
+<li><b>S-RIM은 보수적인 방식이에요.</b> 성장 자체를 가치로 치지 않고 "지금 자본으로 지금 수준의 ROE"만 가정해서, 빠르게 성장하는 회사는 낮게 평가되는 경향이 있어요.</li>
+</ul></div>
+</section>
+
+<section id="sum">
+<span class="tag">STEP 3</span>
+<h2>정리: 언제 무엇을 쓸까</h2>
+<div class="grid2">
+<div class="box"><h4>S-RIM</h4><p>ROE 하나와 w 세 개로 빠르게 가격 범위를 잡을 때. 이익이 안정적인 회사에 잘 맞아요. 사이클 회사에는 정점 ROE와 평균 ROE를 둘 다 넣어 보세요.</p></div>
+<div class="box"><h4>다단계 RIM</h4><p>연도별로 ROE가 크게 달라질 때. 가까운 몇 년은 순이익 예측으로, 먼 미래는 ROE 수렴으로 넣어요. 삼성전자처럼 호황·불황이 뚜렷한 회사에 적합해요.</p></div>
+</div>
+<p class="key">삼성전자라면: S-RIM으로 범위를 잡고, 다단계 RIM이나 DCF로 연도별 시나리오를 넣어 비교한다.</p>
+</section>
+
+</div>
+</main>
+<footer class="band" style="padding-top:0"><div class="wrap">
+수치 출처: iM증권 삼성전자 보고서(2026.7.3, FY26E BPS·ROE), 금융투자협회 고시 수익률(2026.11.4, 국고채 3년·BBB- 스프레드). 예시의 BPS·ROE·요구수익률은 계산을 쉽게 하려고 반올림한 가정이에요. 2026년 12월 4일 작성. 투자 권유가 아닌 개인 공부 기록이에요.
+</div></footer>
+</body>
+</html>
