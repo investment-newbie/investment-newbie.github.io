@@ -61,6 +61,11 @@ table.gl td:first-child{width:30%;font-weight:700}
 .empty{margin:40px 0;padding:28px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
 .qa{padding:24px 0;border-bottom:1px solid var(--line)}
 .qa .q{font-weight:700;font-size:18px;margin-bottom:8px}
+.qa h4{font-size:17px;margin:22px 0 8px}
+.qa .src{margin-top:14px;font-size:14px;color:var(--mute)}
+.qa .src summary{cursor:pointer;font-weight:700}
+.qa .src a{color:var(--acc)}
+table.gl td:first-child{white-space:nowrap}
 .qa .q::before{content:"Q. ";color:var(--acc)}
 footer{color:var(--mute);font-size:13px;padding:32px 0 56px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -233,7 +238,33 @@ footer{color:var(--mute);font-size:13px;padding:32px 0 56px}
 <div class="panel" id="qa" role="tabpanel" aria-labelledby="t-qa" hidden>
 <h2 class="chap">Q&amp;A</h2>
 <div id="qa-list">
-<p class="empty">아직 질문이 없어요. 토모큐브에 대해 물어본 질문과 답을 여기에 모아 둘 거예요.</p>
+<article class="qa" id="q1"><div class="meta"><span class="no">Q1</span><span>2026-12-04</span></div><div class="q">Future HT(HT-X1 MAX) 개발은 언제 예정이었고, 지금은 어떻게 되고 있나?</div><p><b>한 줄 요약:</b> IR 당시(2024년 11월)에는 2025년 상반기 출시 예정이라고 했지만 두 번 미뤄졌어요. 2026년 11월에야 정식 공개하고 예약 주문을 받기 시작했고, 실제 출하는 <b>2027년 1분기</b> 예정이에요. 처음 계획보다 약 2년 늦어졌어요.</p>
+<h4>일정이 바뀐 과정</h4>
+<div class="tbl"><table class="gl"><thead><tr><th>시점</th><th>내용</th></tr></thead><tbody>
+<tr><td>2024년 10월</td><td>MAX에 앞서 고급형 <b>HT-X1 Plus</b> 출시. 시야 4배 확대, 공초점 형광 현미경과 결합(이탈리아 CrestOptics와 협업), AI 분석 소프트웨어 TomoAnalysis 2.0 동시 출시</td></tr>
+<tr><td>2024년 11월 (IR)</td><td>차세대 'Future HT'로 HT-X1 Max 소개. 해상도 124nm, 측정 높이 최대 500μm, 다중 광원 LED. 시제품은 준비됐고 2025년 상반기 출시 시점을 조율 중이라고 함</td></tr>
+<tr><td>2025년 9월</td><td>보급형 소형 모델 <b>HT-X1 mini</b> 출시. 플래그십 HT-X1급 성능을 작은 크기로 구현</td></tr>
+<tr><td>2026년 3월 31일</td><td>구완성 CFO가 키움증권 콥데이에서 글로벌 제약사 계약에 따른 테스트 때문에 MAX 출시가 조금 늦어졌지만 2026년 안에 시판하겠다고 설명. 예상 가격 약 5억 원(Plus 약 4억, mini 약 1억)</td></tr>
+<tr><td>2026년 11월 11일</td><td><b>HT-X1 MAX 정식 공개, 예약 주문 시작.</b> 출하는 2027년 1분기 예정. 2026년 안에 시판한다던 일정이 다시 밀림</td></tr>
+<tr><td>2026년 11월</td><td>미국 존스홉킨스대 미세생리시스템센터와 기술 실증 업무협약(11월 2일). 미국·유럽·아시아 연구자 대상 온라인 설명회(11월 17일)</td></tr>
+</tbody></table></div>
+<h4>HT-X1 MAX가 할 수 있는 것 (2026년 11월 공개 기준)</h4>
+<ul>
+<li>측정 높이 최대 500μm. 기존 HT-X1(150μm)보다 훨씬 두껍고 큰 오가노이드의 내부까지 3D로 촬영</li>
+<li>염색·고정·투명화 없이 살아 있는 오가노이드를 배양 상태 그대로 반복 촬영해 약물 투여 전후 변화 비교</li>
+<li>오가노이드 내부 세포층 변화, 속이 빈 공간(내강) 부피 같은 세부 구조 측정</li>
+<li>96-well 플레이트 자동 촬영. 웰당 한 지점 기준 한 판에 약 30분</li>
+<li>촬영한 시료를 다시 염색이나 유전자 분석 등 후속 실험에 사용 가능</li>
+<li>새 분석 소프트웨어 <b>TomoAnalysis 3.0</b>: AI로 오가노이드와 내부 구조를 구분해 크기·형태·부피를 자동 정량화하고 여러 웰·시점 데이터를 한 번에 보고서로 정리</li>
+<li>타깃 고객: 오가노이드 기반 신약 개발·스크리닝을 하는 제약·바이오 기업, CRO, CDMO, 연구기관</li>
+</ul>
+<h4>투자 관점에서 볼 점</h4>
+<ul>
+<li><b>일정 지연:</b> 2025년 상반기 → 2026년 내 → 2027년 1분기 출하로 두 번 밀렸어요. 회사가 밝힌 지연 이유는 글로벌 제약사와의 계약에 따른 테스트예요.</li>
+<li><b>실적 부담:</b> 2026년 3분기 매출은 약 23억 원으로 직전 분기(약 50억 원)보다 줄었고, 3분기 누적 영업손실은 약 43억 원이에요. 그래서 MAX를 앞세운 해외 고객 확보가 더 중요해졌다는 보도가 나왔어요.</li>
+<li><b>제품군 완성:</b> MAX가 나오면 mini(보급형) – X1 – Plus(고급형) – MAX(오가노이드 플래그십)로 가격대별 제품 라인업이 갖춰져요.</li>
+<li><b>매출 반영 시점:</b> 출하가 2027년 1분기라 MAX 매출은 빨라야 2027년부터 잡힐 것으로 보여요.</li>
+</ul><details class="src"><summary>출처</summary><ul><li><a href="https://view.asiae.co.kr/en/article/2026111108243356936" target="_blank" rel="noopener">아시아경제 (2026.11.11) HT-X1 MAX 공개</a></li><li><a href="https://www.finance-scope.com/article/view/scp202603310020" target="_blank" rel="noopener">파이낸스스코프 (2026.04.01) 키움증권 콥데이</a></li><li><a href="https://news.mtn.co.kr/article/2026111615560069173" target="_blank" rel="noopener">MTN (2026.11.16) 신제품·해외 실증</a></li><li><a href="https://www.biospectator.com/news/view/23224" target="_blank" rel="noopener">바이오스펙테이터 HT-X1 Plus 출시</a></li><li><a href="https://m.dailypharm.com/user/news/2119" target="_blank" rel="noopener">데일리팜 HT-X1 mini 출시</a></li></ul></details></article>
 </div>
 </div>
 <footer>회사 발표 내용을 요약한 개인 공부 기록이에요. 수치와 비교 우위는 회사 주장 기준이고, 투자 권유가 아니에요.</footer>
