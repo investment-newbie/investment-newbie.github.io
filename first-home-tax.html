@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>생애최초 주택 취득세 감면</title>
+<meta name="claude:search" content="생애최초 주택 구입 취득세 감면(지방세특례제한법 제36조의3) 정리 페이지. 감면 요건, 200만원 한도, 3개월 전입과 3년 거주 추징 조건, 경매 낙찰 주택 적용, 예시 원룸 원룸 예시, 계획별(바로 매도·임대·2년 거주·3년 거주) 비교, 취득가를 넣으면 감면액을 계산하는 계산기.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#121517,#eef1f2);--mute:light-dark(#5b6369,#9ba5ab);--line:light-dark(#e3e7e9,#2a3236);--card:light-dark(#f5f7f8,#181d20);--acc:light-dark(#a1286a,#f06bb0);--warn:light-dark(#fdecef,#3a1a24);--ok:light-dark(#0b7a4a,#4cd58f);--no:light-dark(#b42318,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+a.back{color:var(--mute);text-decoration:none;font-size:14px}
+h1{font:800 clamp(34px,6vw,52px)/1.05 "Sofia Sans Condensed","IBM Plex Sans KR",sans-serif;margin:14px 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}
+h2{font:800 26px/1.1 "Sofia Sans Condensed","IBM Plex Sans KR",sans-serif;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+p{margin:0 0 10px}
+.must{background:var(--warn);border-left:5px solid var(--acc);padding:12px 14px;border-radius:8px;margin:18px 0;font-size:15px}
+.must b{color:var(--acc)}
+.tbl{overflow-x:auto;margin:8px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:600;border-top:2px solid var(--ink)}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}.mid{color:var(--acc);font-weight:600}
+ol,ul{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.calc{background:var(--card);border-radius:12px;padding:16px;margin:10px 0}
+.calc label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.calc input[type=text]{flex:1 1 200px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 17px "IBM Plex Sans KR",sans-serif;text-align:right}
+.calc input:focus-visible{outline:2px solid var(--acc)}
+.calc .unit{color:var(--mute)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.out{margin-top:14px}
+.out .big{font:800 34px/1 "Sofia Sans Condensed","IBM Plex Sans KR",sans-serif;color:var(--acc)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:2px}
+.foot{margin-top:32px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.foot a{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Investment Newbie</a>
+<h1>생애최초 주택 취득세 감면</h1>
+<p class="lead">태어나서 처음 집을 사면 취득세를 최대 200만 원까지 깎아 주는 제도. 경매 낙찰 원룸에 적용해 본 정리예요. 2026년 12월 기준.</p>
+
+<div class="must"><b>핵심 한 줄.</b> 예시 원룸은 취득세 본세 약 115만 원이 전액 감면돼요. 대신 <b>3개월 안에 전입하고 3년 동안 직접 살아야</b> 하고, 그 전에 팔거나 세를 주면 감면받은 세금을 다시 내야 해요.</div>
+
+<h2>1. 누가 받을 수 있나</h2>
+<div class="tbl"><table>
+<tr><th style="width:30%">요건</th><th>내용</th></tr>
+<tr><td>생애최초</td><td>본인과 배우자가 <b>평생 한 번도 주택을 가진 적이 없어야</b> 함. 예전에 집을 가졌다가 판 적이 있어도 안 됨. 시골 땅 위 건물처럼 '주택의 부속토지'만 가진 것도 주택으로 봄</td></tr>
+<tr><td>집값</td><td>취득가액 <b>12억 원 이하</b></td></tr>
+<tr><td>사는 방식</td><td>돈을 내고 사는 <b>유상취득</b>. 상속·증여는 대상 아님. 경매도 유상취득이라 대상으로 알려져 있지만 신청 전 구청 세무과에 확인</td></tr>
+<tr><td>소득·면적</td><td>제한 없음</td></tr>
+<tr><td>기한</td><td>2028년 말 취득분까지 (2025년에 연장)</td></tr>
+</table></div>
+
+<h2>2. 얼마나 깎아 주나</h2>
+<ul>
+<li>산출된 취득세가 <b>200만 원 이하면 전액 면제</b>, 200만 원을 넘으면 <b>200만 원을 빼 줌</b>. 세율을 낮춰 주는 게 아니라 금액을 빼 주는 방식</li>
+<li>소형주택(전용 60㎡ 이하, 수도권 취득가 6억 이하의 다가구·연립·다세대·도시형생활주택)과 인구감소지역 주택은 한도 <b>300만 원</b></li>
+<li>2026년 지방세제 개편안: 40세 미만 청년 한도 300만 원, 주거용 오피스텔도 대상 추가 <span class="tag">국회 심의 필요</span></li>
+<li>평생 <b>한 번만</b> 받을 수 있어요</li>
+</ul>
+<div class="must"><b>감면을 안 받아도 기회는 사라져요.</b> '생애최초'는 감면을 받았는지가 아니라 <b>주택을 가진 적이 있는지</b>로 판단해요. 예시 원룸을 사는 순간 주택 소유 이력이 생기니, 감면을 신청하지 않았더라도 다음 집은 생애최초가 아니에요. 아껴 둘 수 없으니 받을 수 있으면 받는 게 이득이에요.<br>예외: 2026년 개편안에 아파트가 아닌 소형주택이나 소형 오피스텔을 가졌다가 처분하면 처음 1회에 한해 다시 감면해 주는 내용이 있어요 <span class="tag">국회 심의 필요</span>. 예시 원룸은 등기부상 '원룸형아파트'라 여기에 들어가는지 확인이 필요해요.</div>
+
+<h2>3. 감면 계산기</h2>
+<div class="calc">
+<label for="price">취득가액 (낙찰가)</label>
+<div class="row"><input id="price" type="text" inputmode="numeric" value="114,560,000"><span class="unit">원</span></div>
+<label class="chk"><input id="small" type="checkbox"> 소형주택·인구감소지역·청년 우대 (한도 300만 원)</label>
+<div class="out" id="out"></div>
+</div>
+<p style="font-size:14px;color:var(--mute)">주택 기본세율로 계산해요(6억 이하 1%, 6억~9억 1~3% 구간, 9억 초과 3%). 다주택 중과, 85㎡ 초과 농어촌특별세는 넣지 않았어요. 지방교육세가 함께 감면되는지는 구청에 확인하세요.</p>
+
+<h2>4. 예시 원룸에 넣어 보면</h2>
+<div class="tbl"><table>
+<tr><th>항목</th><th class="n">금액</th></tr>
+<tr><td>낙찰가 (최저가 기준)</td><td class="n">114,560,000원</td></tr>
+<tr><td>취득세 본세 1%</td><td class="n">1,145,600원</td></tr>
+<tr><td>생애최초 감면 (한도 200만)</td><td class="n">−1,145,600원</td></tr>
+<tr><td>지방교육세 0.1%</td><td class="n">114,560원 <span class="tag">구청 확인</span></td></tr>
+<tr class="sum"><td>아끼는 돈</td><td class="n">약 115만 원</td></tr>
+</table></div>
+
+<h2>5. 감면받은 세금을 다시 내야 하는 경우</h2>
+<ol>
+<li>취득일부터 <b>3개월 안에 전입신고를 하고 실제로 살기 시작하지 않은</b> 경우</li>
+<li>취득일부터 <b>3개월 안에 1가구 1주택이 되지 않은</b> 경우</li>
+<li>실제로 산 기간이 <b>3년이 안 된 상태에서 팔거나, 증여하거나, 세를 주는 등</b> 다른 용도로 쓴 경우</li>
+</ol>
+
+<h2>6. 계획별로 비교하면</h2>
+<div class="tbl"><table>
+<tr><th>계획</th><th>생애최초 감면</th><th>양도세</th></tr>
+<tr><td>매매사업자로 바로 팔기</td><td class="no">불가 (직접 안 삶)</td><td>사업소득(종합소득세)</td></tr>
+<tr><td>6,000/48로 세 놓기</td><td class="no">추징 (임대)</td><td>나중에 팔 때 따로 계산</td></tr>
+<tr><td>2년 살고 팔기</td><td class="mid">추징 (약 115만 원)</td><td class="ok">1세대 1주택 비과세</td></tr>
+<tr><td>3년 이상 살고 팔기</td><td class="ok">유지</td><td class="ok">1세대 1주택 비과세</td></tr>
+</table></div>
+<p>양도세 비과세는 2년 거주면 되지만, 취득세 감면까지 지키려면 3년을 살아야 해요. 2년만 살아도 추징액은 약 115만 원이라 큰 손해는 아니에요. 다만 평생 한 번뿐인 감면이라, 나중에 더 비싼 집을 살 때 쓰는 게 나을 수도 있어요.</p>
+
+<h2>7. 신청 방법</h2>
+<ol>
+<li>잔금을 내고 <b>60일 안에</b> 취득세를 신고할 때 <b>감면 신청서</b>를 함께 냄. 따로 신청하는 창구는 없음</li>
+<li>준비 서류: 지방세 감면신청서, 가족관계증명서(상세), 주민등록등본</li>
+<li>셀프 등기라면 관할 구청 세무과에 취득세 신고할 때 "생애최초 감면 신청"이라고 먼저 말하기. 빈칸으로 두면 감면 없이 계산됨</li>
+<li>취득 후 3개월 안에 전입신고</li>
+</ol>
+
+<h2>8. 예시 원룸에서 따로 확인할 것</h2>
+<ul>
+<li><b>민간임대주택 부기등기</b>: 낙찰자가 임대 의무를 이어받으면 직접 살 수 없어서 이 감면도 못 받음. 관할 구청 주택과 확인</li>
+<li><b>경매 취득도 감면 대상인지</b>: 관할 구청 세무과 확인</li>
+<li><b>본인 무주택 이력</b>: 예전에 주택이나 주택 부속토지를 가진 적이 없는지</li>
+</ul>
+
+<p class="foot">일반적인 기준을 정리한 개인 공부 기록이에요. 세무 상담이 아니에요. 실제 신고 전에는 관할 구청 세무과나 세무사에게 확인하세요. 근거: 지방세특례제한법 제36조의3, 행정안전부 2026년 지방세제 개편안(2026.8.26 발표).</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function rate(p){
+  if(p<=6e8) return 0.01;
+  if(p<=9e8) return (p/1e8*2/3-3)/100;
+  return 0.03;
+}
+function calc(){
+  const raw=$('price').value.replace(/[^0-9]/g,'');
+  const p=Number(raw)||0;
+  const out=$('out');
+  if(!p){out.innerHTML='<p>취득가액을 숫자로 넣어 주세요.</p>';return;}
+  if(p>12e8){out.innerHTML='<p class="no">12억 원을 넘으면 생애최초 감면 대상이 아니에요.</p>';return;}
+  const r=rate(p), tax=p*r, cap=$('small').checked?3e6:2e6, cut=Math.min(tax,cap), edu=tax*0.1;
+  out.innerHTML=
+   '<div class="tbl"><table>'+
+   '<tr><td>취득세 본세 ('+(r*100).toFixed(2).replace(/\.?0+$/,'')+'%)</td><td class="n">'+won(tax)+'</td></tr>'+
+   '<tr><td>생애최초 감면 (한도 '+(cap/1e4)+'만)</td><td class="n">−'+won(cut)+'</td></tr>'+
+   '<tr><td>감면 후 취득세 본세</td><td class="n">'+won(tax-cut)+'</td></tr>'+
+   '<tr><td>지방교육세 (참고)</td><td class="n">'+won(edu)+'</td></tr>'+
+   '</table></div><div>아끼는 돈 <span class="big">'+won(cut)+'</span></div>';
+}
+$('price').addEventListener('input',e=>{
+  const d=e.target.value.replace(/[^0-9]/g,'');
+  e.target.value=d?Number(d).toLocaleString('ko-KR'):'';
+  calc();
+});
+$('small').addEventListener('change',calc);
+calc();
+}
+</script>
+</body>
+</html>
