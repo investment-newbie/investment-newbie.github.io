@@ -13,7 +13,7 @@
    PICTURE the shelves themselves, coloured by section
    COLOUR white ground, ink, teal for books, vermilion for valuations
    TYPE Sofia Sans Condensed 800 + IBM Plex Sans KR */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#121517,#eef1f2);--mute:light-dark(#5b6369,#9ba5ab);--line:light-dark(#e3e7e9,#2a3236);--card:light-dark(#f5f7f8,#181d20);--book:light-dark(#0b7a80,#3cc3c9);--val:#ff4a1c;--kn:light-dark(#5b45d6,#a493ff);--ent:light-dark(#1d5fd1,#6ea2ff);--cur:light-dark(#b45309,#f5a524)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#121517,#eef1f2);--mute:light-dark(#5b6369,#9ba5ab);--line:light-dark(#e3e7e9,#2a3236);--card:light-dark(#f5f7f8,#181d20);--book:light-dark(#0b7a80,#3cc3c9);--val:#ff4a1c;--kn:light-dark(#5b45d6,#a493ff);--ent:light-dark(#1d5fd1,#6ea2ff);--cur:light-dark(#b45309,#f5a524);--re:light-dark(#a1286a,#f06bb0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all}
@@ -59,6 +59,7 @@ section.dragging{outline:2px dashed var(--mute);outline-offset:8px;border-radius
   <a href="#knowledge"><i style="background:var(--kn)"></i>KNOWLEDGE</a>
   <a href="#companies"><i style="background:var(--ent)"></i>COMPANIES</a>
   <a href="#curiosity"><i style="background:var(--cur)"></i>CURIOSITY</a>
+  <a href="#realestate"><i style="background:var(--re)"></i>REAL ESTATE</a>
 </nav>
 <div class="tools"><span>카드나 섹션 제목 왼쪽 ⠿를 끌어서 순서를 바꿀 수 있어요. 순서는 이 브라우저에 저장돼요.</span></div>
 
@@ -249,6 +250,25 @@ section.dragging{outline:2px dashed var(--mute);outline-offset:8px;border-radius
       <small>투자 심리 · 주식 예시</small>
       <p>같은 가격인데 왜 다르게 행동할까. '의존'의 진짜 뜻, 경로는 점인가 방향인가, 보유효과와 처분효과, 대응법.</p>
       <em style="color:var(--cur)">읽기 →</em>
+    </a>
+  </div>
+</section>
+
+<section id="realestate">
+  <h2><span class="grip" title="끌어서 섹션 순서 바꾸기">⠿</span>REAL ESTATE <span style="background:var(--re)"></span></h2>
+  <p class="desc">부동산</p>
+  <div class="grid">
+    <a class="card" href="auction-calendar.html" style="border-color:var(--re)">
+      <b>낙찰부터 신고까지, 8개월</b>
+      <small>경매 낙찰 모의 일정 · 2026.12.15 낙찰 가정</small>
+      <p>매각허가결정, 잔금과 소유권 취득, 등기, 명도, 수리, 매도, 매매차익 예정신고까지 월별 달력. 날짜마다 나가는 비용과 세금 기한.</p>
+      <em style="color:var(--re)">열기 →</em>
+    </a>
+    <a class="card" href="auction-checklist.html" style="border-color:var(--re)">
+      <b>경매 입찰 준비물 체크리스트</b>
+      <small>본인·대리·공동 입찰 · 낙찰 직후 할 일</small>
+      <p>전날 점검, 가방에 넣을 것, 법원 현장 순서, 낙찰되면 바로 할 일. 체크하면 진행률이 표시돼요.</p>
+      <em style="color:var(--re)">열기 →</em>
     </a>
   </div>
 </section>

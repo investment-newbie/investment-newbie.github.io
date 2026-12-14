@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경매 입찰 준비물 체크리스트</title>
+<meta name="claude:search" content="법원 부동산 경매 입찰에 필요한 준비물과 사전 점검, 법원 현장 절차, 낙찰 직후 할 일을 체크박스로 하나씩 표시하는 체크리스트 페이지. 본인 입찰, 대리 입찰, 공동 입찰별 서류를 나눠 보여 주고 진행률이 표시된다. 경매 준비물 목록, 입찰 체크리스트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#121517,#eef1f2);--mute:light-dark(#5b6369,#9ba5ab);--line:light-dark(#e3e7e9,#2a3236);--card:light-dark(#f5f7f8,#181d20);--acc:light-dark(#a1286a,#f06bb0);--warn:light-dark(#fdecef,#3a1a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+a.back{color:var(--mute);text-decoration:none;font-size:14px}
+h1{font:800 clamp(34px,6vw,52px)/1.05 "Sofia Sans Condensed","IBM Plex Sans KR",sans-serif;margin:14px 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meter{flex:1 1 200px;height:12px;background:var(--card);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.bar b{font-size:15px}
+.bar button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.bar button:focus-visible{outline:2px solid var(--acc)}
+.must{background:var(--warn);border-left:5px solid var(--acc);padding:12px 14px;border-radius:8px;margin:18px 0 6px;font-size:15px}
+.must b{color:var(--acc)}
+</style>
+<a class="back" href="index.html">← Investment Newbie</a>
+<h1>경매 입찰 준비물 체크리스트</h1>
+<p class="lead">전날 준비부터 낙찰 직후 할 일까지 순서대로 체크해요. 체크 상태는 이 브라우저에 저장돼요.</p>
+<div class="bar"><div class="meter"><i id="fill"></i></div><b id="count">0 / 0</b><button id="reset" type="button">처음부터</button></div>
+<div class="must"><b>이것 세 가지만 빠지면 입찰을 못 해요.</b> 신분증, 도장, 입찰보증금(수표). 대리 입찰이면 본인 인감이 찍힌 위임장과 인감증명서까지.</div>
+
+<style>
+section{margin-top:28px}
+h2{font:800 26px/1.1 "Sofia Sans Condensed","IBM Plex Sans KR",sans-serif;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 small{font:600 14px "IBM Plex Sans KR",sans-serif;color:var(--mute)}
+.when{color:var(--mute);font-size:14px;margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+li{border-bottom:1px solid var(--line)}
+label{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:11px 2px;cursor:pointer;align-items:start}
+input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc);cursor:pointer}
+label b{display:block;font-weight:600}
+label span{display:block;color:var(--mute);font-size:14px}
+li.done b{text-decoration:line-through;color:var(--mute)}
+li.key b::after{content:"필수";margin-left:8px;font-size:12px;font-weight:600;color:#fff;background:var(--acc);padding:1px 7px;border-radius:999px;vertical-align:2px}
+</style>
+<div id="list"></div>
+
+<style>
+.foot{margin-top:32px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<p class="foot">일반적인 법원 경매 기준이에요. 입찰 마감 시각, 보증금 비율(재매각 사건은 20~30%), 필요 서류는 법원과 사건마다 다를 수 있으니 매각물건명세서와 해당 법원 공지를 꼭 확인하세요.</p>
+</div>
+
+<script>
+{
+const S=[
+['전날까지','D-7 ~ D-1',[
+['진행 여부 확인','대법원 법원경매정보에서 변경·연기·취하가 없는지 전날 밤과 당일 아침 두 번 확인',1],
+['매각물건명세서 최종 확인','인수되는 권리, 대항력 있는 임차인, 특별매각조건(보증금 20~30% 등)',1],
+['등기부등본 새로 발급','말소기준권리 이후 새로 생긴 권리가 없는지',0],
+['전입세대열람','주민센터에서 경매 사건 출력물을 들고 가면 열람 가능. 누가 전입돼 있는지 확인',0],
+['미납 관리비 확인','관리사무소에 금액과 기간 문의. 공용부분은 낙찰자가 떠안을 수 있음',0],
+['현장 방문(임장)','우편물, 계량기, 점유 흔적, 주변 시세와 급매가 확인',0],
+['경락잔금대출 상담','대출 가능 금액과 금리, 중도상환수수료 면제 조건을 미리 확인',0],
+['입찰가 확정','최저가 이상인지, 0을 하나 더 붙이지 않았는지 숫자로 적어 두기',1],
+['보증금 수표 발급','최저매각가격의 10%(재매각은 20~30%). 은행 자기앞수표 1장이 편함',1],
+['법원 위치·입찰 마감 시각 확인','보통 오전 10시 시작, 11시 10분~20분 무렵 마감. 법원마다 다름',0],
+['매매사업자 등록 여부 결정','잔금 전까지만 등록하면 됨',0]
+]],
+['가방에 넣을 것','본인이 직접 입찰할 때',[
+['신분증','주민등록증, 운전면허증, 여권 중 하나',1],
+['도장','막도장도 가능. 인감도장일 필요 없음',1],
+['입찰보증금 수표','봉투에 넣기 전에 금액이 최저가의 10% 이상인지 다시 확인',1],
+['사건번호·물건번호 메모','물건번호가 있는 사건은 물건번호를 꼭 적어야 함',1],
+['미리 써 둔 입찰표(선택)','입찰표는 법원에 비치돼 있음. 법원경매정보에서 내려받아 미리 써 가도 됨',0],
+['볼펜','정정하면 무효가 될 수 있어 여분 용지와 함께 차분히',0]
+]],
+['대리 입찰이면','다른 사람이 대신 들어갈 때 추가',[
+['위임장','입찰표 뒷면 양식. 본인 인감도장으로 날인',1],
+['본인 인감증명서','발급 3개월 이내',1],
+['대리인 신분증','',1],
+['대리인 도장','',1]
+]],
+['공동 입찰이면','두 사람 이상이 함께 낙찰받을 때 추가',[
+['공동입찰신고서·공동입찰자목록','지분 비율을 적음. 법원에 양식 있음',1],
+['참석하지 않는 사람의 위임장·인감증명서','불참자 인감도장 날인, 인감증명서 3개월 이내',1]
+]],
+['법원에서','입찰 당일',[
+['입찰 법정 게시판에서 사건 진행 확인','당일 취하·변경 공고가 붙을 수 있음',0],
+['입찰표 작성','사건번호, 물건번호, 입찰가격, 보증금액, 이름과 주소. 가격을 고쳐 쓰지 말고 새 용지 사용',1],
+['보증금 봉투 날인','수표를 넣고 봉투에 도장',1],
+['입찰봉투 제출 후 수취증 받기','입찰자용 수취증은 패찰 시 보증금을 돌려받을 때 필요',1],
+['개찰 지켜보기','최고가매수신고인 발표. 2등이면 차순위매수신고 여부 판단',0],
+['패찰: 수취증 내고 보증금 반환','그 자리에서 돌려받음',0],
+['낙찰: 보증금 영수증 받기','이후 절차에 필요하니 잘 보관',0]
+]],
+['낙찰되면 바로','당일 ~ 1주일',[
+['사건기록 열람','이해관계인으로 열람 가능. 임차인 연락처, 배당요구 내역 확인',0],
+['점유자 접촉','현장 방문, 연락 또는 내용증명. 이사 시기와 조건 협의 시작',0],
+['대출 신청','은행 2~3곳 비교 후 확정. 잔금일에 맞춰 실행 일정 잡기',0],
+['법무사 견적 2~3곳','등기 비용, 말소 비용, 인도명령 신청 대행 포함 여부',0],
+['매각허가결정 확인','약 7일 뒤. 이후 7일 항고기간 지나면 확정',0],
+['잔금일에 인도명령·점유이전금지가처분 같이 준비','인도명령은 잔금 후 6개월 이내',0]
+]]
+];
+const KEY='auction_check_v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+document.getElementById('list').innerHTML=S.map(([t,w,items],si)=>`<section><h2>${t}<small>${items.length}개</small></h2><p class="when">${w}</p><ul>${items.map(([b,s,k],ii)=>{const id=`c${si}_${ii}`;return `<li class="${k?'key':''}${st[id]?' done':''}"><label><input type="checkbox" id="${id}"${st[id]?' checked':''}><span><b>${b}</b>${s?`<span>${s}</span>`:''}</span></label></li>`}).join('')}</ul></section>`).join('');
+const all=()=>[...document.querySelectorAll('#list input')];
+const upd=()=>{const a=all(),n=a.filter(x=>x.checked).length;document.getElementById('count').textContent=`${n} / ${a.length}`;document.getElementById('fill').style.width=(a.length?n/a.length*100:0)+'%'};
+document.getElementById('list').addEventListener('change',e=>{const x=e.target;if(!x.matches('input'))return;st[x.id]=x.checked;x.closest('li').classList.toggle('done',x.checked);save();upd()});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();all().forEach(x=>{x.checked=false;x.closest('li').classList.remove('done')});upd()});
+upd();
+}
+</script>
+</body>
+</html>
