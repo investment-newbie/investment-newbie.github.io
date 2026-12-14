@@ -32,7 +32,7 @@ nav div{display:flex;gap:4px;max-width:1240px;margin:0 auto}
 nav a{color:var(--bg);text-decoration:none;padding:12px 10px;font-size:14px;white-space:nowrap}
 nav a:hover,nav a:focus-visible{color:var(--a)}
 </style>
-<nav><div class="scroll"><a href="index.html">← Investment Newbie</a><a href="#sum">요약</a><a href="#story">이야기</a><a href="#num">숫자</a><a href="#seg">사업부</a><a href="#bs">재무구조</a><a href="#stock">주가 변수</a><a href="#val">가치평가</a><a href="#check">체크리스트</a><a href="#qa">Q&amp;A</a></div></nav>
+<nav><div class="scroll"><a href="index.html">← Investment Newbie</a><a href="#sum">요약</a><a href="#story">이야기</a><a href="#num">숫자</a><a href="#seg">사업부</a><a href="#bs">재무구조</a><a href="#inv">재고·무형자산</a><a href="#stock">주가 변수</a><a href="#val">가치평가</a><a href="#check">체크리스트</a><a href="#qa">Q&amp;A</a></div></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
@@ -137,7 +137,7 @@ nav a:hover,nav a:focus-visible{color:var(--a)}
   <div>
    <h3>2026년 1~3분기 사업부별</h3>
    <div class="bars" id="segbars"></div>
-   <p class="sm mute">영업이익 합계 113억 = 안전 52억 + 소방 78억 − 연결조정 18억(인수 무형자산 상각·내부거래 등).</p>
+   <p class="sm mute">영업이익 합계 113억 = 안전 52억 + 소방 78억 − 연결조정 18억(인수 때 잡은 고객관계·기술가치 상각비와 정확히 같은 금액).</p>
    <p>산업안전부문은 매출 +15.8%, 영업이익 +6.9%(전년 동기 대비)로 꾸준하지만, 이익률은 18.9% → 17.5%로 조금 낮아졌습니다. 신제품·R&D 비용(2025년 14억, 매출 대비 2.5%)이 늘어난 영향입니다. 계절성이 커서 방한용품이 팔리는 4분기 매출이 가장 큽니다.</p>
   </div>
   <div>
@@ -180,6 +180,52 @@ nav a:hover,nav a:focus-visible{color:var(--a)}
    <h3>현금 창출력은 빚을 갚을 만한가</h3>
    <p>2026년 1~3분기 영업현금흐름 94억원, 이자 지급 14억원입니다. 이 속도면 연간 100억원 안팎의 영업현금이 가능하고, 배당(연 약 40억)을 내고도 2~3년이면 순차입을 크게 줄일 수 있습니다. 다만 2027년 11월부터 2회차 CB 투자자가 조기상환(풋)을 청구할 수 있어, 그 전에 주가가 전환가 위에 있느냐가 현금 계획을 좌우합니다.</p>
    <p class="sm mute">지배기업은 SPC 차입에 연대보증을 서 금융보증부채 6억원을 잡았습니다. 지분 0%인 에스티브라보제일차도 실질 지배로 연결됩니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.ia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.ia table{font-size:15px}
+@media(max-width:860px){.ia{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="inv"><div class="w">
+ <h2>재고와 무형자산: 재고는 매출보다 빨리 늘고, 인수 상각비는 2030년까지 연 24억</h2>
+ <div class="ia">
+  <div>
+   <h3>재고자산 (억원, 기말 기준)</h3>
+   <div class="scroll"><table><thead><tr><th>시점</th><th class="r">연결 합계</th><th class="r">산업안전</th><th class="r">소방</th></tr></thead><tbody>
+    <tr><td>2023년 말</td><td class="r n">57.5</td><td class="r n">57.5</td><td class="r n">–</td></tr>
+    <tr><td>2024년 말</td><td class="r n">96.0</td><td class="r n">96.0</td><td class="r n">–</td></tr>
+    <tr><td>2025년 9월 말</td><td class="r n">183.2</td><td class="r n">121.2</td><td class="r n">62.0</td></tr>
+    <tr><td>2025년 말</td><td class="r n">163.3</td><td class="r n">106.3</td><td class="r n">57.0</td></tr>
+    <tr><td>2026년 3월 말</td><td class="r n">192.4</td><td class="r n">128.4</td><td class="r n">64.0</td></tr>
+    <tr><td>2026년 6월 말</td><td class="r n">232.5</td><td class="r n">140.6</td><td class="r n">91.9</td></tr>
+    <tr><td><b>2026년 9월 말</b></td><td class="r n"><b>270.8</b></td><td class="r n"><b>170.0</b></td><td class="r n"><b>100.8</b></td></tr>
+   </tbody></table></div>
+   <p class="sm mute">산업안전은 지배기업 별도 재고, 소방은 연결에서 별도를 뺀 값. 평가충당금 차감 후.</p>
+   <p><b>산업안전:</b> 1년 전(25.9월 말)보다 재고가 40% 늘었는데 1~3분기 매출은 16% 늘었습니다. 4분기 방한용품을 앞두고 쌓는 계절 재고지만, 증가 속도가 매출보다 빠릅니다. 제품 평가충당금도 2024년 말 1.3억 → 2025년 말 5.3억 → 2026년 9월 말 9.7억으로 커져, 안 팔리는 재고가 늘고 있다는 신호일 수 있습니다. 4분기에 이 재고가 팔려 줄어드는지가 관건입니다.</p>
+   <p><b>소방:</b> 1년 새 62억 → 101억(+63%). 제품 41억, 원재료 33억, 미착품 12억, 재공품 8억입니다. 납품 대기 물량이 쌓인 것이라면 4분기 매출에 긍정적이고, 아니라면 운전자본 부담입니다.</p>
+   <p><b>현금 영향:</b> 1~3분기 재고가 107억 늘었지만 매입채무가 73억 → 143억으로 함께 늘어 영업현금흐름은 +94억을 지켰습니다. 아직 대금을 치르지 않은 매입이 재고 부담을 받쳐 주고 있는 셈이라, 4분기에 재고가 팔리지 않으면 현금 부담이 커집니다.</p>
+  </div>
+  <div>
+   <h3>이익을 깎는 인수 무형자산 (억원)</h3>
+   <div class="scroll"><table><thead><tr><th>항목</th><th class="r">취득가</th><th class="r">상각기간</th><th class="r">연 상각비</th><th class="r">26.9월말 잔액</th><th>상각 끝</th></tr></thead><tbody>
+    <tr><td>고객관계</td><td class="r n">68.2</td><td class="r n">5년</td><td class="r n">13.6</td><td class="r n">50.0</td><td>2030.5</td></tr>
+    <tr><td>기술가치</td><td class="r n">96.3</td><td class="r n">9년</td><td class="r n">10.7</td><td class="r n">77.5</td><td>2034.5</td></tr>
+    <tr><td><b>합계</b></td><td class="r n"><b>164.6</b></td><td></td><td class="r n"><b>24.3</b></td><td class="r n"><b>127.6</b></td><td></td></tr>
+    <tr><td>영업권</td><td class="r n">256.0</td><td class="r n">상각 안 함</td><td class="r n">0</td><td class="r n">256.0</td><td>매년 손상검사</td></tr>
+   </tbody></table></div>
+   <p>2026년 1~3분기 상각비는 고객관계 10.2억 + 기술가치 7.6억 = 17.8억으로, 사업부 실적표의 연결조정(−17.8억)과 똑같습니다. 즉 장부상 영업이익과 두 회사 실력 사이의 차이는 전부 이 상각비입니다. 2030년 5월까지는 연 24억, 그 뒤 2034년까지는 연 11억씩 영업이익이 깎이고, 현금은 나가지 않습니다. 2025년에는 7개월분 19.2억이 반영됐습니다.</p>
+   <p><b>영업권 256억</b>은 상각하지 않지만, 한주케미칼 실적이 꺾이면 손상차손으로 한 번에 비용 처리될 수 있습니다(2025년 손상검사: 할인율 13.61%, 영구성장률 0%, 손상 없음). 자본 434억의 59%입니다.</p>
+   <h3>영업이익 아래에서 깎이는 것 (2026년 1~3분기)</h3>
+   <div class="scroll"><table><thead><tr><th>항목</th><th class="r">억원</th><th>성격</th></tr></thead><tbody>
+    <tr><td>이자비용 (차입금·CB)</td><td class="r n">−22.1</td><td>실제 지급 이자 13.9억 + CB 상환할증 등 비현금 이자</td></tr>
+    <tr><td>리스 이자</td><td class="r n">−1.6</td><td>물류창고 등 임차</td></tr>
+    <tr><td>금융 수수료</td><td class="r n">−2.5</td><td>차입·CB 관련</td></tr>
+    <tr><td>CB 파생상품 평가 (순)</td><td class="r n">+7.9</td><td>주가에 따라 매 분기 이익·손실이 바뀜</td></tr>
+   </tbody></table></div>
+   <p class="sm mute">출처: 2025 사업보고서·2026 3분기보고서 주석(무형자산, 재고자산, 금융손익, 영업부문). 산업안전 재고는 지배기업 별도 재무제표 기준.</p>
   </div>
  </div>
 </div></section>
@@ -329,7 +375,7 @@ nav a:hover,nav a:focus-visible{color:var(--a)}
   <p class="sm mute">출처: 블랙야크아이앤씨 2025년 1분기·반기·사업보고서 주석(사업결합, 특수관계자, 이사회 활동).</p>
  </div></details>
  <details open><summary>Q. 2024년 본업 83억 + 한주케미칼 92억 = 175억인데, 2026년엔 왜 그만큼 안 나오나요?</summary><div class="a">
-  <p><b>두 회사를 합친 실력은 이미 175억 근처입니다.</b> 다만 인수 회계 때문에 장부상 영업이익이 매년 약 25~33억원 깎이고, 한주케미칼 매출은 아직 2024년 수준으로 돌아오지 못했습니다.</p>
+  <p><b>두 회사를 합친 실력은 이미 175억 근처입니다.</b> 다만 인수 회계 때문에 장부상 영업이익이 매년 약 24억원 깎이고, 한주케미칼 매출은 아직 2024년 수준으로 돌아오지 못했습니다.</p>
   <h3>1. 장부에 그대로 안 찍히는 이유</h3>
   <div class="scroll"><table><thead><tr><th>2026년 1~3분기 (억원)</th><th class="r">영업이익</th></tr></thead><tbody>
    <tr><td>산업안전(본업)</td><td class="r n">52.3</td></tr>
@@ -338,10 +384,10 @@ nav a:hover,nav a:focus-visible{color:var(--a)}
    <tr><td>연결조정</td><td class="r n">−17.8</td></tr>
    <tr><td><b>장부상 영업이익</b></td><td class="r n"><b>112.9</b></td></tr>
   </tbody></table></div>
-  <p>연결조정은 대부분 인수 때 자산으로 잡은 고객관계(68억)·기술가치(96억)를 매년 나눠 비용으로 떨어내는 상각비입니다(연간 약 33억, 현금 유출 없음). 사업부 합계 130.7억을 4/3배 하면 약 174억원입니다. 장부상 175억을 맞추려면 4분기에 62억원이 필요하지만, 상각 전 기준이면 사업부 합계 44억원이면 됩니다.</p>
+  <p>연결조정은 대부분 인수 때 자산으로 잡은 고객관계(68억)·기술가치(96억)를 매년 나눠 비용으로 떨어내는 상각비입니다(1~3분기 17.8억, 연간 약 24억, 현금 유출 없음). 사업부 합계 130.7억을 4/3배 하면 약 174억원입니다. 장부상 175억을 맞추려면 4분기에 62억원이 필요하지만, 상각 전 기준이면 사업부 합계 44억원이면 됩니다.</p>
   <div class="scroll"><table><thead><tr><th>4분기 시나리오 (추정)</th><th class="r">산업안전</th><th class="r">소방</th><th class="r">조정</th><th class="r">연간 장부</th><th class="r">상각 전</th></tr></thead><tbody>
-   <tr><td>보수 (작년처럼 소방 부진)</td><td class="r n">35</td><td class="r n">5</td><td class="r n">−7</td><td class="r n">146</td><td class="r n">약 170</td></tr>
-   <tr><td>중간</td><td class="r n">40</td><td class="r n">20</td><td class="r n">−7</td><td class="r n">166</td><td class="r n">약 190</td></tr>
+   <tr><td>보수 (작년처럼 소방 부진)</td><td class="r n">35</td><td class="r n">5</td><td class="r n">−6</td><td class="r n">147</td><td class="r n">약 170</td></tr>
+   <tr><td>중간</td><td class="r n">40</td><td class="r n">20</td><td class="r n">−6</td><td class="r n">167</td><td class="r n">약 190</td></tr>
    <tr><td>좋음</td><td class="r n">45</td><td class="r n">30</td><td class="r n">−6</td><td class="r n">182</td><td class="r n">약 205</td></tr>
   </tbody></table></div>
   <h3>2. 한주케미칼: 2024년은 좋은 해였나</h3>
@@ -365,8 +411,15 @@ nav a:hover,nav a:focus-visible{color:var(--a)}
    <tr><td>영업이익률</td><td class="r n">19.4%</td><td class="r n">18.9%</td><td class="r n">17.5%</td></tr>
   </tbody></table></div>
   <p>연간으로는 2024년 매출 377억·영업이익 83억, 2025년 409억·86억이고, 2026년은 4분기 추정을 넣으면 약 450억·90~95억입니다. 매출은 2년 새 29% 늘었고 안전복 비중이 27% → 30%로 커졌지만, 이익은 16%만 늘어 이익률이 19.4% → 17.5%로 내려왔습니다. 연구개발비가 5.7억(2024) → 14.5억(2025)으로 늘었고, 상장사 비용과 중고가 브랜드 웍스원 확대도 영향을 준 것으로 보입니다(추정). 방한용품 철인 4분기가 연간 이익의 40%(2024년 38억, 2025년 37억)를 내므로, 올해 4분기 40억 안팎이면 2024년의 83억을 넘깁니다.</p>
-  <p><b>정리:</b> 상각 전 기준으로는 2026년에 175억 이상이 가능하고, 장부는 인수 회계 때문에 25~33억 낮게 찍힙니다. 한주케미칼은 이익은 회복, 매출은 아직이며 반도체 증설 물량이 공사 진행에 따라 실제로 늘어나는지를 분기마다 확인해야 합니다. 2026년 4분기 소방부문 영업이익이 20억 이상이면 “작년 4분기는 일시적”, 한 자릿수면 “고객 일정에 따라 들쭉날쭉한 사업” 쪽에 무게가 실립니다.</p>
+  <p><b>정리:</b> 상각 전 기준으로는 2026년에 175억 이상이 가능하고, 장부는 인수 회계 때문에 연 24억 안팎 낮게 찍힙니다. 한주케미칼은 이익은 회복, 매출은 아직이며 반도체 증설 물량이 공사 진행에 따라 실제로 늘어나는지를 분기마다 확인해야 합니다. 2026년 4분기 소방부문 영업이익이 20억 이상이면 “작년 4분기는 일시적”, 한 자릿수면 “고객 일정에 따라 들쭉날쭉한 사업” 쪽에 무게가 실립니다.</p>
   <p class="sm mute">출처: 블랙야크아이앤씨 2024·2025 사업보고서, 2024~2026 분기·반기보고서, 한주케미칼 2025 감사보고서. 4분기 시나리오와 “(추정)” 표시는 분석자의 판단입니다.</p>
+ </div></details>
+ <details open><summary>Q. 소방설비 매출은 공장 공사가 끝나야 잡히나요?</summary><div class="a">
+  <p><b>아닙니다.</b> 회사 설명대로 안전용품과 소방설비는 공장 착공부터 준공까지 공사 진행 단계에 따라 순차적으로 매출이 생깁니다. 회계상으로는 공사 진행률로 나눠 잡는 방식이 아니라, 단계마다 설비를 납품(인도)할 때 매출로 잡습니다. 한주케미칼 감사보고서에서도 매출 전액이 “한 시점에 이행”으로 분류돼 있습니다.</p>
+  <p><b>그래서 의미하는 것:</b> 삼성전자·SK하이닉스 증설 공사가 진행 중이라면 그 물량은 이미 매출에 들어오고 있어야 합니다. 2026년 소방 매출(1~3분기 296억)이 2024년(411억)에 못 미치는 걸 “완공 때까지의 시차”로 설명할 수는 없습니다. 남는 설명은 두 가지입니다(추정).</p>
+  <p>① 지금 공사 단계의 납품 물량이 2023~2024년 대형 팹 때보다 아직 작다. ② 납품이 큰 고객 한 곳(1~3분기 169억)에 몰려 있고 다른 현장 물량은 비어 있다.</p>
+  <p>4분기 소방 매출로 먼저 확인할 수 있습니다. 115억원 안팎이면 연간으로 2024년 수준을 회복한 것이고, 증설 물량이 숫자로 들어오고 있다고 볼 수 있습니다. 소방 재고가 1년 새 62억 → 101억으로 늘어난 것이 납품 대기 물량이라면 긍정적인 신호입니다.</p>
+  <p class="sm mute">처음 답변에서 “완공 직전에 매출이 몰린다”고 잘못 설명했다가 바로잡은 내용입니다.</p>
  </div></details>
 </div></section>
 
