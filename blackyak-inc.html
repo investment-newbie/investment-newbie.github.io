@@ -32,7 +32,7 @@ nav div{display:flex;gap:4px;max-width:1240px;margin:0 auto}
 nav a{color:var(--bg);text-decoration:none;padding:12px 10px;font-size:14px;white-space:nowrap}
 nav a:hover,nav a:focus-visible{color:var(--a)}
 </style>
-<nav><div class="scroll"><a href="index.html">← Investment Newbie</a><a href="#sum">요약</a><a href="#story">이야기</a><a href="#num">숫자</a><a href="#seg">사업부</a><a href="#bs">재무구조</a><a href="#inv">재고·무형자산</a><a href="#stock">주가 변수</a><a href="#val">가치평가</a><a href="#check">체크리스트</a><a href="#qa">Q&amp;A</a></div></nav>
+<nav><div class="scroll"><a href="index.html">← Investment Newbie</a><a href="#sum">요약</a><a href="#story">이야기</a><a href="#num">숫자</a><a href="#seg">사업부</a><a href="#bs">재무구조</a><a href="#inv">재고·무형자산</a><a href="#lead">재고·대출 추이</a><a href="#stock">주가 변수</a><a href="#val">가치평가</a><a href="#check">체크리스트</a><a href="#qa">Q&amp;A</a></div></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
@@ -228,6 +228,48 @@ nav a:hover,nav a:focus-visible{color:var(--a)}
    <p class="sm mute">출처: 2025 사업보고서·2026 3분기보고서 주석(무형자산, 재고자산, 금융손익, 영업부문). 산업안전 재고는 지배기업 별도 재무제표 기준.</p>
   </div>
  </div>
+</div></section>
+
+<style>
+.ld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.ld .fig{border:1px solid var(--line)}
+.ld table{font-size:14.5px}.ld td.b{font-weight:700}
+.rbox{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.rbox div{border-top:3px solid var(--ink);padding-top:6px;min-width:120px}.rbox b{font-size:24px;display:block}.rbox span{font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.ld{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lead"><div class="w">
+ <h2>재고는 다음 분기 매출을 예고할까, 그리고 빚은 어떻게 바뀌었나</h2>
+ <div class="ld">
+  <div>
+   <h3>분기 매출 vs 직전 분기말 재고 (억원)</h3>
+   <div class="fig">
+    <div class="leg"><span><i style="background:var(--s)"></i>산업안전 매출</span><span><i style="background:var(--a)"></i>소방 매출</span><span><i style="background:var(--ink);height:3px"></i>직전 분기말 재고(위쪽 선)</span></div>
+    <svg id="cInv" height="400" role="img" aria-label="분기 매출과 한 분기 앞선 재고"></svg>
+    <p class="sm mute" style="margin:4px 0 0">선은 한 분기 앞당겨 그렸습니다. 예: 26.3Q 자리의 선 = 26.2Q 말 재고 232.5억. 맨 오른쪽 26.4Q(E)는 26.3Q 말 재고 270.8억이 예고하는 분기(아직 미발표).</p>
+   </div>
+   <div class="rbox">
+    <div><b class="n">0.72</b><span>연결 전체 상관계수 (n=7)</span></div>
+    <div><b class="n">0.08</b><span>한주 편입 뒤만 (n=5)</span></div>
+    <div><b class="n">0.30 / 0.14</b><span>산업안전 / 소방 따로</span></div>
+   </div>
+   <p><b>재고가 매출을 예고한다는 근거는 약합니다.</b> 연결 기준 0.72는 2025년 2분기에 한주케미칼이 들어오며 재고와 매출이 함께 한 번에 뛴 효과가 대부분입니다. 편입 뒤만 보면 0.08로 거의 관계가 없고, 사업부별로 나눠도 0.30·0.14로 약합니다. 실제로 26.2Q 말 재고가 직전 분기보다 20% 늘었지만, 26.3Q 매출은 249억 → 179억으로 오히려 28% 줄었습니다.</p>
+   <p><b>그래도 4분기는 기대할 근거가 있습니다.</b> 26.3Q 말 재고 270.8억(산업안전 170억, 소방 101억)은 사상 최대입니다. 산업안전은 해마다 3분기 말에 방한용품을 쌓고 4분기에 파는 계절 패턴이 뚜렷하고(25.3Q 말 121억 → 25.4Q 매출 150억), 소방 재고의 원재료·미착품 증가는 납품 준비 물량일 수 있습니다. 반대로 4분기 뒤에도 재고가 줄지 않으면 안 팔린 재고 부담이 됩니다.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>분기말 재고</th><th class="r">산업안전</th><th class="r">소방</th><th class="r">연결</th><th>다음 분기 매출</th></tr></thead><tbody id="tInv"></tbody></table></div>
+  </div>
+  <div>
+   <h3>차입금·전환사채 추이 (액면, 억원)</h3>
+   <div class="fig">
+    <div class="leg" id="lgDebt"></div>
+    <svg id="cDebt" height="330" role="img" aria-label="분기별 차입금과 전환사채"></svg>
+    <p class="sm mute" style="margin:4px 0 0">막대 위 숫자는 차입+CB 합계, 점선은 현금+단기 금융상품.</p>
+   </div>
+   <p><b>인수 직후 694억까지 불었다가 1년 만에 400억으로.</b> 2025년 5월 인수 때 연 10% 안팎의 브릿지 대출 250억(지인제이차 150억, 에스티브라보제일차 100억)을 급히 끌어왔고, 한주케미칼 안의 현금·감자 대금으로 몇 달 만에 갚았습니다. 남은 인수금융 250억(연 6.0%)은 2026년 2분기에 신규 장기대출 100억(연 5.8%)과 2회차 CB 150억(표면 0%, 만기보장 3%)으로 갈아탔습니다.</p>
+   <p><b>이자 부담은 줄었지만 “분기 4억 감소”는 아직 아닙니다.</b> 대출 가중평균 금리는 7.5% → 5.0%로 내려왔고, 계약 금리로 계산한 연간 이자 부담은 2025년 말 약 24억 → 2026년 9월 말 약 19억입니다(분기 약 1.3억 감소). 손익계산서 이자비용은 26.2Q 4.4억으로 뚝 떨어졌지만 26.3Q에 9.7억으로 돌아왔습니다. CB는 현금 이자가 거의 없는 대신 만기보장수익률만큼 장부상 이자가 쌓이기 때문입니다.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">차입처별 내역 (억원)</h3>
+ <div class="scroll"><table><thead><tr><th>차입처</th><th>금리</th><th>만기</th><th class="r">25.6</th><th class="r">25.9</th><th class="r">25.12</th><th class="r">26.3</th><th class="r">26.6</th><th class="r">26.9</th></tr></thead><tbody id="tDebt"></tbody></table></div>
+ <p class="sm mute">출처: 2025 반기·3분기·사업보고서, 2026 1분기·반기·3분기보고서 차입금·전환사채 주석. 50억 인수금융은 보고서에 따라 블루코너캐피탈·리딩투자증권으로 다르게 적혀 있습니다. 2024년 말 차입금 0, 2025년 3월 말은 스팩이 발행했던 구 CB 29.7억뿐(6월 전액 주식 전환). 연간 이자 부담은 기말 잔액×계약금리 + CB 만기보장수익률(SPC CB 7.5%, 2회차 3%)로 계산한 추정치.</p>
 </div></section>
 
 <style>
@@ -438,20 +480,26 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 const ok=v=>(v/100).toFixed(v%100&&Math.abs(v)<1000?1:0);
 const fmt=v=>{const x=Math.round(v/10)/10;return (Math.abs(x)>=100?Math.round(x):x).toLocaleString('ko-KR')};
 function bars(svg,labels,series,opt={}){
- const W=svg.clientWidth||300,H=+svg.getAttribute('height'),pt=opt.line?96:22,pl=4,pr=4;
+ const W=svg.clientWidth||300,H=+svg.getAttribute('height'),pt=opt.pt||(opt.line?96:22),pl=4,pr=4;
  const tot=labels.map((_,i)=>series.reduce((s,se)=>s+Math.max(0,se.v[i]),0));
  const neg=labels.map((_,i)=>series.reduce((s,se)=>s+Math.min(0,se.v[i]),0));
- const mx=Math.max(...tot,1),mn=Math.min(...neg,0),rg=mx-mn||1;const pb=mn<0?40:24;
+ const mx=Math.max(...tot,...(opt.sline||[]),1),mn=Math.min(...neg,0),rg=mx-mn||1;const pb=mn<0?40:24;
  const y=v=>pt+(mx-v)/rg*(H-pt-pb);const bw=(W-pl-pr)/labels.length;let o='';
  labels.forEach((l,i)=>{let up=0,dn=0;const x=pl+i*bw+bw*.16,w=bw*.68;
   series.forEach(se=>{const v=se.v[i];if(!v)return;if(v>0){const h=y(up)-y(up+v);o+=`<rect x="${x}" y="${y(up+v)}" width="${w}" height="${h}" fill="${se.c}"/>`;if(series.length>1&&h>=15&&series.some(t=>t!==se&&t.v[i]))o+=`<text x="${x+w/2}" y="${y(up+v)+h/2+4}" text-anchor="middle" font-size="${bw<34?10:11.5}" fill="#fff" font-weight="700" class="n">${fmt(v)}</text>`;up+=v}else{o+=`<rect x="${x}" y="${y(dn)}" width="${w}" height="${y(dn+v)-y(dn)}" fill="${css('--neg')}"/>`;dn+=v}});
   const val=up+dn,ty=val>=0?y(up)-5:y(dn)+14;
-  if(opt.lab!==false)o+=`<text x="${x+w/2}" y="${ty}" text-anchor="middle" font-size="${bw<34?10.5:12.5}" fill="var(--ink)" class="n">${fmt(val)}</text>`;
+  if(opt.lab!==false&&val)o+=`<text x="${x+w/2}" y="${ty}" text-anchor="middle" font-size="${bw<34?10.5:12.5}" fill="var(--ink)" class="n">${fmt(val)}</text>`;
   o+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle" font-size="${bw<40?10.5:12}" fill="var(--mute)">${l}</text>`});
  o+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
  if(opt.line){const L=opt.line,lm=Math.max(...L)*1.05;const ly=v=>14+(1-v/lm)*(pt-40);
   o+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${L.map((v,i)=>`${pl+i*bw+bw/2},${ly(v)}`).join(' ')}"/>`;
   L.forEach((v,i)=>{o+=`<circle cx="${pl+i*bw+bw/2}" cy="${ly(v)}" r="3.5" fill="var(--ink)"/>`;if(i%2==0||i==L.length-1)o+=`<text x="${pl+i*bw+bw/2}" y="${ly(v)-8}" text-anchor="middle" font-size="11" fill="var(--ink)">${v.toFixed(0)}%</text>`})}
+ if(opt.rline){const L=opt.rline,lo=Math.min(...L),hi=Math.max(...L),ry=v=>22+(1-(v-lo)/(hi-lo))*(pt-60);
+  o+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${L.map((v,i)=>`${pl+i*bw+bw/2},${ry(v)}`).join(' ')}"/>`;
+  L.forEach((v,i)=>{o+=`<circle cx="${pl+i*bw+bw/2}" cy="${ry(v)}" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><text x="${pl+i*bw+bw/2}" y="${ry(v)-9}" text-anchor="middle" font-size="11" fill="var(--ink)" font-weight="700" class="n">${v}</text>`});
+  }
+ if(opt.sline){const L=opt.sline;o+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" points="${L.map((v,i)=>`${pl+i*bw+bw/2},${y(v)}`).join(' ')}"/>`;
+  L.forEach((v,i)=>{o+=`<circle cx="${pl+i*bw+bw/2}" cy="${y(v)}" r="3.5" fill="var(--ink)"/>`})}
  svg.innerHTML=o}
 const hero=document.getElementById('hero');
 const margin=qOP.map((v,i)=>v/(qS[i]+qF[i])*100);
@@ -510,6 +558,44 @@ $('sc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  [...$('sc').children].forEach((x,i)=>x.setAttribute('aria-pressed',i==cur));calc()});
 ['iP','iG','iM','iW','iC'].forEach(id=>$(id).addEventListener('input',()=>{if(id!='iP'&&id!='iC'){cur=-1;[...$('sc').children].forEach(x=>x.setAttribute('aria-pressed','false'))}calc()}));
 calc();
+
+const IQ=['25.1Q','25.2Q','25.3Q','25.4Q','26.1Q','26.2Q','26.3Q','26.4Q(E)'];
+const iS=[6936,11575,7323,15044,7524,13627,8754,0],iF=[0,2643,8566,5171,9168,11250,9156,0];
+const invPrev=[96.0,103.7,187.1,183.2,163.3,192.4,232.5,270.8];
+const cInv=$('cInv');
+function drawInv(){bars(cInv,IQ,[{v:iS,c:css('--s')},{v:iF,c:css('--a')}],{rline:invPrev,pt:130})}
+const INV=[['24.4Q 말',96.0,0,96.0,'25.1Q 69억'],['25.1Q 말',103.7,0,103.7,'25.2Q 142억'],['25.2Q 말',121.4,65.7,187.1,'25.3Q 159억'],['25.3Q 말',121.2,62.0,183.2,'25.4Q 202억'],['25.4Q 말',106.3,57.0,163.3,'26.1Q 167억'],['26.1Q 말',128.4,64.0,192.4,'26.2Q 249억'],['26.2Q 말',140.6,91.9,232.5,'26.3Q 179억'],['26.3Q 말',170.0,100.8,270.8,'26.4Q ?']];
+$('tInv').innerHTML=INV.map(r=>`<tr><td>${r[0]}</td><td class="r n">${r[1].toFixed(1)}</td><td class="r n">${r[2]?r[2].toFixed(1):'–'}</td><td class="r n"><b>${r[3].toFixed(1)}</b></td><td>${r[4]}</td></tr>`).join('');
+const DQ=['24.4Q','25.1Q','25.2Q','25.3Q','25.4Q','26.1Q','26.2Q','26.3Q'];
+const DS=[['단기 은행',[0,0,8370,6000,7360,3000,8300,7000],'#7fb3c6'],['브릿지 ~10%',[0,0,25000,5000,0,0,0,0],'#c2185b'],['인수금융 6.0%',[0,0,25000,25000,25000,25000,0,0],'#1f6f8b'],['신규 장기 5.8%',[0,0,0,0,0,0,10000,10000],'#2e9b8f'],['스팩 구 CB',[0,2974,0,0,0,0,0,0],'#9aa9b0'],['SPC CB',[0,0,11000,8000,8000,8000,8000,8000],'#0b3a4d'],['2회차 CB',[0,0,0,0,0,0,15000,15000],'#ff2e7e']];
+$('lgDebt').innerHTML=DS.map(d=>`<span><i style="background:${d[2]}"></i>${d[0]}</span>`).join('')+'<span><i style="background:var(--ink);height:3px"></i>현금+단기금융</span>';
+const cashL=[8650,25930,49250,18350,16440,12240,17020,21150];
+const cDebt=$('cDebt');
+function drawDebt(){bars(cDebt,DQ,DS.map(d=>({v:d[1],c:d[2]})),{sline:cashL,pt:30})}
+const DT=[
+['지인제이차㈜ (브릿지)','10.0%','25.7',[150,0,0,0,0,0]],
+['에스티브라보제일차 (브릿지)','9.9%','25.10',[100,50,0,0,0,0]],
+['에큐온캐피탈','6.0%','28.5',[100,100,100,100,0,0]],
+['미래에셋캐피탈','6.0%','28.5',[100,100,100,100,0,0]],
+['블루코너캐피탈','6.0%','28.5',[50,50,50,50,0,0]],
+['하나은행 (장기)','5.8%','28.4',[0,0,0,0,50,50]],
+['산업은행캐피탈','5.8%','28.4',[0,0,0,0,50,50]],
+['기업은행','3.40→3.89%','27.4',[30,30,30,30,30,30]],
+['기업은행','4.42%','26.3',[30,30,30,0,0,0]],
+['하나은행 (단기)','3.40~4.23%','27.4',[0,0,0,0,40,20]],
+['신한은행','4.30~5.83%','27.4~9',[18,0,0,0,13,20]],
+['산업은행·국민은행 (한주 기존)','5.4~6.5%','~26.7',[5.7,0,13.6,0,0,0]],
+['대출 소계','','',[583.7,360,323.6,280,183,170],1],
+['가중평균 금리','','',['7.45%','6.19%','5.61%','5.72%','5.06%','5.02%'],1],
+['SPC 1회차 CB','실효 7.5%','30.5',[110,80,80,80,80,80]],
+['2회차 CB','실효 3.0%','29.5',[0,0,0,0,150,150]],
+['차입+CB 합계','','',[693.7,440,403.6,360,413,400],1],
+['현금+단기 금융상품','','',[492.5,183.5,164.4,122.4,170.2,211.5]],
+['순차입금','','',[201.2,256.5,239.2,237.6,242.8,188.5],1],
+['연간 이자 부담 (추정)','','',[52,28,24,22,20,19]],
+['분기 이자비용 (손익계산서)','','',[7.7,8.0,9.1,9.4,4.4,9.7]]];
+$('tDebt').innerHTML=DT.map(r=>`<tr><td${r[4]?' class="b"':''}>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>${r[3].map(v=>`<td class="r n${r[4]?' b':''}">${v===0?'–':v}</td>`).join('')}</tr>`).join('');
+const ro2=new ResizeObserver(()=>{drawInv();drawDebt()});ro2.observe(cInv);ro2.observe(cDebt);
 }
 </script>
 </body>
