@@ -32,7 +32,7 @@ nav div{display:flex;gap:4px;max-width:1240px;margin:0 auto}
 nav a{color:var(--bg);text-decoration:none;padding:12px 10px;font-size:14px;white-space:nowrap}
 nav a:hover,nav a:focus-visible{color:var(--a)}
 </style>
-<nav><div class="scroll"><a href="index.html">← Investment Newbie</a><a href="#sum">요약</a><a href="#story">이야기</a><a href="#num">숫자</a><a href="#seg">사업부</a><a href="#bs">재무구조</a><a href="#stock">주가 변수</a><a href="#val">가치평가</a><a href="#check">체크리스트</a></div></nav>
+<nav><div class="scroll"><a href="index.html">← Investment Newbie</a><a href="#sum">요약</a><a href="#story">이야기</a><a href="#num">숫자</a><a href="#seg">사업부</a><a href="#bs">재무구조</a><a href="#stock">주가 변수</a><a href="#val">가치평가</a><a href="#check">체크리스트</a><a href="#qa">Q&amp;A</a></div></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
@@ -61,7 +61,7 @@ nav a:hover,nav a:focus-visible{color:var(--a)}
  </div>
  <div class="fig">
   <div class="leg"><span><i style="background:var(--s)"></i>산업안전(안전화·안전복)</span><span><i style="background:var(--a)"></i>소방(한주케미칼)</span><span><i style="background:var(--ink);height:3px"></i>영업이익률</span></div>
-  <svg id="hero" height="320" role="img" aria-label="분기별 사업부 매출과 영업이익률"></svg>
+  <svg id="hero" height="380" role="img" aria-label="분기별 사업부 매출과 영업이익률"></svg>
   <p class="sm mute" style="margin:4px 0 0">분기 매출(억원). 2024년은 별도, 2025년부터 연결. 한주케미칼은 2025년 6월부터 반영.</p>
  </div>
 </div></section>
@@ -262,6 +262,35 @@ nav a:hover,nav a:focus-visible{color:var(--a)}
  <p class="sm mute" style="margin-top:24px">출처: 블랙야크아이앤씨 사업보고서(2024·2025), 반기보고서(2025.6·2026.6), 분기보고서(2025.3·2025.9·2026.3·2026.9). 주가는 2026년 10월 23일 공개 시세. 투자 권유가 아니며, 가치평가는 가정에 따라 크게 달라집니다.</p>
 </div></section>
 
+<style>
+.qa details{border-top:1px solid var(--line);padding:14px 0}
+.qa summary{cursor:pointer;font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center}
+.qa summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.qa .a{padding-top:6px}.qa .a p{margin:.5em 0;font-size:15.5px}
+.qa table{max-width:640px;margin:10px 0}
+</style>
+<section class="band" id="qa"><div class="w qa">
+ <h2>Q&amp;A</h2>
+ <details open><summary>Q. 매출액 차트의 분홍색(빨간색) 부분은 뭔가요?</summary><div class="a">
+  <p>분홍색은 <b>소방부문, 즉 2025년 5월에 인수한 한주케미칼의 매출</b>이고, 파란색은 원래 본업인 <b>산업안전부문(안전화·안전복·안전용품)</b> 매출입니다. 막대 위 숫자는 합계, 막대 안 숫자는 각 부문 매출입니다.</p>
+  <p>한주케미칼은 2025년 6월부터 연결실적에 들어와 25.2분기부터 분홍색이 생깁니다(25.2분기는 6월 한 달분). 파란색은 여름용품·방한용품이 팔리는 2·4분기에 높고, 분홍색은 반도체 팹·데이터센터 공사 일정에 따라 움직이며 2026년 들어 분기 90~110억원 수준으로 커졌습니다.</p>
+ </div></details>
+ <details open><summary>Q. 2026년 2분기 영업이익(58.7억)은 왜 갑자기 높았나요?</summary><div class="a">
+  <p>일회성 이익이 아니라 <b>소방부문의 최고 분기와 산업안전부문의 여름 성수기가 겹쳤는데, 판관비는 그대로</b>였기 때문입니다.</p>
+  <div class="scroll"><table><thead><tr><th>억원</th><th class="r">26.1Q</th><th class="r">26.2Q</th><th class="r">26.3Q</th></tr></thead><tbody>
+   <tr><td>산업안전 매출 / 영업이익</td><td class="r n">75 / 14</td><td class="r n"><b>136 / 27</b></td><td class="r n">88 / 11</td></tr>
+   <tr><td>소방 매출 / 영업이익</td><td class="r n">92 / 20</td><td class="r n"><b>113 / 35</b></td><td class="r n">92 / 23</td></tr>
+   <tr><td>소방 영업이익률</td><td class="r n">22%</td><td class="r n"><b>31%</b></td><td class="r n">25%</td></tr>
+   <tr><td>판관비</td><td class="r n">37</td><td class="r n"><b>35</b></td><td class="r n">37</td></tr>
+   <tr><td>연결 영업이익</td><td class="r n">26</td><td class="r n"><b>59</b></td><td class="r n">28</td></tr>
+  </tbody></table></div>
+  <p><b>1. 소방 최고 분기.</b> FK-5-1-12 설비 매출이 86억원(1분기 68억, 3분기 66억)으로 가장 많았습니다. 최대 고객(고객B) 매출이 상반기에만 110억원, 3분기는 59억원이라 큰 납품이 상반기에 몰린 것으로 보입니다. 회사는 반도체 공장 착공부터 준공까지 순차적으로 매출이 생기는 구조라고 설명합니다.</p>
+  <p><b>2. 산업안전 계절 성수기.</b> 2분기는 냉감조끼 등 여름용품 철이라 원래 매출이 큽니다(2025년 2분기 영업이익도 26억원).</p>
+  <p><b>3. 고정비 효과.</b> 매출이 1분기보다 82억원 늘었는데 판관비는 오히려 줄었습니다. 판관비 속 인수 무형자산 상각비가 1분기 8.3억 → 2분기 4.1억 → 3분기 6.3억으로 들쭉날쭉해, 이것만 약 4억원이 이익에 더해졌습니다. 매출총이익률은 1분기와 비슷한 38%였습니다.</p>
+  <p><b>정리:</b> 새 기본 수준이 아니라 좋은 조건이 겹친 분기입니다. 3분기에 바로 28억원으로 돌아왔으니 실력은 최근 4개 분기 합계(141억원, 분기 평균 약 35억원)로 보는 편이 맞습니다. 4분기는 방한용품 성수기라 산업안전 이익이 다시 커질 수 있습니다.</p>
+ </div></details>
+</div></section>
+
 <script>
 {
 const Q=['24.1Q','24.2Q','24.3Q','24.4Q','25.1Q','25.2Q','25.3Q','25.4Q','26.1Q','26.2Q','26.3Q'];
@@ -277,18 +306,18 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 const ok=v=>(v/100).toFixed(v%100&&Math.abs(v)<1000?1:0);
 const fmt=v=>{const x=Math.round(v/10)/10;return (Math.abs(x)>=100?Math.round(x):x).toLocaleString('ko-KR')};
 function bars(svg,labels,series,opt={}){
- const W=svg.clientWidth||300,H=+svg.getAttribute('height'),pt=22,pl=4,pr=4;
+ const W=svg.clientWidth||300,H=+svg.getAttribute('height'),pt=opt.line?96:22,pl=4,pr=4;
  const tot=labels.map((_,i)=>series.reduce((s,se)=>s+Math.max(0,se.v[i]),0));
  const neg=labels.map((_,i)=>series.reduce((s,se)=>s+Math.min(0,se.v[i]),0));
  const mx=Math.max(...tot,1),mn=Math.min(...neg,0),rg=mx-mn||1;const pb=mn<0?40:24;
  const y=v=>pt+(mx-v)/rg*(H-pt-pb);const bw=(W-pl-pr)/labels.length;let o='';
  labels.forEach((l,i)=>{let up=0,dn=0;const x=pl+i*bw+bw*.16,w=bw*.68;
-  series.forEach(se=>{const v=se.v[i];if(!v)return;if(v>0){o+=`<rect x="${x}" y="${y(up+v)}" width="${w}" height="${y(up)-y(up+v)}" fill="${se.c}"/>`;up+=v}else{o+=`<rect x="${x}" y="${y(dn)}" width="${w}" height="${y(dn+v)-y(dn)}" fill="${css('--neg')}"/>`;dn+=v}});
+  series.forEach(se=>{const v=se.v[i];if(!v)return;if(v>0){const h=y(up)-y(up+v);o+=`<rect x="${x}" y="${y(up+v)}" width="${w}" height="${h}" fill="${se.c}"/>`;if(series.length>1&&h>=15&&series.some(t=>t!==se&&t.v[i]))o+=`<text x="${x+w/2}" y="${y(up+v)+h/2+4}" text-anchor="middle" font-size="${bw<34?10:11.5}" fill="#fff" font-weight="700" class="n">${fmt(v)}</text>`;up+=v}else{o+=`<rect x="${x}" y="${y(dn)}" width="${w}" height="${y(dn+v)-y(dn)}" fill="${css('--neg')}"/>`;dn+=v}});
   const val=up+dn,ty=val>=0?y(up)-5:y(dn)+14;
   if(opt.lab!==false)o+=`<text x="${x+w/2}" y="${ty}" text-anchor="middle" font-size="${bw<34?10.5:12.5}" fill="var(--ink)" class="n">${fmt(val)}</text>`;
   o+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle" font-size="${bw<40?10.5:12}" fill="var(--mute)">${l}</text>`});
  o+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
- if(opt.line){const L=opt.line,lm=Math.max(...L)*1.15;const ly=v=>pt+(1-v/lm)*(H-pt-pb)*.55;
+ if(opt.line){const L=opt.line,lm=Math.max(...L)*1.05;const ly=v=>14+(1-v/lm)*(pt-40);
   o+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${L.map((v,i)=>`${pl+i*bw+bw/2},${ly(v)}`).join(' ')}"/>`;
   L.forEach((v,i)=>{o+=`<circle cx="${pl+i*bw+bw/2}" cy="${ly(v)}" r="3.5" fill="var(--ink)"/>`;if(i%2==0||i==L.length-1)o+=`<text x="${pl+i*bw+bw/2}" y="${ly(v)-8}" text-anchor="middle" font-size="11" fill="var(--ink)">${v.toFixed(0)}%</text>`})}
  svg.innerHTML=o}
