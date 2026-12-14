@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블랙야크아이앤씨 내러티브 앤 넘버스</title>
+<meta name="claude:search" content="블랙야크아이앤씨(478560)를 내러티브 앤 넘버스 방식으로 분석한 기업분석 페이지. 2022년~2026년 3분기 사업·분기보고서 숫자로 매출, 영업이익, 순이익, 영업·투자·재무현금흐름 차트를 보여 주고, 전환사채 희석, 차등배당, 대주주 지분 같은 주가 변수를 정리한다. 주가와 가정을 바꿔 보는 시나리오 가치평가 계산기가 있다. 증권사 리포트나 기업분석 노트와 비슷한 형식.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--paper:light-dark(#ffffff,#0b2f3d);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9fc0cc);--line:light-dark(#b9d9e4,#1d4a5b);--a:#ff2e7e;--s:light-dark(#1f6f8b,#5fb8d6);--neg:light-dark(#c2185b,#ff6fa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:800}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+.n{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.paper{background:var(--paper)}p{max-width:72ch}.mute{color:var(--mute)}small,.sm{font-size:13.5px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:500}td.r,th.r{text-align:right}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:0 max(5vw,16px)}
+nav div{display:flex;gap:4px;max-width:1240px;margin:0 auto}
+nav a{color:var(--bg);text-decoration:none;padding:12px 10px;font-size:14px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--a)}
+</style>
+<nav><div class="scroll"><a href="index.html">← Investment Newbie</a><a href="#sum">요약</a><a href="#story">이야기</a><a href="#num">숫자</a><a href="#seg">사업부</a><a href="#bs">재무구조</a><a href="#stock">주가 변수</a><a href="#val">가치평가</a><a href="#check">체크리스트</a></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.08}
+.tag{display:inline-block;font-size:14px;color:var(--mute);margin-bottom:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin-top:26px}
+.kp b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1}.kp span{font-size:13.5px;color:var(--mute)}
+.kp .hl b{background:var(--a);color:#fff;padding:0 6px;display:table}
+.fig{background:var(--paper);padding:18px 18px 10px;border-radius:4px}
+.fig svg{display:block;width:100%}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin-bottom:6px}
+.leg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sum"><div class="w hero">
+ <div>
+  <span class="tag">블랙야크아이앤씨 (478560 · 코스닥) · 2026년 3분기보고서까지 반영</span>
+  <h1>안전화 회사가 빚과 CB로 반도체 소방회사를 샀고, 1년 만에 이익이 따라왔다</h1>
+  <p>2025년 5월 한주케미칼(가스계 소화설비)을 742억원 현금으로 인수한 뒤, 최근 4개 분기 매출은 직전 4개 분기보다 54% 늘었고 영업이익률은 18% 안팎을 지켰습니다. 대가는 차입금·전환사채와 17% 희석 가능성입니다. 주가는 이제 “반도체·데이터센터 투자가 이어지느냐”와 “빚을 얼마나 빨리 줄이느냐”에 달려 있습니다.</p>
+  <div class="kp">
+   <div><b class="n">797억</b><span>최근 4분기 매출 (25.4Q~26.3Q)</span></div>
+   <div><b class="n">141억</b><span>최근 4분기 영업이익 · 이익률 17.7%</span></div>
+   <div><b class="n">221억</b><span>순차입금 (CB 액면·리스 포함, 26.9월말)</span></div>
+   <div class="hl"><b class="n">441만주</b><span>2회차 CB 잠재 신주 · 발행주식의 17.1%</span></div>
+  </div>
+ </div>
+ <div class="fig">
+  <div class="leg"><span><i style="background:var(--s)"></i>산업안전(안전화·안전복)</span><span><i style="background:var(--a)"></i>소방(한주케미칼)</span><span><i style="background:var(--ink);height:3px"></i>영업이익률</span></div>
+  <svg id="hero" height="320" role="img" aria-label="분기별 사업부 매출과 영업이익률"></svg>
+  <p class="sm mute" style="margin:4px 0 0">분기 매출(억원). 2024년은 별도, 2025년부터 연결. 한주케미칼은 2025년 6월부터 반영.</p>
+ </div>
+</div></section>
+
+<style>
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.st article{border-top:3px solid var(--ink);padding-top:14px}
+.st .k{font-size:14px;color:var(--mute)}
+.story-v{margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.story-v div{background:var(--ink);color:var(--bg);padding:14px}
+.story-v div:nth-child(2){background:var(--a);color:#fff}
+.story-v b{display:block;font-size:15px}.story-v span{font-size:13.5px;opacity:.85}
+@media(max-width:860px){.st,.story-v{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="story"><div class="w">
+ <h2>이야기: 세 개의 장면</h2>
+ <p class="mute">다모다란의 방식대로, 먼저 회사가 무엇이 되려 하는지를 한 문장씩 정리하고 그 이야기를 숫자(성장·이익률·재투자·위험)로 옮겼습니다.</p>
+ <div class="st">
+  <article><span class="k">장면 1 · 본업</span><h3>공장 없는 안전화 브랜드</h3>
+   <p>2018년 비와이엔블랙야크의 산업안전 사업부를 넘겨받은 회사로, 생산은 전량 외주이고 기획·개발과 대리점 영업만 합니다. 국내 안전화 시장 점유율은 약 6.4%(회사 추정)로 K2세이프티 등과 함께 상위권입니다. 중대재해처벌법이 5인 이상 사업장까지 넓어지며 수요가 꾸준하고, 반도체 팹 건설현장은 안전화 교체가 잦습니다. 별도 매출은 2022년 281억 → 2025년 409억으로 연 13%씩 자랐습니다.</p></article>
+  <article><span class="k">장면 2 · 상장과 인수</span><h3>스팩으로 상장하고, 빚으로 샀다</h3>
+   <p>2025년 1월 미래에셋비전스팩 1호와 합병해 코스닥에 들어왔습니다. 이때 회계상 합병비용 83억원(현금 유출 없음)이 생겨 2025년 순이익이 적자가 됐습니다. 같은 해 5월 특수목적법인 에스티베타제일차를 통해 한주케미칼 지분 100%를 742억원에 사며, 장기차입 250억원과 SPC 전환사채 110억원을 썼습니다. 영업권 256억원이 장부에 올라왔습니다.</p></article>
+  <article><span class="k">장면 3 · 새 이야기</span><h3>반도체·데이터센터의 물 없는 소화설비</h3>
+   <p>한주케미칼은 1988년 설립된 가스계 소화설비 업체로, 국내 가스계 시장 점유율이 20% 안팎(회사 추정)이고 설계프로그램 성능인증을 모두 보유합니다. 물을 쓸 수 없는 반도체 팹·데이터센터·발전소에 친환경 약제(FK-5-1-12)를 넣은 설비를 납품합니다. 2026년 1~3분기 소방부문은 매출 296억, 영업이익 78억(이익률 26.5%)으로 이미 회사 이익의 절반 이상을 냅니다.</p></article>
+ </div>
+ <div class="story-v">
+  <div><b>성장</b><span>반도체·데이터센터 투자 주기 + 안전규제 → 연 7% 안팎 (기본)</span></div>
+  <div><b>이익률</b><span>소방 26%, 안전 17% → 합산 16~18%가 지속되느냐가 핵심</span></div>
+  <div><b>재투자</b><span>외주·소규모 설비 → 매출 2.5원당 1원만 재투자하면 됨</span></div>
+  <div><b>위험</b><span>고객 집중, 중국산 약제, 차입·CB, 영업권 → 할인율 11% 안팎</span></div>
+ </div>
+</div></section>
+
+<style>
+.tog{display:flex;gap:6px;margin:4px 0 18px;flex-wrap:wrap}
+.tog button{font:inherit;font-size:15px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:30px;cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ch{background:var(--paper);padding:16px 16px 8px;border-radius:4px}
+.ch h3{font-size:17px;margin:0}.ch .v{font-size:13.5px;color:var(--mute);margin-bottom:4px}
+.ch svg{display:block;width:100%}
+.notes{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px}
+.notes p{margin:0;font-size:15px}
+@media(max-width:1000px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid6,.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="num"><div class="w">
+ <h2>숫자: 손익과 현금흐름 여섯 장</h2>
+ <p>2025년의 순손실과 마이너스 영업현금흐름은 “상장·인수의 해”가 만든 것이고, 2026년 1~3분기에는 셋 다 플러스로 돌아왔습니다. 막대 위 숫자는 억원입니다.</p>
+ <div class="tog" role="group" aria-label="기간 선택"><button id="bY" aria-pressed="true">연간 + 1~3분기 누적</button><button id="bQ" aria-pressed="false">분기별 (손익)</button></div>
+ <div class="grid6" id="g6"></div>
+ <div class="notes">
+  <p><b>순이익 2025년 −56억</b>: 스팩 합병비용 83억(주식기준보상 회계, 비현금)과 인수금융 수수료 22억이 반영된 결과입니다. 둘을 단순히 더하면 약 +49억입니다.</p>
+  <p><b>영업현금흐름 2025년 −47억</b>: 한주케미칼 편입 뒤 재고·채권이 늘고, 이자 26억과 법인세 21억을 냈습니다. 2026년 1~3분기는 +94억으로 회복했습니다.</p>
+  <p><b>투자현금흐름 2025년 −202억</b>: 인수대금 순유출 345억이 핵심입니다(스팩 예치금 회수 등으로 일부 상쇄). 2026년의 −59억은 대부분 단기 금융상품 매입(144억 매입, 50억 처분)입니다.</p>
+  <p><b>재무현금흐름</b>: 2025년 +327억(차입·CB로 인수자금 조달) → 2026년 1~3분기 −78억(차입 325억 상환, 신규 차입 100억·CB 150억, 배당 28억 지급).</p>
+ </div>
+ <p class="sm mute">2022~2024년은 별도(종속회사 없음), 2025년부터 연결 기준. 2025년 1분기 현금흐름은 이후 보고서에서 재작성되어, 누적치는 가장 최근 보고서 숫자를 썼습니다. 분기 수치는 누적치 차감으로 계산했습니다.</p>
+</div></section>
+
+<style>
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.bars .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bars .t{height:22px;background:var(--line);position:relative}
+.bars .t i{position:absolute;inset:0 auto 0 0;background:var(--s)}
+.bars .t i.f{background:var(--a)}
+@media(max-width:860px){.seg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="seg"><div class="w">
+ <h2>사업부: 이익은 이제 소방에서 더 많이 나온다</h2>
+ <div class="seg">
+  <div>
+   <h3>2026년 1~3분기 사업부별</h3>
+   <div class="bars" id="segbars"></div>
+   <p class="sm mute">영업이익 합계 113억 = 안전 52억 + 소방 78억 − 연결조정 18억(인수 무형자산 상각·내부거래 등).</p>
+   <p>산업안전부문은 매출 +15.8%, 영업이익 +6.9%(전년 동기 대비)로 꾸준하지만, 이익률은 18.9% → 17.5%로 조금 낮아졌습니다. 신제품·R&D 비용(2025년 14억, 매출 대비 2.5%)이 늘어난 영향입니다. 계절성이 커서 방한용품이 팔리는 4분기 매출이 가장 큽니다.</p>
+  </div>
+  <div>
+   <h3>숫자가 이야기에 경고하는 세 가지</h3>
+   <p><b>한 고객에 기대는 소방 매출.</b> 2026년 1~3분기 소방부문의 “고객B” 한 곳이 169억원, 연결 매출의 28.6%(소방 매출의 57%)입니다. 반도체 팹 한두 곳의 공사 일정에 실적이 흔들립니다. 2025년 4분기 소방 영업이익이 0.3억원에 그친 것처럼 분기 편차가 큽니다.</p>
+   <p><b>인수 첫해, 한주케미칼 매출은 줄었다.</b> 회사가 공시한 “연초부터 연결했다면” 매출 723억원에서 본업 409억원을 빼면 한주케미칼의 2025년 연간 매출은 약 314억원입니다. 사업보고서 매출표상 2024년(약 400억원)보다 20% 넘게 줄었습니다. 2026년 1~3분기에만 296억원을 내며 회복했습니다.</p>
+   <p><b>약제는 중국에서 온다.</b> 3M이 PFAS 계열 생산 중단을 발표한 뒤 FK-5-1-12와 HFC 계열 약제는 주로 중국에서 사 옵니다. 회사는 2028년 친환경 약제 규제 강화를 기회로 보지만, 국내 경쟁사도 모두 FK-5-1-12 제품을 내놓고 있어 가격 경쟁이 핵심이 됩니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.bsg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.stackbar{display:flex;height:46px;margin:14px 0 6px}
+.stackbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13.5px;overflow:hidden;white-space:nowrap}
+@media(max-width:860px){.bsg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bs"><div class="w">
+ <h2>재무구조: 2년 만에 무차입에서 빚 400억(액면)으로</h2>
+ <div class="bsg">
+  <div>
+   <p>2024년 말 차입금은 0원, 부채비율 40%였습니다. 2026년 9월 말 연결 기준 차입금과 전환사채 액면이 400억원, 현금과 단기 금융상품이 212억원입니다. 부채비율은 148%입니다(2025년 말 152%).</p>
+   <div class="stackbar" id="debtbar" aria-label="차입 구성"></div>
+   <p class="sm mute" id="debtleg"></p>
+   <table class="stack">
+    <thead><tr><th>항목 (26.9월말)</th><th class="r">금액</th><th>메모</th></tr></thead>
+    <tbody>
+     <tr><td>단기차입금</td><td class="r n">70억</td><td>운전자본</td></tr>
+     <tr><td>장기차입금</td><td class="r n">100억</td><td>2026년 신규, 인수차입 215억 상환분 대체</td></tr>
+     <tr><td>SPC 1회차 CB</td><td class="r n">80억</td><td>표면 2%, 만기보장 7.5%. 한주 지주 SPC 주식으로 전환</td></tr>
+     <tr><td>2회차 CB</td><td class="r n">150억</td><td>표면 0%, 만기보장 3%, 전환가 3,397원</td></tr>
+     <tr><td>현금 + 단기 금융상품</td><td class="r n">−212억</td><td>현금 121억 + 단기 FVPL 90억</td></tr>
+     <tr><td>리스부채</td><td class="r n">33억</td><td>용인 물류창고 등</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div>
+   <h3>영업권 256억원은 이야기 그 자체</h3>
+   <p>자본총계 434억원 가운데 영업권과 인수 무형자산이 390억원입니다. 회사는 손상검사에서 할인율 13.61%, 영구성장률 0%를 썼고 손상은 없었습니다. 소방 이익이 꺾이면 이 숫자가 먼저 흔들립니다.</p>
+   <h3>현금 창출력은 빚을 갚을 만한가</h3>
+   <p>2026년 1~3분기 영업현금흐름 94억원, 이자 지급 14억원입니다. 이 속도면 연간 100억원 안팎의 영업현금이 가능하고, 배당(연 약 40억)을 내고도 2~3년이면 순차입을 크게 줄일 수 있습니다. 다만 2027년 11월부터 2회차 CB 투자자가 조기상환(풋)을 청구할 수 있어, 그 전에 주가가 전환가 위에 있느냐가 현금 계획을 좌우합니다.</p>
+   <p class="sm mute">지배기업은 SPC 차입에 연대보증을 서 금융보증부채 6억원을 잡았습니다. 지분 0%인 에스티브라보제일차도 실질 지배로 연결됩니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.risk article{background:var(--paper);padding:18px 20px}
+.risk .lab{display:inline-block;font-size:13.5px;padding:1px 10px;border-radius:20px;margin-bottom:8px;border:1.5px solid currentColor}
+.risk .p{color:var(--s)}.risk .m{color:var(--neg)}.risk .z{color:var(--mute)}
+.risk h3{font-size:18px}.risk p{margin:.3em 0;font-size:15.5px}
+.dv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 8px}
+.dv div{border-top:3px solid var(--ink);padding-top:8px}.dv b{font-size:28px;display:block}.dv span{font-size:13.5px;color:var(--mute)}
+@media(max-width:760px){.risk,.dv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="stock"><div class="w">
+ <h2>주가 변수: 희석은 크고, 배당은 소액주주 편</h2>
+ <p>유상증자는 2024년 비상장 때 주주배정 1건(38.5억원)뿐이고 상장 후에는 없습니다. 대신 전환사채가 사실상의 증자 역할을 합니다.</p>
+ <div class="dv">
+  <div><b class="n">325원</b><span>2025년 결산배당 · 소액주주 (대주주는 43원, 차등배당)</span></div>
+  <div><b class="n" id="yld">10.1%</b><span>소액주주 기준 배당수익률 (아래 주가 기준)</span></div>
+  <div><b class="n">50원</b><span>2026년 첫 중간배당 · 전 주주 동일 (총 12.9억)</span></div>
+ </div>
+ <div class="risk" id="risks"></div>
+ <p class="sm mute">주식 수: 발행 25,830,298주, 자기주식 38,159주(합병 때 생긴 것, 매입 아님), 유통 25,792,139주.</p>
+</div></section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ctl label{font-size:14px;color:var(--mute);display:block}
+.ctl input[type=number]{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:4px}
+.ctl input:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+.chk{display:flex;gap:8px;align-items:center;grid-column:1/-1;min-height:44px}
+.chk input{width:22px;height:22px}
+.out{background:var(--ink);color:var(--bg);padding:22px;border-radius:4px}
+.out b{font-size:clamp(34px,5vw,52px);display:block;line-height:1.1}
+.out .gap{display:inline-block;margin-top:6px;padding:2px 10px;background:var(--a);color:#fff}
+.scen td,.scen th{font-size:15px}
+.scen tr.on td{background:light-dark(#ffe1ec,#3a1f33)}
+</style>
+<section class="band" id="val"><div class="w">
+ <h2>이야기를 값으로: 세 가지 결말</h2>
+ <p>2026년 예상 매출 830억원(3분기까지 595억 + 4분기 계절성 반영), 이익률 17.5%에서 출발한 5년 FCFF 할인 모형입니다. 세금 20.9%, 매출 2.5원당 재투자 1원, 영구성장률 2%. 순차입금 221억원을 빼고 유통주식으로 나눕니다.</p>
+ <div class="vgrid">
+  <div>
+   <div class="tog" role="group" aria-label="시나리오" id="sc"></div>
+   <div class="ctl">
+    <div><label for="iP">현재 주가 (원)</label><input id="iP" type="number" step="5" value="3205"></div>
+    <div><label for="iG">5년 연평균 매출성장률 (%)</label><input id="iG" type="number" step="0.5" value="7"></div>
+    <div><label for="iM">3년 뒤 영업이익률 (%)</label><input id="iM" type="number" step="0.5" value="16"></div>
+    <div><label for="iW">할인율 WACC (%)</label><input id="iW" type="number" step="0.25" value="11"></div>
+    <label class="chk"><input id="iC" type="checkbox"> 2회차 CB 150억원이 전부 주식으로 전환된다고 가정 (+441만주, 부채 −150억)</label>
+   </div>
+   <p class="sm mute">기본 주가 3,205원은 2026년 10월 23일 종가입니다. 오늘 주가를 넣어 보세요.</p>
+  </div>
+  <div>
+   <div class="out"><span class="sm">주당 가치</span><b class="n" id="oV">–</b><span id="oG" class="gap sm"></span><p class="sm" id="oD" style="margin:.8em 0 0;opacity:.85"></p></div>
+   <div class="scroll" style="margin-top:16px"><table class="scen" id="scT"></table></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 30px;padding:0;list-style:none}
+.ck li{border-left:3px solid var(--a);padding:4px 0 4px 14px;font-size:15.5px}
+@media(max-width:700px){.ck{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="check"><div class="w">
+ <h2>체크리스트: 이야기가 맞는지 확인할 숫자</h2>
+ <ul class="ck">
+  <li><b>2026년 4분기 실적(2027년 3월 사업보고서)</b> — 연 매출 800억, 영업이익 140억을 넘기는지. 소방부문 4분기가 2025년처럼 꺾이지 않는지.</li>
+  <li><b>고객B 비중</b> — 30% 아래로 내려오며 데이터센터·발전소 등으로 고객이 넓어지는지.</li>
+  <li><b>소방부문 이익률</b> — 25% 안팎 유지 여부. 중국산 약제 가격과 경쟁사 FK-5-1-12 제품 출시가 변수.</li>
+  <li><b>순차입금</b> — 2027년 말까지 100억원 아래로 내려오는지. 2025년 결산배당(28억)·중간배당(13억)을 내고도 줄어드는지.</li>
+  <li><b>2027년 5~11월 CB 콜옵션</b> — 회사나 “회사가 지정하는 제3자”가 최대 70%(약 309만주분)를 사 가는지, 누가 사는지.</li>
+  <li><b>2027년 11월 이후 CB 전환·풋</b> — 주가가 3,397원 위면 전환(희석), 아래면 상환 요구(만기 상환이면 약 164억원).</li>
+  <li><b>대주주 76.2% 지분</b> — 보호예수가 끝난 뒤 블록딜·담보 설정 공시가 나오는지.</li>
+  <li><b>영업권 손상검사</b> — 2026년 사업보고서의 할인율·성장률 가정과 손상 여부.</li>
+ </ul>
+ <p class="sm mute" style="margin-top:24px">출처: 블랙야크아이앤씨 사업보고서(2024·2025), 반기보고서(2025.6·2026.6), 분기보고서(2025.3·2025.9·2026.3·2026.9). 주가는 2026년 10월 23일 공개 시세. 투자 권유가 아니며, 가치평가는 가정에 따라 크게 달라집니다.</p>
+</div></section>
+
+<script>
+{
+const Q=['24.1Q','24.2Q','24.3Q','24.4Q','25.1Q','25.2Q','25.3Q','25.4Q','26.1Q','26.2Q','26.3Q'];
+const qS=[6188,10846,6069,14583,6936,11575,7323,15044,7524,13627,8754];
+const qF=[0,0,0,0,0,2643,8566,5171,9168,11250,9156];
+const qOP=[1255,2558,673,3813,1105,2908,2470,2797,2589,5868,2833];
+const qNI=[989,2395,281,3314,-2273,-7375,1581,2425,872,4958,1685];
+const Y=['2022','2023','2024','2025','25.1~3Q','26.1~3Q'];
+const A={rev:[28124,35201,37686,57258,37043,59479],op:[5432,8062,8299,9280,6482,11291],ni:[3986,6210,6979,-5642,-8067,7516],
+ocf:[772,7536,826,-4729,-7287,9447],icf:[-128,-56,-1761,-20210,1087,-5945],fcf:[-1330,-1640,3393,32733,15900,-7831]};
+const CH=[['rev','매출액'],['op','영업이익'],['ni','당기순이익'],['ocf','영업활동현금흐름'],['icf','투자활동현금흐름'],['fcf','재무활동현금흐름']];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ok=v=>(v/100).toFixed(v%100&&Math.abs(v)<1000?1:0);
+const fmt=v=>{const x=Math.round(v/10)/10;return (Math.abs(x)>=100?Math.round(x):x).toLocaleString('ko-KR')};
+function bars(svg,labels,series,opt={}){
+ const W=svg.clientWidth||300,H=+svg.getAttribute('height'),pt=22,pb=24,pl=4,pr=4;
+ const tot=labels.map((_,i)=>series.reduce((s,se)=>s+Math.max(0,se.v[i]),0));
+ const neg=labels.map((_,i)=>series.reduce((s,se)=>s+Math.min(0,se.v[i]),0));
+ const mx=Math.max(...tot,1),mn=Math.min(...neg,0),rg=mx-mn||1;
+ const y=v=>pt+(mx-v)/rg*(H-pt-pb);const bw=(W-pl-pr)/labels.length;let o='';
+ labels.forEach((l,i)=>{let up=0,dn=0;const x=pl+i*bw+bw*.16,w=bw*.68;
+  series.forEach(se=>{const v=se.v[i];if(!v)return;if(v>0){o+=`<rect x="${x}" y="${y(up+v)}" width="${w}" height="${y(up)-y(up+v)}" fill="${se.c}"/>`;up+=v}else{o+=`<rect x="${x}" y="${y(dn)}" width="${w}" height="${y(dn+v)-y(dn)}" fill="${css('--neg')}"/>`;dn+=v}});
+  const val=up+dn,ty=val>=0?y(up)-5:y(dn)+14;
+  if(opt.lab!==false)o+=`<text x="${x+w/2}" y="${ty}" text-anchor="middle" font-size="${bw<34?10.5:12.5}" fill="var(--ink)" class="n">${fmt(val)}</text>`;
+  o+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle" font-size="${bw<40?10.5:12}" fill="var(--mute)">${l}</text>`});
+ o+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
+ if(opt.line){const L=opt.line,lm=Math.max(...L)*1.15;const ly=v=>pt+(1-v/lm)*(H-pt-pb)*.55;
+  o+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${L.map((v,i)=>`${pl+i*bw+bw/2},${ly(v)}`).join(' ')}"/>`;
+  L.forEach((v,i)=>{o+=`<circle cx="${pl+i*bw+bw/2}" cy="${ly(v)}" r="3.5" fill="var(--ink)"/>`;if(i%2==0||i==L.length-1)o+=`<text x="${pl+i*bw+bw/2}" y="${ly(v)-8}" text-anchor="middle" font-size="11" fill="var(--ink)">${v.toFixed(0)}%</text>`})}
+ svg.innerHTML=o}
+const hero=document.getElementById('hero');
+const margin=qOP.map((v,i)=>v/(qS[i]+qF[i])*100);
+function drawHero(){bars(hero,Q,[{v:qS,c:css('--s')},{v:qF,c:css('--a')}],{line:margin})}
+let mode='Y';const g6=document.getElementById('g6');
+g6.innerHTML=CH.map(([k,t])=>`<div class="ch"><h3>${t}</h3><div class="v" id="v_${k}"></div><svg id="c_${k}" height="210" role="img" aria-label="${t} 차트"></svg></div>`).join('');
+function drawAll(){CH.forEach(([k])=>{const s=document.getElementById('c_'+k),v=document.getElementById('v_'+k);
+ if(mode=='Q'&&['rev','op','ni'].includes(k)){
+  const d=k=='rev'?null:(k=='op'?qOP:qNI);
+  if(k=='rev')bars(s,Q.map(q=>q.replace('Q','')),[{v:qS,c:css('--s')},{v:qF,c:css('--a')}]);
+  else bars(s,Q.map(q=>q.replace('Q','')),[{v:d,c:k=='op'?css('--s'):css('--ink')}]);
+  v.textContent='분기, 억원';
+ }else{const col=k=='rev'||k=='op'?css('--s'):css('--ink');bars(s,Y,[{v:A[k],c:col}]);v.textContent=mode=='Q'&&!['rev','op','ni'].includes(k)?'현금흐름은 연간·누적만 표시, 억원':'연간·누적, 억원'}})}
+const bY=document.getElementById('bY'),bQ=document.getElementById('bQ');
+bY.addEventListener('click',()=>{mode='Y';bY.setAttribute('aria-pressed','true');bQ.setAttribute('aria-pressed','false');drawAll()});
+bQ.addEventListener('click',()=>{mode='Q';bQ.setAttribute('aria-pressed','true');bY.setAttribute('aria-pressed','false');drawAll()});
+const ro=new ResizeObserver(()=>{drawHero();drawAll()});ro.observe(hero);ro.observe(g6);
+const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?.('change',()=>{drawHero();drawAll()});
+new MutationObserver(()=>{drawHero();drawAll()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const SG=[['안전 매출',29905,25834,''],['소방 매출',29574,11209,'f'],['안전 영업익',5231,4892,''],['소방 영업익',7841,2610,'f']];
+document.getElementById('segbars').innerHTML=SG.map(([n,v,p,c])=>`<div class="row"><span>${n}</span><div class="t"><i class="${c}" style="width:${v/29905*100}%"></i></div><span class="n" style="text-align:right">${fmt(v)}억</span></div><div class="row sm mute" style="margin-top:-6px"><span></span><span>전년 동기 ${fmt(p)}억</span><span class="n" style="text-align:right">${v>p?'+':''}${Math.round((v/p-1)*100)}%</span></div>`).join('');
+
+const D=[['단기차입',7000,'#4f8fa6'],['장기차입',10000,css('--s')],['SPC CB',8000,'#0b4a63'],['2회차 CB',15000,'#ff2e7e']];
+document.getElementById('debtbar').innerHTML=D.map(([n,v,c])=>`<div style="flex:${v};background:${c}">${n} ${v/100}억</div>`).join('');
+document.getElementById('debtleg').textContent='차입금·전환사채 액면 합계 400억원 (2026년 9월 말)';
+
+const R=[
+['m','희석','2회차 CB 441만주 (17.1%)','2026년 5월 150억원 사모 CB를 전환가 3,397원에 발행했습니다. 2027년 11월부터 전환할 수 있어, 주가가 그 위로 오르면 유통주식이 17% 늘어납니다. 리픽싱 조항은 정기보고서에서 확인되지 않아 주요사항보고서를 직접 확인할 필요가 있습니다.'],
+['z','지배구조','콜옵션 70%의 주인','2027년 5~11월 회사 또는 “회사가 지정하는 제3자”가 CB의 70%까지 연 3% 수익으로 사들일 수 있습니다. 대주주가 지정되면 싼 값에 지분을 늘리는 수단이 되고, 회사가 사서 소각하면 희석이 줄어듭니다. 누가 행사하느냐가 소액주주에게 갈리는 지점입니다.'],
+['m','희석','SPC 1회차 CB 80억','상장사 주식이 아닌 한주케미칼 지주 SPC(에스티베타제일차) 주식으로 전환됩니다. 전환되면 상장사가 가진 한주케미칼 몫이 줄어 소방 이익 일부가 외부로 샙니다. 2028년 5월부터는 연 7.5% 보장수익으로 상환 요구도 가능합니다.'],
+['p','주주환원','차등배당과 고배당','2024년 320원, 2025년 325원을 소액주주에게, 대주주에게는 32원·43원만 줬습니다. 순손실이 난 2025년에도 배당을 유지했고 2026년엔 중간배당 50원을 처음 했습니다. 다만 배당을 빚을 내 인수한 해에도 이어가는 만큼 지속 가능성은 영업현금흐름으로 확인해야 합니다.'],
+['m','수급','대주주 76.2%, 유통 물량 적음','강준석(53.2%)·강영순(23.0%) 두 사람이 76.2%를 갖고 있어 소액주주 지분은 16% 안팎입니다. 상장 후 1년 6개월 의무보유가 끝나 대량 매각 가능성이 열렸고, 스팩 발기인 미래에셋증권은 94만주를 17만주로 줄였습니다. 하루 거래대금이 2억원 안팎이라 기관 수요가 들어오기 어렵습니다.'],
+['z','자사주','매입·소각 없음','자기주식 38,159주는 합병 때 넘어온 것이고, 상장 후 자사주 매입·소각 계획은 공시된 적이 없습니다.'],
+['p','이익','LTM 순이익 99억','2025년 4분기~2026년 3분기 순이익 99억원, 주당 약 385원입니다. 3,205원이면 PER 약 8배, 순차입 포함 EV/영업이익은 약 7배로 이야기 대비 낮은 편입니다.'],
+['m','위험','고객 집중·영업권·이자','고객B 28.6%, 영업권 256억(자본의 59%), 연 이자 지급 20억원 안팎. 반도체 투자 둔화가 오면 셋이 한꺼번에 작동합니다.']];
+document.getElementById('risks').innerHTML=R.map(([c,l,h,p])=>`<article><span class="lab ${c}">${l}</span><h3>${h}</h3><p>${p}</p></article>`).join('');
+
+const SC=[['비관',2,12,12,'반도체 투자 둔화, 고객B 이탈, 중국산 저가 경쟁으로 소방 이익률이 반토막'],['기본',7,16,11,'안전 연 5~8% 성장, 소방은 투자 주기 따라 등락하며 합산 이익률 16%'],['낙관',11,19,10.5,'데이터센터·2028 친환경 규제로 소방이 커지고 스마트 PPE가 더해짐']];
+const $=id=>document.getElementById(id);let cur=1;
+$('sc').innerHTML=SC.map((s,i)=>`<button data-i="${i}" aria-pressed="${i==1}">${s[0]}</button>`).join('');
+function val(g,mT,w,conv){let rev=83000,m0=.175,tax=.209,pv=0;for(let y=1;y<=5;y++){const m=y<=3?m0+(mT-m0)*y/3:mT;const nr=rev*(1+g);pv+=(nr*m*(1-tax)-(nr-rev)/2.5)/(1+w)**y;rev=nr}
+ const tg=.02,nop=rev*(1+tg)*mT*(1-tax),tv=(nop-nop*tg/w)/(w-tg),ev=pv+tv/(1+w)**5;let nd=22126,sh=25.792139;if(conv){nd-=15000;sh+=4.415661}return{ev,ps:(ev-nd)/sh}}
+function calc(){const P=+$('iP').value||0,g=+$('iG').value/100,m=+$('iM').value/100,w=+$('iW').value/100,c=$('iC').checked;
+ if(w<=.025){$('oV').textContent='–';$('oD').textContent='할인율은 2.5%보다 커야 합니다.';return}
+ const r=val(g,m,w,c);$('oV').textContent=Math.round(r.ps).toLocaleString('ko-KR')+'원';
+ const gap=P?(r.ps/P-1)*100:0;$('oG').textContent=P?`현재 주가 ${P.toLocaleString('ko-KR')}원 대비 ${gap>=0?'+':''}${gap.toFixed(0)}%`:'';
+ $('oD').textContent=`기업가치 ${Math.round(r.ev/100).toLocaleString('ko-KR')}억원 · 순차입 ${c?71:221}억원 차감 · 주식수 ${c?'3,021':'2,579'}만주`;
+ $('yld').textContent=P?(325/P*100).toFixed(1)+'%':'–';
+ $('scT').innerHTML='<tr><th>시나리오</th><th class="r">성장</th><th class="r">이익률</th><th class="r">WACC</th><th class="r">주당 가치</th><th>이야기</th></tr>'+SC.map((s,i)=>`<tr class="${i==cur?'on':''}"><td><b>${s[0]}</b></td><td class="r n">${s[1]}%</td><td class="r n">${s[2]}%</td><td class="r n">${s[3]}%</td><td class="r n"><b>${Math.round(val(s[1]/100,s[2]/100,s[3]/100,c).ps).toLocaleString('ko-KR')}원</b></td><td class="sm">${s[4]}</td></tr>`).join('')}
+$('sc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;const s=SC[cur];$('iG').value=s[1];$('iM').value=s[2];$('iW').value=s[3];
+ [...$('sc').children].forEach((x,i)=>x.setAttribute('aria-pressed',i==cur));calc()});
+['iP','iG','iM','iW','iC'].forEach(id=>$(id).addEventListener('input',()=>{if(id!='iP'&&id!='iC'){cur=-1;[...$('sc').children].forEach(x=>x.setAttribute('aria-pressed','false'))}calc()}));
+calc();
+}
+</script>
+</body>
+</html>
