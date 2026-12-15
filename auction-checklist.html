@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>경매 입찰 준비물 체크리스트</title>
-<meta name="claude:search" content="법원 부동산 경매 입찰에 필요한 준비물과 사전 점검, 법원 현장 절차, 낙찰 직후 할 일을 체크박스로 하나씩 표시하는 체크리스트 페이지. 본인 입찰, 대리 입찰, 공동 입찰별 서류를 나눠 보여 주고 진행률이 표시된다. 경매 준비물 목록, 입찰 체크리스트.">
+<meta name="claude:search" content="법원 부동산 경매 입찰에 필요한 준비물과 사전 점검, 법원 현장 절차, 낙찰 직후 할 일을 체크박스로 하나씩 표시하는 체크리스트 페이지. 본인 입찰, 대리 입찰, 공동 입찰별 서류를 나눠 보여 주고 진행률이 표시된다. 경매 준비물 목록, 입찰 체크리스트. 입찰 전 건물 분석(옆 호실 등기부, 렌트홈 등록임대, 시행사 감사보고서, 건축물대장 용도, 대지지분 토지거래허가 6㎡, 실거래가, 매수자 대출, LH 저가임대).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ h1{font:800 clamp(34px,6vw,52px)/1.05 "Sofia Sans Condensed","IBM Plex Sans KR",
 .must b{color:var(--acc)}
 </style>
 <h1>경매 입찰 준비물 체크리스트</h1>
-<p class="lead">전날 준비부터 낙찰 직후 할 일까지 순서대로 체크해요. 체크 상태는 이 브라우저에 저장돼요.</p>
+<p class="lead">입찰 전 건물 분석, 전날 준비부터 낙찰 직후 할 일까지 순서대로 체크해요. 체크 상태는 이 브라우저에 저장돼요.</p>
 <div class="bar"><div class="meter"><i id="fill"></i></div><b id="count">0 / 0</b><button id="reset" type="button">처음부터</button></div>
 <div class="must"><b>이것 세 가지만 빠지면 입찰을 못 해요.</b> 신분증, 도장, 입찰보증금(수표). 대리 입찰이면 본인 인감이 찍힌 위임장과 인감증명서까지.</div>
 
@@ -61,6 +61,16 @@ li.key b::after{content:"필수";margin-left:8px;font-size:12px;font-weight:600;
 <script>
 {
 const S=[
+['입찰 전 건물 분석','D-14 ~ D-7 · 물건을 고른 뒤',[
+['옆 호실 등기부 몇 개 열람','인터넷등기소 열람 700원. 소유자가 개인인지 법인인지, \'신탁재산의 귀속\'(=시행사 보유분)인지, 민간임대 부기등기·근저당이 있는지',1],
+['렌트홈에서 건물 주소 검색','등록임대주택 찾기. 등록임대 호실 수와 의무 종료 시점 → 같은 건물에서 매물로 나올 물량, 월세 시세 상한',0],
+['시행사 감사보고서 보기','DART에서 시행사 이름 검색. 미분양 규모, 은행 빚, 보유분을 재고로 두는지 임대 자산으로 두는지 → 싸게 던질 위험',0],
+['건축물대장 전유부 용도 확인','\'아파트\'로 적혀 있으면 토지거래허가 대상일 수 있음. 같은 건물 표시변경 이력도 확인',1],
+['대지지분 계산','등기부 대지권 비율 × 대지 면적. 서울 토허구역은 주거지역 6㎡, 상업지역 15㎡ 초과면 허가 대상',1],
+['실거래가 매매·전월세 확인','국토부 실거래가 공개시스템. 최근 1~2년 같은 면적 매매가와 층별 월세 → 매도가·임대 플랜B 기준',1],
+['매수자 유형별 대출 따져 보기','실거주자(LTV·방공제), 임대 투자자(수도권 주택 LTV 0%), 갭투자자(토허면 불가) → 누가 살 수 있는지',1],
+['저가 임대 공급 확인','LH 청년주택 같은 아주 싼 임대가 같은 건물에 있는지 → 월세 시세를 누름',0]
+]],
 ['전날까지','D-7 ~ D-1',[
 ['진행 여부 확인','대법원 법원경매정보에서 변경·연기·취하가 없는지 전날 밤과 당일 아침 두 번 확인',1],
 ['매각물건명세서 최종 확인','인수되는 권리, 대항력 있는 임차인, 특별매각조건(보증금 20~30% 등)',1],
@@ -110,8 +120,8 @@ const S=[
 ['잔금일에 인도명령·점유이전금지가처분 같이 준비','인도명령은 잔금 후 6개월 이내',0]
 ]]
 ];
-const KEY='auction_check_v1';
-let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const KEY='auction_check_v2';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||null;if(!st){st={};const o=JSON.parse(localStorage.getItem('auction_check_v1'))||{};for(const k in o){const m=k.match(/^c(\d+)_(\d+)$/);if(m)st['c'+(+m[1]+1)+'_'+m[2]]=o[k];}}}catch(e){st={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 document.getElementById('list').innerHTML=S.map(([t,w,items],si)=>`<section><h2>${t}<small>${items.length}개</small></h2><p class="when">${w}</p><ul>${items.map(([b,s,k],ii)=>{const id=`c${si}_${ii}`;return `<li class="${k?'key':''}${st[id]?' done':''}"><label><input type="checkbox" id="${id}"${st[id]?' checked':''}><span><b>${b}</b>${s?`<span>${s}</span>`:''}</span></label></li>`}).join('')}</ul></section>`).join('');
 const all=()=>[...document.querySelectorAll('#list input')];
