@@ -50,6 +50,9 @@ button.on{background:var(--ink);color:var(--bg)}
 .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--re);color:#fff;vertical-align:middle}
 .lbl{background:transparent;border:0;box-shadow:none;font:700 12px "Noto Sans KR",sans-serif;color:#14181b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;padding:0;white-space:nowrap}
 .lbl:before{display:none}
+.legend{background:rgba(255,255,255,.92);color:#14181b;padding:8px 10px;border-radius:8px;font:12px/1.5 "Noto Sans KR",sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #333}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #333;margin-right:6px;vertical-align:0}
 .method li{margin-bottom:6px}
 .method{font-size:15px}
 details{margin:10px 0}
@@ -60,7 +63,7 @@ small{color:var(--mute)}
 <body>
 <div class="wrap">
 <h1>답십리역 반경 2km 오피스텔 실거래가 지도</h1>
-<p class="lead">국토교통부 실거래가 공개시스템의 오피스텔 매매 신고 자료(계약일 2006년 1월 1일 ~ 2026년 12월 19일)로 만든 지도예요. 지도에서 오피스텔 이름이나 점을 누르면 오른쪽에 연도별 실거래가가 나와요.</p>
+<p class="lead">국토교통부 실거래가 공개시스템의 오피스텔 매매 신고 자료(계약일 2006년 1월 1일 ~ 2026년 12월 19일)로 만든 지도예요. 지도에서 오피스텔 이름이나 점을 누르면 오른쪽에 연도별 실거래가가 나와요. 점 색은 건축년도예요. 오래된 곳일수록 빨간색, 최근에 지은 곳일수록 보라색이에요(빨주노초파남보).</p>
 <div class="stats" id="stats"></div>
 
 <div class="ctl">
@@ -93,7 +96,7 @@ small{color:var(--mute)}
 <li><b>직접 확인하는 법:</b> 실거래가 공개시스템 자료제공에서 오피스텔·매매, 시군구, 읍면동, 단지명, 계약일자를 이 페이지와 같게 고르고 CSV를 받으면 같은 거래가 나와요. 단지 패널의 "국토부에서 확인" 항목에 넣을 값이 적혀 있어요.</li>
 </ol>
 <details><summary>빠진 단지와 이유 (<span id="exn"></span>곳)</summary><div class="scroll"><table id="ex"><thead><tr><th>이름</th><th>동·지번</th><th>이유</th></tr></thead><tbody></tbody></table></div></details>
-<p class="lead">한계: 2006년 이후 매매 신고가 한 건도 없는 오피스텔은 이 자료에 나오지 않아요. 자료는 참고용이며 법적 효력은 없어요. 지도: © OpenStreetMap 기여자.</p>
+<p class="lead">한계: 2006년 이후 매매 신고가 한 건도 없는 오피스텔은 이 자료에 나오지 않아요. 자료는 참고용이며 법적 효력은 없어요. 지도: © OpenStreetMap 기여자, © CARTO.</p>
 <p class="lead">만든 날: 2026년 12월 19일</p>
 </div>
 
@@ -114,6 +117,10 @@ const B=BT.split('\n').map((l,id)=>{const [dong,jibun,names,road,by,lat,lng,dist
  const nl=names.split('/');const nm=nl.filter(x=>x&&!/^\(.*\)$/.test(x));
  return {id,dong,jibun,names:nl,name:nm[0]||(dong.split(' ')[1]+' '+jibun+' 오피스텔'),road,by,lat:+lat,lng:+lng,dist:+dist,src:src==='r'?'road':'jibun',rows}});
 const EX=ET.split('\n').map(l=>l.split('|'));
+const BANDS=[[0,1999,'1999년 이전','#e53935'],[2000,2004,'2000~2004년','#fb8c00'],[2005,2009,'2005~2009년','#fdd835'],[2010,2014,'2010~2014년','#43a047'],[2015,2019,'2015~2019년','#1e88e5'],[2020,2022,'2020~2022년','#3949ab'],[2023,9999,'2023년 이후','#8e24aa']];
+const byNum=b=>{const n=(b.by||'').split('/').map(Number).filter(x=>x>1900);return n.length?Math.min(...n):null};
+const bandOf=b=>{const y=byNum(b);return y==null?null:BANDS.find(x=>y>=x[0]&&y<=x[1])};
+const colorOf=b=>bandOf(b)?.[3]||'#9e9e9e';
 const yrs=[...new Set(B.flatMap(b=>b.rows.map(r=>r.y)))].sort((a,b)=>a-b);
 const PY=3.3058;
 B.forEach(b=>{b.n=b.rows.reduce((s,r)=>s+r.n,0);b.areas=[...new Set(b.rows.map(r=>r.a))].sort((x,y)=>x-y);
@@ -127,14 +134,17 @@ function stats(){const v=vis();document.getElementById('stats').innerHTML=
  `<div><b>${v.length}</b>오피스텔</div><div><b>${v.reduce((s,b)=>s+b.n,0).toLocaleString()}</b>매매 거래</div><div><b>${yrs[0]}–${yrs[yrs.length-1]}</b>계약 연도</div>`}
 /* map */
 const map=L.map('map',{scrollWheelZoom:true}).setView([ST.lat,ST.lng],15);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap 기여자'}).addTo(map);
+const carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap 기여자 © CARTO'}).addTo(map);
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap 기여자'});
+L.control.layers({'기본 지도':carto,'오픈스트리트맵':osm},null,{position:'topright'}).addTo(map);
+const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>건축년도</b>'+BANDS.map(x=>`<div><i style="background:${x[3]}"></i>${x[2]}</div>`).join('');return d};lg.addTo(map);
 L.circle([ST.lat,ST.lng],{radius:1000,color:'#0b7a80',weight:2,fill:false,dashArray:'6 6'}).addTo(map);
 L.circle([ST.lat,ST.lng],{radius:2000,color:'#a1286a',weight:2,fill:false,dashArray:'6 6'}).addTo(map);
 L.circleMarker([ST.lat,ST.lng],{radius:9,color:'#fff',weight:3,fillColor:'#7a3fd1',fillOpacity:1}).addTo(map).bindTooltip('답십리역',{permanent:true,direction:'top',className:'lbl'});
 const layer=L.layerGroup().addTo(map);
 const marks={};
 function drawMarkers(){layer.clearLayers();const show=document.getElementById('lbls').checked;
- vis().forEach(b=>{const m=L.circleMarker([b.lat,b.lng],{radius:7,color:'#fff',weight:2,fillColor:b.dist<=1000?'#0b7a80':'#a1286a',fillOpacity:.95});
+ vis().forEach(b=>{const m=L.circleMarker([b.lat,b.lng],{radius:7,fillColor:colorOf(b),fillOpacity:.95,color:'#333',weight:1.5});
   m.on('click',()=>pick(b.id,false));m.bindTooltip(esc(b.name),{permanent:show,direction:'right',offset:[6,0],className:'lbl',interactive:true});
   m.on('tooltipopen',e=>{const el=e.tooltip.getElement();if(el){el.style.cursor='pointer';el.onclick=()=>pick(b.id,false)}});
   m.addTo(layer);marks[b.id]=m});
@@ -185,7 +195,7 @@ function highlight(){if(!all)return;all.data.datasets.forEach(d=>{if(d.bid<0)ret
 document.getElementById('metric').addEventListener('change',drawAll);
 /* list */
 function drawList(){const q=document.getElementById('q').value.trim();const v=vis().filter(b=>!q||(b.names.join(' ')+' '+b.dong+' '+b.jibun+' '+b.road).includes(q));
- document.querySelector('#list tbody').innerHTML=v.map(b=>`<tr data-id="${b.id}"${b.id===sel?' class="sel"':''}><td>${esc(b.name)}</td><td>${b.dist.toLocaleString()}m</td><td>${esc(b.dong.split(' ')[1])} ${esc(b.jibun)}</td><td>${esc(b.by)}</td><td>${b.areas.length>3?b.areas[0]+'~'+b.areas[b.areas.length-1]+'㎡':b.areas.join(', ')+'㎡'}</td><td>${b.n}</td><td>${b.last}</td><td>${b.lastpp.toLocaleString()}</td></tr>`).join('')}
+ document.querySelector('#list tbody').innerHTML=v.map(b=>`<tr data-id="${b.id}"${b.id===sel?' class="sel"':''}><td><span class="dot" style="background:${colorOf(b)}"></span>${esc(b.name)}</td><td>${b.dist.toLocaleString()}m</td><td>${esc(b.dong.split(' ')[1])} ${esc(b.jibun)}</td><td>${esc(b.by)}</td><td>${b.areas.length>3?b.areas[0]+'~'+b.areas[b.areas.length-1]+'㎡':b.areas.join(', ')+'㎡'}</td><td>${b.n}</td><td>${b.last}</td><td>${b.lastpp.toLocaleString()}</td></tr>`).join('')}
 document.querySelector('#list tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr){pick(+tr.dataset.id,true);document.getElementById('map').scrollIntoView({behavior:'smooth'})}});
 document.getElementById('q').addEventListener('input',drawList);
 /* excluded */
