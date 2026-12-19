@@ -96,7 +96,7 @@ small{color:var(--mute)}
 <li><b>직접 확인하는 법:</b> 실거래가 공개시스템 자료제공에서 오피스텔·매매, 시군구, 읍면동, 단지명, 계약일자를 이 페이지와 같게 고르고 CSV를 받으면 같은 거래가 나와요. 단지 패널의 "국토부에서 확인" 항목에 넣을 값이 적혀 있어요.</li>
 </ol>
 <details><summary>빠진 단지와 이유 (<span id="exn"></span>곳)</summary><div class="scroll"><table id="ex"><thead><tr><th>이름</th><th>동·지번</th><th>이유</th></tr></thead><tbody></tbody></table></div></details>
-<p class="lead">한계: 2006년 이후 매매 신고가 한 건도 없는 오피스텔은 이 자료에 나오지 않아요. 자료는 참고용이며 법적 효력은 없어요. 지도: © OpenStreetMap 기여자, © CARTO.</p>
+<p class="lead">한계: 2006년 이후 매매 신고가 한 건도 없는 오피스텔은 이 자료에 나오지 않아요. 자료는 참고용이며 법적 효력은 없어요. 지도: © OpenStreetMap 기여자, Esri. 지도 배경이 안 보이면 지도 오른쪽 위에서 다른 지도를 골라 보세요.</p>
 <p class="lead">만든 날: 2026년 12월 19일</p>
 </div>
 
@@ -134,9 +134,9 @@ function stats(){const v=vis();document.getElementById('stats').innerHTML=
  `<div><b>${v.length}</b>오피스텔</div><div><b>${v.reduce((s,b)=>s+b.n,0).toLocaleString()}</b>매매 거래</div><div><b>${yrs[0]}–${yrs[yrs.length-1]}</b>계약 연도</div>`}
 /* map */
 const map=L.map('map',{scrollWheelZoom:true}).setView([ST.lat,ST.lng],15);
-const carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap 기여자 © CARTO'}).addTo(map);
-const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap 기여자'});
-L.control.layers({'기본 지도':carto,'오픈스트리트맵':osm},null,{position:'topright'}).addTo(map);
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap 기여자'}).addTo(map);
+const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
+L.control.layers({'오픈스트리트맵':osm,'Esri 지도':esri},null,{position:'topright',collapsed:false}).addTo(map);
 const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>건축년도</b>'+BANDS.map(x=>`<div><i style="background:${x[3]}"></i>${x[2]}</div>`).join('');return d};lg.addTo(map);
 L.circle([ST.lat,ST.lng],{radius:1000,color:'#0b7a80',weight:2,fill:false,dashArray:'6 6'}).addTo(map);
 L.circle([ST.lat,ST.lng],{radius:2000,color:'#a1286a',weight:2,fill:false,dashArray:'6 6'}).addTo(map);
