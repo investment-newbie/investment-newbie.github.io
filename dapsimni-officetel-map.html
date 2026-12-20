@@ -61,6 +61,9 @@ button.on{background:var(--ink);color:var(--bg)}
 details{margin:10px 0}
 summary{cursor:pointer;font-weight:700}
 small{color:var(--mute)}
+#comp tbody tr.me{background:light-dark(#fde7f1,#3a1a2b);font-weight:700}
+#comp td a{cursor:pointer;text-decoration:underline}
+#comp td.old{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -102,6 +105,17 @@ small{color:var(--mute)}
 <details><summary>빠진 단지와 이유 (<span id="exn"></span>곳)</summary><div class="scroll"><table id="ex"><thead><tr><th>이름</th><th>동·지번</th><th>이유</th><th>종류</th></tr></thead><tbody></tbody></table></div></details>
 <p class="lead">한계: 2006년 이후 매매 신고가 한 건도 없는 오피스텔은 이 자료에 나오지 않아요. 자료는 참고용이며 법적 효력은 없어요. 지도: © OpenStreetMap 기여자, Esri. 지도 배경이 안 보이면 지도 오른쪽 위에서 다른 지도를 골라 보세요.</p>
 <p class="lead">만든 날: 2026년 12월 19일</p>
+
+<h2 id="compH">엘림스퀘어3(전용 14.8㎡)와 경쟁하는 원룸 면적 실거래가</h2>
+<p class="lead">엘림스퀘어3와 비슷한 크기(전용 12~18㎡)의 원룸을 가진 오피스텔·도시형생활주택을 모두 모았어요. 한 줄이 한 단지의 한 면적이에요. 칸의 숫자는 그 해 그 면적 매매가의 평균(만원)이고, 괄호는 거래 건수예요. 2026년은 12월 19일 계약분까지예요. <b>이름을 누르면 위 지도로 이동해서 그 단지가 열려요.</b></p>
+<div class="ctl">
+ <label>면적 <select id="c_area"><option value="12-18">전용 12~18㎡ (넓게)</option><option value="13.5-16.5">전용 13.5~16.5㎡ (14.8㎡ ±1.3)</option></select></label>
+ <label>거리 <select id="c_dist"><option value="2000">답십리역 2km 안</option><option value="1000">답십리역 1km 안</option><option value="600">답십리역 600m 안</option></select></label>
+ <label><input type="checkbox" id="c_recent" checked> 2021년 이후 거래 있는 것만</label>
+</div>
+<p class="lead" id="c_sum"></p>
+<div class="scroll" style="max-height:640px"><table id="comp"><thead><tr><th>이름</th><th>종류</th><th>역까지</th><th>건축</th><th>전용</th><th>2026</th><th>2025</th><th>2024</th><th>2023</th><th>2022</th><th>2021</th><th>최근 거래</th><th>최근 3.3㎡당</th><th>전체 건수</th></tr></thead><tbody></tbody></table></div>
+<p class="lead">엘림스퀘어3 줄은 분홍색이에요. 거리순으로 정렬했어요. 같은 면적이라도 층·향·옵션에 따라 가격 차이가 크니 연도 평균으로만 비교해 주세요.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -215,6 +229,23 @@ document.getElementById('r1').addEventListener('click',()=>setRange(1000));
 document.getElementById('r2').addEventListener('click',()=>setRange(2000));
 ['t_o','t_d'].forEach(i=>document.getElementById(i).addEventListener('change',()=>{stats();drawMarkers();drawAll();drawList()}));
 addEventListener('claude:export',e=>e.detail?.setRows?.('#list',vis().map(b=>({오피스텔:b.name,거리m:b.dist,주소:b.dong+' '+b.jibun,건축년도:b.by,매매건수:b.n}))));
+/* competitors of 엘림스퀘어3 */
+function drawComp(){const [lo,hi]=document.getElementById('c_area').value.split('-').map(Number);const maxd=+document.getElementById('c_dist').value;const rec=document.getElementById('c_recent').checked;
+ const YS=[2026,2025,2024,2023,2022,2021];const rows=[];
+ B.filter(b=>b.dist<=maxd).forEach(b=>b.areas.filter(a=>a>=lo&&a<=hi).forEach(a=>{const rs=b.rows.filter(r=>r.a===a);const ly=Math.max(...rs.map(r=>r.y));if(rec&&ly<2021)return;const lr=rs.find(r=>r.y===ly);
+  rows.push({b,a,rs,ly,lr,n:rs.reduce((s,r)=>s+r.n,0),me:b.name==='엘림스퀘어3'})}));
+ rows.sort((x,y)=>x.b.dist-y.b.dist||x.a-y.a);
+ const cx=new Set(rows.map(r=>r.b.id)).size;
+ document.getElementById('c_sum').textContent=`단지 ${cx}곳, 면적 ${rows.length}가지`;
+ document.querySelector('#comp tbody').innerHTML=rows.map(r=>{const c=y=>{const x=r.rs.find(q=>q.y===y);return x?`${x.p.toLocaleString()} <small>(${x.n})</small>`:'<small>-</small>'};
+  return `<tr${r.me?' class="me"':''}><td><span class="dot" style="background:${colorOf(r.b)}"></span><a data-id="${r.b.id}" role="button" tabindex="0">${esc(r.b.name)}</a></td><td>${r.b.typ==='d'?'도시형(추정)':'오피스텔'}</td><td>${r.b.dist.toLocaleString()}m</td><td>${esc(r.b.by)}</td><td>${r.a}㎡</td>${YS.map(y=>`<td>${c(y)}</td>`).join('')}<td${r.ly<2021?' class="old"':''}>${r.ly}년 ${r.lr.p.toLocaleString()}</td><td>${Math.round(r.lr.p/r.a*PY).toLocaleString()}</td><td>${r.n}</td></tr>`}).join('')}
+function goTo(id){const b=B.find(x=>x.id===id);if(!b)return;const t=document.getElementById('t_'+b.typ);if(t&&!t.checked){t.checked=true;stats();drawMarkers();drawAll();drawList()}
+ if(b.dist>range)setRange(2000);pick(id,true);map.setView([b.lat,b.lng],17);document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'})}
+const ct=document.querySelector('#comp tbody');
+ct.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a)goTo(+a.dataset.id)});
+ct.addEventListener('keydown',e=>{const a=e.target.closest('a[data-id]');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(+a.dataset.id)}});
+['c_area','c_dist','c_recent'].forEach(i=>document.getElementById(i).addEventListener('change',drawComp));
+drawComp();
 setRange(2000);map.setZoom(14);
 }
 </script>
