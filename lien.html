@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유치권</title>
+<meta name="claude:search" content="부동산 경매 유치권 정리 페이지. 성립요건 5가지(타인의 물건, 견련성, 변제기, 적법한 점유, 배제 특약 없음), 경매개시결정 등기일 기준 낙찰자에게 주장 가능한지, 아파트에서 문제 되는 경우, 점유 인정 기준(현수막·열쇠), 허위 유치권 가려내는 서류와 현장 확인, 입찰 판단, 근거 판례, Q&amp;A.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#121517,#eef1f2);--mute:light-dark(#5b6369,#9ba5ab);--line:light-dark(#e3e7e9,#2a3236);--card:light-dark(#f5f7f8,#181d20);--acc:light-dark(#a1286a,#f06bb0);--warn:light-dark(#fdecef,#3a1a24);--ok:light-dark(#0b7a4a,#4cd58f);--no:light-dark(#b42318,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+h1{font:800 clamp(34px,6vw,52px)/1.05 "Sofia Sans Condensed","IBM Plex Sans KR",sans-serif;margin:14px 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}
+h2{font:800 26px/1.1 "Sofia Sans Condensed","IBM Plex Sans KR",sans-serif;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 10px}
+.must{background:var(--warn);border-left:5px solid var(--acc);padding:12px 14px;border-radius:8px;margin:18px 0;font-size:15px}
+.must b{color:var(--acc)}
+.tbl{overflow-x:auto;margin:8px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.now td{font-weight:600;background:var(--card)}
+tr.sum td{font-weight:600;border-top:2px solid var(--ink)}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}.mid{color:var(--acc);font-weight:600}
+ol,ul{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:2px}
+.foot{margin-top:32px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.q{font-size:18px;margin:26px 0 8px}.q::before{content:"Q. ";color:var(--acc)}
+.cap{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>유치권</h1>
+<p class="lead">그 부동산에 들어간 공사비 등을 받을 때까지 집을 넘겨주지 않고 버틸 수 있는 권리. 성립요건, 경매에서 통하는 시점, 아파트의 경우, 진짜인지 가려내는 법을 정리했어요. 아래에 Q&amp;A도 있어요. 2026년 12월 기준.</p>
+
+<div class="must"><b>핵심 세 줄.</b><br>
+① 요건 다섯 가지를 <b>모두</b> 갖춰야 하고, 가장 많이 무너지는 건 <b>점유</b>예요.<br>
+② 낙찰자에게 통하려면 <b>경매개시결정 등기 전에</b> 요건이 모두 갖춰져 있어야 해요.<br>
+③ 법원은 신고가 진짜인지 심사하지 않아요. <b>신고됐다는 사실만으로는 진짜도 가짜도 아니에요.</b></div>
+
+<h2>1. 성립요건 5가지 (민법 제320조)</h2>
+<div class="tbl"><table>
+<tr><th>요건</th><th>뜻</th><th>안 되는 예</th></tr>
+<tr><td><b>타인의 물건</b></td><td>남이 소유한 부동산·동산·유가증권</td><td>공사업자가 자기 재료와 비용으로 지어 본인 소유가 된 건물</td></tr>
+<tr><td><b>그 물건에서 생긴 채권</b> (견련성)</td><td>그 부동산의 공사대금, 수리비(필요비·유익비)</td><td>임대차 보증금, 권리금, 매매대금, 자재 납품대금, 빌려준 돈</td></tr>
+<tr><td><b>변제기 도래</b></td><td>돈 받을 날짜가 이미 지남</td><td>지급일이 아직 안 된 공사대금</td></tr>
+<tr><td><b>적법한 점유의 계속</b></td><td>실제로 지배하고 있고, 그 상태가 이어짐. 점유를 잃으면 유치권도 사라짐</td><td>현수막만 걸어 둠, 무단 침입해 점유함</td></tr>
+<tr><td><b>배제 특약이 없음</b></td><td>유치권을 포기하기로 한 약정이 없음</td><td>유치권 포기각서, 임대차계약의 원상복구 특약</td></tr>
+</table></div>
+<p>남을 통해서 하는 간접점유도 인정돼요. 다만 <b>채무자(집주인)가 직접 살고 있고 채권자는 간접점유만 주장하는 경우</b>는 인정되지 않아요.</p>
+
+<h2>2. 경매에서는 시점이 중요해요</h2>
+<p>기준일은 등기부 갑구의 <b>경매개시결정 등기일</b>이에요. 채무자에게 결정문이 먼저 송달됐다면 그날부터 압류의 효력이 생겨요.</p>
+<div class="tbl"><table>
+<tr><th>상황</th><th>낙찰자에게 주장</th></tr>
+<tr><td>등기 전에 공사 완료·대금 미지급, 등기 전부터 점유</td><td><span class="ok">가능</span></td></tr>
+<tr><td>등기 전에 공사 완료, 등기 후 점유 시작</td><td><span class="no">불가</span></td></tr>
+<tr><td>등기 전부터 점유, 등기 후 공사가 끝나 공사대금 채권이 생김</td><td><span class="no">불가</span></td></tr>
+<tr><td>경매가 시작된 뒤 새로 공사하고 점유</td><td><span class="no">불가</span></td></tr>
+<tr><td>근저당보다 늦게, 경매개시 등기보다는 먼저 성립</td><td><span class="ok">원칙적으로 가능</span></td></tr>
+<tr><td>가압류나 세금 체납 압류만 있고, 경매개시 등기 전에 성립</td><td><span class="ok">원칙적으로 가능</span></td></tr>
+</table></div>
+<p>통하는 유치권이면 낙찰자는 사실상 그 돈을 갚아야 집을 넘겨받을 수 있어요. 유치권은 <b>등기부에 나오지 않고</b>, 법원에 신고하지 않아도 효력이 있어요.</p>
+
+<h2>3. 아파트에서 문제 되는 경우</h2>
+<div class="tbl"><table>
+<tr><th>누가</th><th>성립 가능성</th><th>이유</th></tr>
+<tr><td><b>신축 시공사·하도급 업체</b></td><td><span class="ok">높음</span></td><td>건물을 짓고 못 받은 공사대금. 미분양·미입주 세대를 점유하는 경우가 많아요</td></tr>
+<tr><td><b>인테리어 업자</b></td><td><span class="mid">가능하지만 드묾</span></td><td>샷시·배관·바닥 등 집 자체의 공사여야 하고, 공사 후 집을 넘겨줬다면 점유가 없어요</td></tr>
+<tr><td><b>수리비를 쓴 세입자</b></td><td><span class="mid">낮음</span></td><td>보일러·누수 수리비 등은 가능하지만 원상복구 특약 때문에 부정되는 경우가 많아요</td></tr>
+<tr><td><b>보증금을 못 받은 세입자</b></td><td><span class="no">안 됨</span></td><td>보증금은 집에서 생긴 채권이 아니에요. 대항력과 우선변제권으로 보호받아요</td></tr>
+<tr><td><b>자재·가구·가전 납품업자</b></td><td><span class="no">거의 안 됨</span></td><td>물건을 판 대금일 뿐이에요</td></tr>
+</table></div>
+<h3>한 세대만 점유해도 전체 공사비를 주장할 수 있어요</h3>
+<p>여러 세대를 하나의 계약으로 공사했다면, 한 세대만 점유해도 <b>전체 세대의 남은 공사대금</b>을 주장할 수 있어요. 신축 한 채에 집값보다 큰 금액이 신고되기도 하는 이유예요. 세대마다 공사대금을 따로 정한 계약이면 달라질 수 있어요.</p>
+
+<h2>4. 점유는 어느 정도여야 하나</h2>
+<p>다른 사람의 출입을 막을 수 있을 만큼 <b>그 호실을 실제로 지배</b>해야 해요. 정해진 공식은 없고 여러 사정을 함께 봐요.</p>
+<div class="tbl"><table>
+<tr><th>그 호실의 상태</th><th>점유 인정</th></tr>
+<tr><td>현수막·안내문만 있음</td><td><span class="no">어려움</span></td></tr>
+<tr><td>현수막은 있지만 집주인이나 세입자가 살고 있음</td><td><span class="no">어려움</span></td></tr>
+<tr><td>단지 입구·외벽에만 현수막, 호실은 관리하지 않음</td><td><span class="no">어려움</span></td></tr>
+<tr><td>현수막 + 잠금장치를 바꾸고 열쇠를 혼자 관리</td><td><span class="mid">인정될 수 있음</span></td></tr>
+<tr><td>현수막 + 직원 상주, 짐을 두고 출입을 계속 통제</td><td><span class="ok">인정 가능성 높음</span></td></tr>
+</table></div>
+
+<h2>5. 신고된 유치권, 진짜인지 가려내기</h2>
+<h3>서류로 먼저</h3>
+<div class="tbl"><table>
+<tr><th>볼 것</th><th>가짜 의심</th><th>진짜일 수 있음</th></tr>
+<tr><td><b>현황조사서</b> 점유자</td><td>집주인·세입자 거주, 유치권 언급 없음</td><td>유치권자 점유라고 적힘</td></tr>
+<tr><td><b>전입세대확인서</b></td><td>등기일 무렵 다른 사람이 전입해 있음</td><td>전입자 없음(빈집)</td></tr>
+<tr><td><b>신고 시점</b> (문건접수내역)</td><td>유찰 뒤나 매각기일 직전에 갑자기 신고</td><td>경매 초기에 신고</td></tr>
+<tr><td><b>신고 금액</b></td><td>집 크기나 상태에 비해 지나치게 큼</td><td>공사 규모와 맞음</td></tr>
+<tr><td><b>감정평가서 사진</b></td><td>공사 흔적 없이 낡은 내부</td><td>최근 공사 흔적, 신축·미완공</td></tr>
+<tr><td><b>채권자가 낸 서류</b></td><td>은행이 유치권 배제 신청서를 냄</td><td>별다른 다툼이 없음</td></tr>
+</table></div>
+<p class="cap">하나만으로 확정되지 않아요. 여러 개가 겹칠수록 판단이 확실해져요.</p>
+<h3>그다음 전화와 현장</h3>
+<ol>
+<li><b>관리사무소</b>: 등기일 무렵 누가 살았는지, 공사 신고가 있었는지, 관리비는 누가 냈는지, 잠금장치는 언제 바뀌었는지</li>
+<li><b>경매 신청 은행</b>: 유치권 포기각서를 받아 뒀는지, 유치권 부존재 소송 계획이 있는지</li>
+<li><b>유치권자</b>: 공사계약서, 세금계산서, 입금 내역, 점유 시작 시점의 증거. 자료를 피하고 합의금부터 말하면 의심할 만해요</li>
+<li><b>현장</b>: 문을 누가 열 수 있는지, 실제로 사람이 있는지. 날짜가 남게 사진을 찍어요</li>
+</ol>
+<div class="must"><b>하면 안 되는 것.</b> 잠긴 집에 들어가거나, 현수막·공고문을 떼거나, 잠금장치를 바꾸지 마세요. 유치권 걸린 아파트의 공고문을 떼고 전자 열쇠를 바꾼 사람에게 권리행사방해죄를 인정해야 한다고 본 대법원 판단이 있어요.</div>
+
+<h2>6. 입찰 판단</h2>
+<div class="tbl"><table>
+<tr><th>판단</th><th>어떻게</th></tr>
+<tr><td><b>가짜라는 증거가 충분</b></td><td>잔금 납부 후 6개월 안에 인도명령 신청. 다투면 명도소송으로 갈 수 있으니 비용과 기간도 계산에 넣기</td></tr>
+<tr><td><b>애매함</b></td><td>신고 금액을 전부 떠안는다고 보고 입찰가를 정하거나 넘기기</td></tr>
+<tr><td><b>진짜로 보임</b></td><td>그 금액만큼 집값에 더해 계산하기</td></tr>
+</table></div>
+<ul>
+<li><b>대출부터 확인.</b> 가짜로 보여도 유치권 신고가 있으면 잔금대출이 거절되거나 줄어들 수 있어요. 잔금을 못 내면 입찰보증금을 잃어요.</li>
+<li><b>소멸시효.</b> 공사대금 채권은 보통 3년이에요. 점유하고 있어도 시효는 계속 흘러가요.</li>
+<li><b>허위 신고는 범죄.</b> 공사를 꾸미거나 점유 시작일을 앞당겨 신고하면 경매방해죄나 사기죄가 될 수 있어요.</li>
+</ul>
+
+<h2>Q&amp;A</h2>
+
+<h3 class="q">유치권이 성립하려면 어떤 조건이 필요해요?</h3>
+<p><b>남의 물건</b>을, <b>그 물건에서 생긴 돈</b>을 못 받은 사람이, <b>받을 날짜가 지난</b> 상태에서, <b>적법하게 계속 점유</b>하고 있고, <b>포기 약정이 없어야</b> 해요. 하나라도 빠지면 성립하지 않아요(1번 표).</p>
+
+<h3 class="q">아파트에 유치권이 성립하려면 어떻게 돼 있어야 해요?</h3>
+<p>요건은 같아요. 그 아파트에 들어간 공사비를 못 받은 사람이 <b>그 집을 직접 지배</b>하고 있어야 해요.</p>
+<ul>
+<li><span class="ok">성립</span>: 3월에 샷시·욕실 공사를 마쳤는데 3천만 원을 못 받아, 업자가 집을 넘기지 않고 열쇠를 관리함. 8월에 경매개시결정 등기.</li>
+<li><span class="no">불성립</span>: 같은 공사를 하고 집을 넘겨줘 집주인이 살고 있는데, 경매가 시작되자 업자가 현수막을 걸고 신고함.</li>
+</ul>
+<p>사람이 살던 구축은 점유나 공사 증거에서 무너지는 경우가 많고, 신축 미입주 세대는 진짜일 가능성을 더 높게 보고 확인해야 해요.</p>
+
+<h3 class="q">이미 경매에 나온 특정 호실에 유치권이 성립하려면요?</h3>
+<p>경매에 나왔다면 경매개시결정 등기가 이미 된 상태라, <b>지금부터 새로 만든 유치권은 낙찰자에게 통하지 않아요.</b> 등기 전에 아래가 끝나 있어야 해요.</p>
+<ol>
+<li>그 호실을 공사했거나, 그 호실이 포함된 건물 전체를 하나의 계약으로 공사한 돈일 것. 다른 호실만 따로 공사한 돈은 안 돼요</li>
+<li>공사가 끝나고 돈 받을 날짜가 지났을 것</li>
+<li>그 호실을 점유할 것. 옆 호실이나 건물 입구만 점유한 건 안 돼요</li>
+<li>그 점유가 지금까지 이어질 것</li>
+<li>포기 약정이 없을 것</li>
+</ol>
+
+<h3 class="q">유치권이 신고돼 있는데 진짜인지 어떻게 알아요?</h3>
+<p><b>경매개시결정 등기일에 유치권자가 그 집을 점유하고 있었는지</b>부터 봐요. 등기부 갑구에서 날짜를 찾고, 현황조사서와 전입세대확인서로 그 무렵 누가 살았는지 맞춰 보면 돼요. 집주인이나 세입자가 살고 있었다면 인정되기 어려워요. 자세한 순서는 5번에 있어요.</p>
+
+<h3 class="q">아파트 특정 호실에 현수막만 걸어 두면 점유가 인정돼요?</h3>
+<p><b>인정되기 어려워요.</b> 현수막은 "유치권을 주장한다"는 표시일 뿐이에요. 핵심은 <b>문을 누가 열 수 있느냐</b>예요. 반대로 사람이 늘 있지 않아도 열쇠를 독점해 관리하면 점유로 볼 수 있으니, 빈집이라고 바로 가짜로 단정하면 안 돼요. 현수막을 언제 걸었는지도 현황조사서 사진과 관리사무소를 통해 확인하세요.</p>
+
+<h2>근거</h2>
+<div class="tbl"><table>
+<tr><th>내용</th><th>법령·판례</th></tr>
+<tr><td>성립요건 / 불가분성 / 점유 상실로 소멸</td><td>민법 제320조 / 제321조 / 제328조</td></tr>
+<tr><td>소멸시효는 계속 진행 / 공사대금 3년</td><td>민법 제326조 / 제163조 제3호</td></tr>
+<tr><td>낙찰자의 변제 책임 / 인도명령 6개월</td><td>민사집행법 제91조 제5항 / 제136조</td></tr>
+<tr><td>채무자가 직접점유하는 간접점유는 불인정</td><td>대법원 2007다27236</td></tr>
+<tr><td>경매개시 등기 후 넘겨받은 점유는 불가</td><td>대법원 2005다22688</td></tr>
+<tr><td>경매개시 후 채권이 생긴 경우도 불가</td><td>대법원 2021다253710 판결이 정리한 법리</td></tr>
+<tr><td>근저당 뒤에 성립해도 가능</td><td>대법원 2008다70763</td></tr>
+<tr><td>가압류 뒤 / 체납 압류 뒤에 성립해도 가능</td><td>대법원 2009다19246 / 2009다60336 전원합의체</td></tr>
+<tr><td>한 세대 점유로 전체 공사대금 주장</td><td>대법원 2005다16942</td></tr>
+<tr><td>보증금 / 권리금 / 자재대금은 불인정</td><td>대법원 75다1305 / 93다62119 / 2011다96208</td></tr>
+<tr><td>원상복구 특약이 있으면 비용 청구 포기로 봄</td><td>대법원 73다2010</td></tr>
+</table></div>
+
+<p class="foot">일반적인 기준을 정리한 개인 공부 기록이에요. 법률 상담이 아니에요. 유치권은 사실관계에 따라 결론이 달라지니 입찰 전에 변호사·법무사와 대출 은행에 확인하세요.</p>
+</div>
+</body>
+</html>
