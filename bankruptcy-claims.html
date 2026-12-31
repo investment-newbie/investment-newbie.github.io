@@ -4,36 +4,124 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
 <title>파산채권</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:light-dark(#fff,#111416);color:light-dark(#121517,#eef1f2);font:16px/1.6 system-ui,sans-serif}
-form{width:min(320px,90vw);display:grid;gap:10px}
-input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid light-dark(#cfd5d8,#2a3236);background:transparent;color:inherit}
-button{background:light-dark(#121517,#eef1f2);color:light-dark(#fff,#111416);border:0;cursor:pointer}
-#msg{min-height:1.4em;font-size:14px;color:light-dark(#b42318,#ff7a6e)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#121517,#eef1f2);--mute:light-dark(#5b6369,#9ba5ab);--line:light-dark(#e3e7e9,#2a3236);--card:light-dark(#f5f7f8,#181d20);--acc:light-dark(#a1286a,#f06bb0);--warn:light-dark(#fdecef,#3a1a24);--ok:light-dark(#0b7a4a,#4cd58f);--no:light-dark(#b42318,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+h1{font:800 clamp(34px,6vw,52px)/1.05 "Sofia Sans Condensed","IBM Plex Sans KR",sans-serif;margin:14px 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}
+h2{font:800 26px/1.1 "Sofia Sans Condensed","IBM Plex Sans KR",sans-serif;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 10px}
+.must{background:var(--warn);border-left:5px solid var(--acc);padding:12px 14px;border-radius:8px;margin:18px 0;font-size:15px}
+.must b{color:var(--acc)}
+.tbl{overflow-x:auto;margin:8px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.now td{font-weight:600;background:var(--card)}
+tr.sum td{font-weight:600;border-top:2px solid var(--ink)}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}.mid{color:var(--acc);font-weight:600}
+ol,ul{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:2px}
+.foot{margin-top:32px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.q{font-size:18px;margin:26px 0 8px}.q::before{content:"Q. ";color:var(--acc)}
+.cap{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 12px;font:15px/1.7 "IBM Plex Sans KR",system-ui,sans-serif}
+.cp{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--ink);color:var(--bg);cursor:pointer;margin:0 0 8px}
 </style>
 </head>
 <body>
-<form id="f">
-<b>비밀번호</b>
-<input id="pw" type="password" autocomplete="current-password" autofocus>
-<button>열기</button>
-<div id="msg"></div>
-</form>
-<script>
-const D={s:"oxvfbK99uEPnlkSHOQmoTw==",i:"MrI8C4Hvj3/oqHAo",n:600000,c:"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"};
-const u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
-document.getElementById('f').addEventListener('submit',async e=>{
-  e.preventDefault();const m=document.getElementById('msg');m.textContent='여는 중…';
-  try{
-    const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value),'PBKDF2',false,['deriveKey']);
-    const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(D.s),iterations:D.n,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
-    const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.i)},k,u(D.c));
-    const h=new TextDecoder().decode(p);document.open();document.write(h);document.close();
-  }catch(_){m.textContent='비밀번호가 틀렸어요.';}
-});
-</script>
+<div class="wrap">
+<h1>파산채권</h1>
+<p class="lead">경매로 낙찰받은 집 때문에 청구하려는 돈이 파산채권인지, 재단채권인지, 다른 것인지 정리. 2026년 12월 31일 기준.</p>
+<div class="must"><b>결론.</b> 청구하려는 돈은 대부분 <b>파산채권이 아니라 재단채권으로 주장할 돈</b>이에요. 파산선고(2025.9.8.) <b>후</b>에 생긴 돈이기 때문이에요. 다만 관재인이 인정하지 않으면 법원이 정해요.</div>
+
+<h2>내 청구 항목별 성격</h2>
+<div class="tbl"><table>
+<tr><th>항목</th><th>기간</th><th>성격</th><th>근거</th><th>다툼</th></tr>
+<tr><td><b>미납관리비</b><br>공용부분</td><td>파산선고 후 ~ 2026.12.29.</td><td><span class="ok">재단채권 주장</span></td><td>대신 낸 돈의 구상권 + 채무자회생법 473조 3호·4호</td><td><span class="mid">있음</span></td></tr>
+<tr><td><b>월세 못 받은 손해</b></td><td>2026.12.30. ~ 인도받은 날 중 인정되는 기간</td><td><span class="ok">재단채권 주장</span><br>+ 관재인 개인 책임</td><td>민법 750조 + 473조 4호<br>개인은 361조 2항</td><td><span class="no">큼</span></td></tr>
+<tr><td><b>같은 기간 관리비</b></td><td>위와 같음</td><td><span class="ok">재단채권 주장</span><br>+ 관재인 개인 책임</td><td>위와 같음. 손해배상의 한 항목</td><td><span class="no">큼</span></td></tr>
+</table></div>
+<ul>
+<li><b>앞의 관리비와 뒤의 관리비는 이유가 달라요.</b> 12월 29일까지는 "남이 낼 돈을 대신 낸 것"이고, 12월 30일부터는 원래 내가 낼 돈이에요. 그래서 뒤의 것은 "집을 못 받아 생긴 손해"로만 청구할 수 있어요.</li>
+<li><b>172,740원은 몇 월분인지 확인해야 해요.</b> 2025년 9월 8일보다 전에 생긴 부분이 있으면 그 부분은 파산채권으로 볼 가능성이 커요.</li>
+</ul>
+
+<h2>세 가지가 어떻게 다른가</h2>
+<div class="tbl"><table>
+<tr><th></th><th>파산채권</th><th>재단채권</th><th>관재인 개인 책임</th></tr>
+<tr><td><b>뜻</b></td><td>파산선고 전 원인으로 생긴 빚</td><td>주로 선고 후 재단을 관리하면서 생긴 비용 등, 법이 정한 돈</td><td>관재인이 주의의무를 어겨 끼친 손해</td></tr>
+<tr><td><b>예</b></td><td>카드값, 대출</td><td>관재인이 관리하던 기간의 비용, 세금, 임금</td><td>이유 없이 인도를 계속 미뤄 생긴 손해</td></tr>
+<tr><td><b>받는 방법</b></td><td>법원에 채권신고 후 배당</td><td>관재인에게 바로 청구</td><td>개인에게 청구, 안 주면 소송</td></tr>
+<tr><td><b>순서</b></td><td>나중. 비율대로</td><td>파산채권보다 먼저</td><td>재단과 상관없음</td></tr>
+<tr><td><b>돈이 나오는 곳</b></td><td>파산재단</td><td>파산재단</td><td>관재인 개인 재산</td></tr>
+<tr><td><b>재단에 돈이 없으면</b></td><td>거의 못 받음</td><td>비율대로 나눠 받거나 못 받음</td><td>받을 수 있음 (책임이 인정되면)</td></tr>
+</table></div>
+
+<h2>구분하는 순서</h2>
+<ol>
+<li><b>언제 생겼나?</b> 2025년 9월 8일 전에 생긴 빚이면 보통 파산채권이에요.</li>
+<li><b>선고 후라면 재단을 관리하면서 생긴 돈인가?</b> 그렇다면 재단채권이에요. 선고 후에 생겼다고 자동으로 재단채권이 되지는 않아요.</li>
+<li><b>관재인이 해야 할 일을 안 해서 생긴 손해인가?</b> 재단채권에 더해 개인 책임도 주장할 수 있어요.</li>
+<li><b>어디에도 해당하지 않으면?</b> 파산한 전 소유자 본인에게 청구할 돈이라고 볼 여지가 있어요. 세금 사건에서 그렇게 본 대법원 판결(2015다216444)이 있지만, 관리비에도 통할지는 불확실해요.</li>
+</ol>
+
+<h2>1. 미납관리비</h2>
+<p><b>재단채권이라고 볼 근거</b></p>
+<ul>
+<li>낙찰자가 대신 낸 공용부분 관리비는 전 소유자에게 돌려달라고 할 수 있어요 (헌법재판소 2011헌바201).</li>
+<li>관재인이 임대아파트를 관리·환가하면서 생긴 특별수선충당금을 재단채권으로 본 대법원 판결(2014다29704)이 있어요.</li>
+</ul>
+<p><b>관재인이 할 만한 반박</b></p>
+<ul>
+<li>"관리비는 관재인이 한 행위로 생긴 돈이 아니다"</li>
+<li>"담보권자가 경매로 판 집이라 재단이 얻은 이익이 없다"</li>
+</ul>
+<p class="cap">낙찰자의 관리비 구상권이 재단채권인지 직접 판단한 판결은 찾지 못했어요.</p>
+
+<h2>2. 월세 손해와 그 기간 관리비</h2>
+<p><b>재단채권이라고 볼 근거</b></p>
+<ul>
+<li>관재인이 직무상 의무를 이행하지 않은 것도 473조 4호의 "행위"에 들어가요 (대법원 2013다64908).</li>
+<li>법원의 개인파산관재인 직무편람은 관재인의 의무 위반으로 생긴 손해배상채권을 재단채권으로 설명해요. 재단과 관재인 개인이 함께 책임지고, 한쪽에서 받으면 그만큼 다른 쪽 책임이 줄어요.</li>
+<li>권리 없이 점유당한 소유자는 월세 상당액을 청구할 수 있고, 세놓을 계획이 없었다는 사정만으로 막히지 않아요 (대법원 2025다217883).</li>
+</ul>
+<p><b>먼저 증명해야 할 것</b></p>
+<ul>
+<li>관재인이 집을 점유·관리하고 있었다: 비밀번호를 넘긴 이메일, 10월 2일 회신</li>
+<li>인도를 요청했는데 이유 없이 거부했다: 인도 요청서와 배달증명, 통화 녹음</li>
+<li>금액: 주변 월세 ÷ 30 × 늦어진 날수, 관리비 납부내역</li>
+</ul>
+<p class="cap">며칠 늦은 정도로는 개인 책임까지 인정받기 어려워요. 같은 기간 관리비는 월세와 겹치는 손해라고 다툴 수 있어요.</p>
+
+<h2>강제집행 비용은 따로</h2>
+<p>강제집행을 하게 되면 그 비용은 위 항목과 섞지 않고, 법원에서 <b>집행비용액확정결정</b>을 받아 청구해요.</p>
+
+<h2>Q&amp;A</h2>
+<h3 class="q">파산채권으로 신고도 해야 하나?</h3>
+<p>선고 후에 생긴 돈이면 신고 대상이 아니라 관재인에게 바로 청구해요. 172,740원 중 선고 전에 생긴 부분이 나오면 신고할 수 있는지 법원에 물어봐요.</p>
+<h3 class="q">합의하면 누구 돈으로 주나?</h3>
+<p>파산재단 돈이에요. 관재인 개인 돈이 나가는 것은 361조 책임이 인정되거나 스스로 개인 책임을 인정할 때예요.</p>
+<h3 class="q">재단에 돈이 없다고 하면?</h3>
+<p>보관금 잔액, 미지급 재단채권 총액, 변제 예상 시기를 서면으로 묻고, 법원에 사건기록 열람을 신청해 관재인보고서를 확인해요.</p>
+
+<h2>확인할 것</h2>
+<ul>
+<li>172,740원이 몇 월분인지, 305,243원이 공용부분만인지</li>
+<li>관재인이 이 집을 재단에서 포기한 적이 있는지. 있다면 그 뒤 기간은 재단채권 주장이 크게 약해져요.</li>
+<li>인도 요청서가 도착한 날과 인도받은 날</li>
+</ul>
+<p class="foot">개인 정리 기록이에요. 법률 상담이 아니에요. 판례는 인용하기 전에 원문을 확인하고, 소송 전에는 대한법률구조공단(132)이나 변호사에게 확인하세요.</p>
+</div>
 </body>
 </html>
